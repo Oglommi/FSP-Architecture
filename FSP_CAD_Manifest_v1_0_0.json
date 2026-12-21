@@ -1,0 +1,1508 @@
+{
+  "logical_document_id": "FSP_CAD_and_Layout_References",
+  "document_id": "FSP_CAD_Manifest_v1_0_0",
+  "version": "1.0.0",
+  "date": "2026-12-20",
+  "language": "en",
+  "status": "Active working CAD registry; independent versioning approved as document governance. Current reference selection provisional pending visual inspection.",
+  "authority_boundary": "This registry owns CAD file identities, revisions, variants and illustrative roles. Master Architecture owns all spacecraft architecture, parameters, requirements, and engineering assumptions. Neither CAD file creation nor registry selection promotes technical changes into Master. No STEP file was geometrically inspected in this inventory pass.",
+  "architecture_relationship": {
+    "master_logical_document_id": "FSP_Master_Architecture",
+    "master_existing_reference_pointer": "/governance/domain_document_index/domains/cad_layouts/logical_document_id",
+    "master_existing_reference_value": "FSP_CAD_and_Layout_References",
+    "reviewed_master_snapshot": {
+      "filename": "FSP_Master_Architecture_v3_3_1.json",
+      "sha256": "031a3c5de16c8f7e0e9c92b9f970f0adcc1027f15ec7bbd561ffa6b6791c9e01",
+      "version": "3.3.1"
+    },
+    "frozen_release_manifest": "FSP_JSON_Package_Manifest_v3_3_1.json",
+    "policy": "Reference by stable logical ID. Exact snapshot reference is audit context and not a reason for reciprocal revision. Existing specific CAD filenames in Master remain historical packaging references; change that wording during a later substantive Master revision, not now."
+  },
+  "document_governance": {
+    "adoption": "Concept originator approved independent versioning in the project conversation on 2026-12-20: “ok kjør på”, following the independent-versioning proposal.",
+    "principle": "Each document or model family has an independent version stream. Update the affected authoritative domain only. Batch routine metadata and presentation edits into planned releases. Maintain stable logical domain IDs; immutable releases continue to pin exact bytes.",
+    "revision_triggers": [
+      {
+        "domain": "Master Architecture",
+        "update_when": "Approved change to core architecture, shared interface requirements, canonical parameters, mission assumptions, safety/engineering constraints or accepted design principles.",
+        "do_not_update_for": "Visual refinement, a new CAD revision, renaming or export, revised illustrative geometry that preserves the approved interface and requirements."
+      },
+      {
+        "domain": "CAD manifest and STEP files",
+        "update_when": "Creation or new revision of a model, current reference selection, layout metadata, variant, or retirement.",
+        "do_not_update_for": "Unrelated editorial changes to other documents."
+      },
+      {
+        "domain": "Development Log",
+        "update_when": "Substantive decision, new hypothesis, unresolved issue, research result or approval; append important milestones in batches.",
+        "do_not_update_for": "Every cosmetic geometry revision or routine export."
+      },
+      {
+        "domain": "ISRU Industrial Architecture",
+        "update_when": "Approved or documented industrial process or system architecture change.",
+        "do_not_update_for": "Pure spacecraft CAD refinement."
+      },
+      {
+        "domain": "Industrial Knowledge Base",
+        "update_when": "Relevant documented industrial expertise, evidence or source-metadata change.",
+        "do_not_update_for": "Routine CAD revisions or Master version metadata."
+      },
+      {
+        "domain": "Space Economy Perspectives and Business Case",
+        "update_when": "Substantive change in economic assumptions, operational strategy or supporting analysis.",
+        "do_not_update_for": "Filename-only CAD or document changes."
+      },
+      {
+        "domain": "Presentation PDFs",
+        "update_when": "Material change to the described architecture, evidence, figures or visual narrative; consolidate at publication milestones.",
+        "do_not_update_for": "A newer model file not used in the presentation, or a purely administrative metadata bump."
+      },
+      {
+        "domain": "Release package manifest and ZIP",
+        "update_when": "Explicit new frozen release or distribution refresh.",
+        "do_not_update_for": "Each separate domain edit or CAD iteration between releases."
+      }
+    ],
+    "change_handling": [
+      "Routine CAD refinement: update model and register only.",
+      "Interface/architecture candidate: record material discrepancy in Development Log; keep candidate clearly separate until approved.",
+      "Approved architecture change: revise owning domain, assess affected linked documents and dependent calculations; do not revise unaffected files.",
+      "External publication: select exact document and CAD revisions as needed, verify relevant statements, figures, and geometry, and regenerate only affected materials."
+    ],
+    "approval_boundary": "Ordinary CAD metadata can be maintained independently. Do not automatically accept changes to architecture, safety, interface compatibility, masses or performance; existing explicit approval and engineering validation policy remains. Do not delete or overwrite historical records merely to remove duplicates."
+  },
+  "inventory_summary": {
+    "library_list_complete": true,
+    "step_records": 56,
+    "distinct_normalized_step_filenames": 49,
+    "possible_duplicate_records": 7,
+    "layout_json_records": 15,
+    "families": 19,
+    "working_reference_files": 22,
+    "local_scratch_step_files": [
+      "FSP_HBM-25_v0_1_Placeholder.step"
+    ],
+    "basis": "Full Library metadata list, 458 items across 3 pages; all 56 STEP files named FSP. Duplicate candidates grouped by normalized filename only; identical content has not been established."
+  },
+  "model_families": [
+    {
+      "family_id": "CAD-MATRIX",
+      "name": "Main cargo matrix",
+      "working_references": [
+        {
+          "filename": "FSP_Main_Ship_Overview_v0_11_Main_Matrix.step",
+          "library_file_id": "libfile_fde3_f-1987eb0677688191b1d7e930a81aa2fd_3412496c49588191aff3a917ba3b8e29"
+        }
+      ],
+      "inventory_record_count": 11,
+      "notes": "Latest separately named main-matrix model; v0.1–v0.10 are development history. Full assembly is a different role.",
+      "selection_basis": "Identified by naming, recorded development context and companion metadata where available; provisional visual selection, not qualified hardware."
+    },
+    {
+      "family_id": "CAD-ASSEMBLY",
+      "name": "Combined spacecraft packaging",
+      "working_references": [
+        {
+          "filename": "FSP_Main_Ship_Overview_v0_12_Combined_Assembly.step",
+          "library_file_id": "libfile_fde3_f-9c831445e5508191ab166de4269a2cb3_3412496c49588191aff3a917ba3b8e29"
+        }
+      ],
+      "inventory_record_count": 2,
+      "notes": "Reference with companion layout; not superseded for every purpose by mission variants.",
+      "selection_basis": "Identified by naming, recorded development context and companion metadata where available; provisional visual selection, not qualified hardware."
+    },
+    {
+      "family_id": "CAD-INDUSTRIAL-SHIP",
+      "name": "Industrial ship variant",
+      "working_references": [
+        {
+          "filename": "FSP_Full_Ship_v0_13_Industrial_Deployed.step",
+          "library_file_id": "libfile_fde3_f-81b32afc11b081919d65a74953524507_3412496c49588191aff3a917ba3b8e29"
+        }
+      ],
+      "inventory_record_count": 2,
+      "notes": "Latest named deployed industrial assembly; verify geometry and subsystem integration before external illustrations.",
+      "selection_basis": "Identified by naming, recorded development context and companion metadata where available; provisional visual selection, not qualified hardware."
+    },
+    {
+      "family_id": "CAD-TANKER",
+      "name": "Tanker / internal cargo variant",
+      "working_references": [
+        {
+          "filename": "FSP_Full_Ship_v0_14_Tanker.step",
+          "library_file_id": "libfile_fde3_f-09c9b8be57a4819194f9d78c0cc45170_3412496c49588191aff3a917ba3b8e29"
+        }
+      ],
+      "inventory_record_count": 2,
+      "notes": "Latest named tanker assembly; verify internal payload configuration. Naming does not establish qualified capacity.",
+      "selection_basis": "Identified by naming, recorded development context and companion metadata where available; provisional visual selection, not qualified hardware."
+    },
+    {
+      "family_id": "CAD-PROPULSION",
+      "name": "External propulsion module",
+      "working_references": [
+        {
+          "filename": "FSP_Propulsion_Layout_v0_7_Rotated_Motor.step",
+          "library_file_id": "libfile_fde3_f-51c8feee318481919f2c97889d043b8c_3412496c49588191aff3a917ba3b8e29"
+        }
+      ],
+      "inventory_record_count": 7,
+      "notes": "Latest named working reference; prior v0.4 has a documented layout, not automatically applicable to v0.7.",
+      "selection_basis": "Identified by naming, recorded development context and companion metadata where available; provisional visual selection, not qualified hardware."
+    },
+    {
+      "family_id": "CAD-ENGINE",
+      "name": "Main engine envelope",
+      "working_references": [
+        {
+          "filename": "FSP_Main_Engine_Placeholder_v0_6_Rotated.step",
+          "library_file_id": "libfile_fde3_f-133213767bf88191a0932fd5b85b344a_3412496c49588191aff3a917ba3b8e29"
+        }
+      ],
+      "inventory_record_count": 8,
+      "notes": "Visual engine envelope. Pulse symbols in v0.4 do not qualify an integrated propulsion system.",
+      "selection_basis": "Identified by naming, recorded development context and companion metadata where available; provisional visual selection, not qualified hardware."
+    },
+    {
+      "family_id": "CAD-FEED",
+      "name": "Feeding module",
+      "working_references": [
+        {
+          "filename": "FSP_Feeding_Module_Placeholder_v0_2.step",
+          "library_file_id": "libfile_fde3_f-3ba42e9b393881919f2f23b8691c30eb_3412496c49588191aff3a917ba3b8e29"
+        }
+      ],
+      "inventory_record_count": 2,
+      "notes": "Nonfunctional packaging placeholder; no feed mechanism qualification.",
+      "selection_basis": "Identified by naming, recorded development context and companion metadata where available; provisional visual selection, not qualified hardware."
+    },
+    {
+      "family_id": "CAD-CASSETTE",
+      "name": "Fuel cassette",
+      "working_references": [
+        {
+          "filename": "FSP_Cassette_v0_2_Closed.step",
+          "library_file_id": "libfile_be5276b90b688191883df0b17bb4ed6b"
+        },
+        {
+          "filename": "FSP_Cassette_v0_2_Open.step",
+          "library_file_id": "libfile_a2749da802b08191b2aaab420192e79b"
+        }
+      ],
+      "inventory_record_count": 4,
+      "notes": "Open and closed variants coexist; structural mass or fit not established by visual geometry.",
+      "selection_basis": "Identified by naming, recorded development context and companion metadata where available; provisional visual selection, not qualified hardware."
+    },
+    {
+      "family_id": "CAD-SERVICE",
+      "name": "Service station",
+      "working_references": [
+        {
+          "filename": "FSP_Service_Station_Placeholder_v0_4_Side_Rail.step",
+          "library_file_id": "libfile_fde3_f-305164ca517481919029345c6f4e8d23_3412496c49588191aff3a917ba3b8e29"
+        }
+      ],
+      "inventory_record_count": 3,
+      "notes": "Latest named side-rail placeholder.",
+      "selection_basis": "Identified by naming, recorded development context and companion metadata where available; provisional visual selection, not qualified hardware."
+    },
+    {
+      "family_id": "CAD-HEAVY-ARM",
+      "name": "Heavy robot arm",
+      "working_references": [
+        {
+          "filename": "FSP_Heavy_Robot_Arm_v0_1_Extended.step",
+          "library_file_id": "libfile_563bb2c717d08191b07b3ab931bf081d"
+        },
+        {
+          "filename": "FSP_Heavy_Robot_Arm_v0_1_Folded.step",
+          "library_file_id": "libfile_fcea833e08f08191be6c2d1541fbb037"
+        }
+      ],
+      "inventory_record_count": 3,
+      "notes": "Extended and folded states coexist.",
+      "selection_basis": "Identified by naming, recorded development context and companion metadata where available; provisional visual selection, not qualified hardware."
+    },
+    {
+      "family_id": "CAD-RAIL",
+      "name": "Rail network and robots",
+      "working_references": [
+        {
+          "filename": "FSP_T_Rail_Network_and_Robots_v0_1.step",
+          "library_file_id": "libfile_5a96db56428c8191a970a6f73b3df09b"
+        }
+      ],
+      "inventory_record_count": 1,
+      "notes": "Rail and robot placeholder; review current matrix compatibility separately.",
+      "selection_basis": "Identified by naming, recorded development context and companion metadata where available; provisional visual selection, not qualified hardware."
+    },
+    {
+      "family_id": "CAD-RCS",
+      "name": "Distributed RCS module",
+      "working_references": [
+        {
+          "filename": "FSP_RCS_Module_Placeholder_v0_1.step",
+          "library_file_id": "libfile_fde3_f-8d2b655cfb68819190776b18147eb736_3412496c49588191aff3a917ba3b8e29"
+        }
+      ],
+      "inventory_record_count": 1,
+      "notes": "Visual module only; not a selected count, orientation or authority.",
+      "selection_basis": "Identified by naming, recorded development context and companion metadata where available; provisional visual selection, not qualified hardware."
+    },
+    {
+      "family_id": "CAD-LANDING",
+      "name": "Landing legs",
+      "working_references": [
+        {
+          "filename": "FSP_Landing_Leg_Placeholder_v0_1_Deployed.step",
+          "library_file_id": "libfile_fde3_f-93730c1f11748191894c597eb159013e_3412496c49588191aff3a917ba3b8e29"
+        },
+        {
+          "filename": "FSP_Landing_Leg_Placeholder_v0_1_Stowed.step",
+          "library_file_id": "libfile_fde3_f-cc971c3cc9b48191a5f352a56af51ecf_3412496c49588191aff3a917ba3b8e29"
+        }
+      ],
+      "inventory_record_count": 2,
+      "notes": "Deployment states coexist; no anchoring or landing-load qualification.",
+      "selection_basis": "Identified by naming, recorded development context and companion metadata where available; provisional visual selection, not qualified hardware."
+    },
+    {
+      "family_id": "CAD-US-PAYLOAD",
+      "name": "Underslung industrial payload",
+      "working_references": [
+        {
+          "filename": "FSP_Underslung_Industrial_Payload_Placeholder_v0_1.step",
+          "library_file_id": "libfile_fde3_f-82112271721c8191ae118d99fd61d41d_3412496c49588191aff3a917ba3b8e29"
+        }
+      ],
+      "inventory_record_count": 1,
+      "notes": "Seated attachment positions, placeholder payload.",
+      "selection_basis": "Identified by naming, recorded development context and companion metadata where available; provisional visual selection, not qualified hardware."
+    },
+    {
+      "family_id": "CAD-US-ATTACH",
+      "name": "Underslung attachment",
+      "working_references": [
+        {
+          "filename": "FSP_Underslung_Hex_Attachment_Placeholder_v0_1.step",
+          "library_file_id": "libfile_fde3_f-1521c509546881919c77a64510951ea8_3412496c49588191aff3a917ba3b8e29"
+        }
+      ],
+      "inventory_record_count": 1,
+      "notes": "Visual attachment concept; locking/insertion qualification open.",
+      "selection_basis": "Identified by naming, recorded development context and companion metadata where available; provisional visual selection, not qualified hardware."
+    },
+    {
+      "family_id": "CAD-FULL-MATRIX-PAYLOAD",
+      "name": "Full-matrix industrial module",
+      "working_references": [
+        {
+          "filename": "FSP_Full_Matrix_Industrial_Module_Placeholder_v0_1.step",
+          "library_file_id": "libfile_fde3_f-a6df91787aac8191b316809c8623eeec_3412496c49588191aff3a917ba3b8e29"
+        }
+      ],
+      "inventory_record_count": 1,
+      "notes": "Alternative payload geometry; not a substitute for the smaller underslung reference by default.",
+      "selection_basis": "Identified by naming, recorded development context and companion metadata where available; provisional visual selection, not qualified hardware."
+    },
+    {
+      "family_id": "CAD-ISRU-CUBE",
+      "name": "Raw material cube production",
+      "working_references": [
+        {
+          "filename": "FSP_Raw_Material_Cube_Production_Placeholder_v0_2_Box.step",
+          "library_file_id": "libfile_fde3_f-b80bfc5313b081919409ddd230b46de7_3412496c49588191aff3a917ba3b8e29"
+        }
+      ],
+      "inventory_record_count": 2,
+      "notes": "Latest named visual processing module; not a qualified process machine.",
+      "selection_basis": "Identified by naming, recorded development context and companion metadata where available; provisional visual selection, not qualified hardware."
+    },
+    {
+      "family_id": "CAD-ISRU-TRUNK",
+      "name": "Excavation / extraction trunk",
+      "working_references": [
+        {
+          "filename": "FSP_raw_cube_excavator_v3_snabel.step",
+          "library_file_id": "libfile_fde3_f-98b11c3158948191bbf35cae3b61ce09_3412496c49588191aff3a917ba3b8e29"
+        }
+      ],
+      "inventory_record_count": 2,
+      "notes": "Conceptual extraction candidate referenced in ISRU v1.3.0; supplier alternatives remain open.",
+      "selection_basis": "Identified by naming, recorded development context and companion metadata where available; provisional visual selection, not qualified hardware."
+    },
+    {
+      "family_id": "CAD-HBM",
+      "name": "HBM booster module",
+      "working_references": [
+        {
+          "filename": "FSP_HBM-25_v0_1_Placeholder.step",
+          "library_file_id": "libfile_fde3_f-015ac145ccfc819192aa6ef3e34c9304_3412496c49588191aff3a917ba3b8e29"
+        }
+      ],
+      "inventory_record_count": 1,
+      "notes": "Single visual HBM-25 concept. Stacked HBM variants are research, not a selected spacecraft requirement.",
+      "selection_basis": "Identified by naming, recorded development context and companion metadata where available; provisional visual selection, not qualified hardware."
+    }
+  ],
+  "step_inventory": [
+    {
+      "filename": "FSP_Main_Ship_Overview_v0_12_Combined_Assembly(1).step",
+      "file_id": "file_0000000000cc8207a9176c5196a104e8",
+      "library_file_id": "libfile_fde3_f-0e67ee39dcbc8191bfdf967c07bd50d5_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 66415451,
+      "created_at": "2026-12-13T07:20:57.756911+00:00",
+      "modified_at": "2026-12-13T07:20:57.756911+00:00",
+      "model_family_id": "CAD-ASSEMBLY",
+      "selection_status": "possible_duplicate_unverified",
+      "normalized_filename": "FSP_Main_Ship_Overview_v0_12_Combined_Assembly.step",
+      "reference_library_id": "libfile_fde3_f-9c831445e5508191ab166de4269a2cb3_3412496c49588191aff3a917ba3b8e29",
+      "matching_layout_json": "FSP_Main_Ship_Overview_v0_12_layout.json",
+      "matching_layout_library_id": "libfile_fde3_f-a01be75772848191a6230469a877eb7b_3412496c49588191aff3a917ba3b8e29",
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Main_Ship_Overview_v0_12_Combined_Assembly.step",
+      "file_id": "file_00000000f9b48211a9d7c8fa30fc42f5",
+      "library_file_id": "libfile_fde3_f-9c831445e5508191ab166de4269a2cb3_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 66415451,
+      "created_at": "2026-12-13T07:20:30.885662+00:00",
+      "modified_at": "2026-12-13T07:20:30.885662+00:00",
+      "model_family_id": "CAD-ASSEMBLY",
+      "selection_status": "working_reference",
+      "normalized_filename": "FSP_Main_Ship_Overview_v0_12_Combined_Assembly.step",
+      "reference_library_id": "libfile_fde3_f-9c831445e5508191ab166de4269a2cb3_3412496c49588191aff3a917ba3b8e29",
+      "matching_layout_json": "FSP_Main_Ship_Overview_v0_12_layout.json",
+      "matching_layout_library_id": "libfile_fde3_f-a01be75772848191a6230469a877eb7b_3412496c49588191aff3a917ba3b8e29",
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Cassette_Envelope_v0_1(1).step",
+      "file_id": "file_00000000aa2482119e64d83b3ec8697e",
+      "library_file_id": "libfile_fcb5d031941481919dd2124eaf5de9e9",
+      "library_version": null,
+      "size_bytes": 23430,
+      "created_at": "2026-12-06T09:26:54.819230+00:00",
+      "modified_at": "2026-12-06T09:26:54.819230+00:00",
+      "model_family_id": "CAD-CASSETTE",
+      "selection_status": "possible_duplicate_unverified",
+      "normalized_filename": "FSP_Cassette_Envelope_v0_1.step",
+      "reference_library_id": "libfile_44e98c9e81dc81918505edb0cb16797d",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Cassette_Envelope_v0_1.step",
+      "file_id": "file_00000000cf0882118333915e6b4876a4",
+      "library_file_id": "libfile_44e98c9e81dc81918505edb0cb16797d",
+      "library_version": null,
+      "size_bytes": 23430,
+      "created_at": "2026-12-06T09:26:44.938569+00:00",
+      "modified_at": "2026-12-06T09:26:44.938569+00:00",
+      "model_family_id": "CAD-CASSETTE",
+      "selection_status": "historical_revision",
+      "normalized_filename": "FSP_Cassette_Envelope_v0_1.step",
+      "reference_library_id": "libfile_44e98c9e81dc81918505edb0cb16797d",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Cassette_v0_2_Closed.step",
+      "file_id": "file_000000009fe8820787dde6564eea4dc7",
+      "library_file_id": "libfile_be5276b90b688191883df0b17bb4ed6b",
+      "library_version": null,
+      "size_bytes": 286697,
+      "created_at": "2026-12-06T09:50:30.425529+00:00",
+      "modified_at": "2026-12-06T09:50:30.425529+00:00",
+      "model_family_id": "CAD-CASSETTE",
+      "selection_status": "working_reference",
+      "normalized_filename": "FSP_Cassette_v0_2_Closed.step",
+      "reference_library_id": "libfile_be5276b90b688191883df0b17bb4ed6b",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Cassette_v0_2_Open.step",
+      "file_id": "file_00000000d45c8207ab35fc6220306eca",
+      "library_file_id": "libfile_a2749da802b08191b2aaab420192e79b",
+      "library_version": null,
+      "size_bytes": 286778,
+      "created_at": "2026-12-06T09:50:27.852344+00:00",
+      "modified_at": "2026-12-06T09:50:27.852344+00:00",
+      "model_family_id": "CAD-CASSETTE",
+      "selection_status": "working_reference",
+      "normalized_filename": "FSP_Cassette_v0_2_Open.step",
+      "reference_library_id": "libfile_a2749da802b08191b2aaab420192e79b",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Main_Engine_Placeholder_v0_1(1).step",
+      "file_id": "file_0000000027948207817a1c49aa716f87",
+      "library_file_id": "libfile_1370e863d4388191ae9d5fcc37b39391",
+      "library_version": null,
+      "size_bytes": 8319,
+      "created_at": "2026-12-06T11:06:41.109100+00:00",
+      "modified_at": "2026-12-06T11:06:41.109100+00:00",
+      "model_family_id": "CAD-ENGINE",
+      "selection_status": "possible_duplicate_unverified",
+      "normalized_filename": "FSP_Main_Engine_Placeholder_v0_1.step",
+      "reference_library_id": "libfile_1c0839f1ceac8191b98924e8dfbf5697",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Main_Engine_Placeholder_v0_1.step",
+      "file_id": "file_000000000db88207aca846d38942f8c9",
+      "library_file_id": "libfile_1c0839f1ceac8191b98924e8dfbf5697",
+      "library_version": null,
+      "size_bytes": 8319,
+      "created_at": "2026-12-06T11:06:33.943970+00:00",
+      "modified_at": "2026-12-06T11:06:33.943970+00:00",
+      "model_family_id": "CAD-ENGINE",
+      "selection_status": "historical_revision",
+      "normalized_filename": "FSP_Main_Engine_Placeholder_v0_1.step",
+      "reference_library_id": "libfile_1c0839f1ceac8191b98924e8dfbf5697",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Main_Engine_Placeholder_v0_2.step",
+      "file_id": "file_0000000026d08207b40cf9468fce2736",
+      "library_file_id": "libfile_05bd6c9a09588191bf5856f4d871d689",
+      "library_version": null,
+      "size_bytes": 104766,
+      "created_at": "2026-12-06T11:08:54.439330+00:00",
+      "modified_at": "2026-12-06T11:08:54.439330+00:00",
+      "model_family_id": "CAD-ENGINE",
+      "selection_status": "historical_revision",
+      "normalized_filename": "FSP_Main_Engine_Placeholder_v0_2.step",
+      "reference_library_id": "libfile_05bd6c9a09588191bf5856f4d871d689",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Main_Engine_Placeholder_v0_3.step",
+      "file_id": "file_000000001b188211b69184e915d4d693",
+      "library_file_id": "libfile_ed74ac92776481918837c2d3028d5920",
+      "library_version": null,
+      "size_bytes": 159622,
+      "created_at": "2026-12-06T11:11:03.128739+00:00",
+      "modified_at": "2026-12-06T11:11:03.128739+00:00",
+      "model_family_id": "CAD-ENGINE",
+      "selection_status": "historical_revision",
+      "normalized_filename": "FSP_Main_Engine_Placeholder_v0_3.step",
+      "reference_library_id": "libfile_ed74ac92776481918837c2d3028d5920",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Main_Engine_Placeholder_v0_3.step",
+      "file_id": "file_00000000f8b4820785f0d07b51a89ef1",
+      "library_file_id": "libfile_fde3_f-3205cfeb77788191854080d66f449498_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 159622,
+      "created_at": "2026-12-13T09:36:21.620638+00:00",
+      "modified_at": "2026-12-13T09:36:21.620638+00:00",
+      "model_family_id": "CAD-ENGINE",
+      "selection_status": "possible_duplicate_unverified",
+      "normalized_filename": "FSP_Main_Engine_Placeholder_v0_3.step",
+      "reference_library_id": "libfile_ed74ac92776481918837c2d3028d5920",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Main_Engine_Placeholder_v0_4_Pulse_Motors.step",
+      "file_id": "file_00000000046c82118fdf9e1e797b8851",
+      "library_file_id": "libfile_fde3_f-4fb2666c0e348191b350388a924c4d5e_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 168117,
+      "created_at": "2026-12-13T09:38:22.197308+00:00",
+      "modified_at": "2026-12-13T09:38:22.197308+00:00",
+      "model_family_id": "CAD-ENGINE",
+      "selection_status": "historical_revision",
+      "normalized_filename": "FSP_Main_Engine_Placeholder_v0_4_Pulse_Motors.step",
+      "reference_library_id": "libfile_fde3_f-4fb2666c0e348191b350388a924c4d5e_3412496c49588191aff3a917ba3b8e29",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Main_Engine_Placeholder_v0_5_Modular.step",
+      "file_id": "file_00000000150882078e5521956fd87894",
+      "library_file_id": "libfile_fde3_f-1ee0629a7b3081919fcd5260fc408031_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 557846,
+      "created_at": "2026-12-13T09:41:35.503622+00:00",
+      "modified_at": "2026-12-13T09:41:35.503622+00:00",
+      "model_family_id": "CAD-ENGINE",
+      "selection_status": "historical_revision",
+      "normalized_filename": "FSP_Main_Engine_Placeholder_v0_5_Modular.step",
+      "reference_library_id": "libfile_fde3_f-1ee0629a7b3081919fcd5260fc408031_3412496c49588191aff3a917ba3b8e29",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Main_Engine_Placeholder_v0_6_Rotated.step",
+      "file_id": "file_000000007504821198a038a87d1d6bce",
+      "library_file_id": "libfile_fde3_f-133213767bf88191a0932fd5b85b344a_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 608314,
+      "created_at": "2026-12-13T09:53:59.698501+00:00",
+      "modified_at": "2026-12-13T09:53:59.698501+00:00",
+      "model_family_id": "CAD-ENGINE",
+      "selection_status": "working_reference",
+      "normalized_filename": "FSP_Main_Engine_Placeholder_v0_6_Rotated.step",
+      "reference_library_id": "libfile_fde3_f-133213767bf88191a0932fd5b85b344a_3412496c49588191aff3a917ba3b8e29",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Feeding_Module_Placeholder_v0_1.step",
+      "file_id": "file_00000000978c82119de384429be6e86a",
+      "library_file_id": "libfile_a2725b56bec08191ba1b229ac7db8983",
+      "library_version": null,
+      "size_bytes": 33746,
+      "created_at": "2026-12-06T16:07:35.507150+00:00",
+      "modified_at": "2026-12-06T16:07:35.507150+00:00",
+      "model_family_id": "CAD-FEED",
+      "selection_status": "historical_revision",
+      "normalized_filename": "FSP_Feeding_Module_Placeholder_v0_1.step",
+      "reference_library_id": "libfile_a2725b56bec08191ba1b229ac7db8983",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Feeding_Module_Placeholder_v0_2.step",
+      "file_id": "file_0000000029fc82079cdaf3f89b854355",
+      "library_file_id": "libfile_fde3_f-3ba42e9b393881919f2f23b8691c30eb_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 251479,
+      "created_at": "2026-12-13T06:32:05.167596+00:00",
+      "modified_at": "2026-12-13T06:32:05.167596+00:00",
+      "model_family_id": "CAD-FEED",
+      "selection_status": "working_reference",
+      "normalized_filename": "FSP_Feeding_Module_Placeholder_v0_2.step",
+      "reference_library_id": "libfile_fde3_f-3ba42e9b393881919f2f23b8691c30eb_3412496c49588191aff3a917ba3b8e29",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Full_Matrix_Industrial_Module_Placeholder_v0_1.step",
+      "file_id": "file_000000002d80820781e09daa1c5c2473",
+      "library_file_id": "libfile_fde3_f-a6df91787aac8191b316809c8623eeec_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 1219575,
+      "created_at": "2026-12-13T11:03:26.583448+00:00",
+      "modified_at": "2026-12-13T11:03:26.583448+00:00",
+      "model_family_id": "CAD-FULL-MATRIX-PAYLOAD",
+      "selection_status": "working_reference",
+      "normalized_filename": "FSP_Full_Matrix_Industrial_Module_Placeholder_v0_1.step",
+      "reference_library_id": "libfile_fde3_f-a6df91787aac8191b316809c8623eeec_3412496c49588191aff3a917ba3b8e29",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_HBM-25_v0_1_Placeholder.step",
+      "file_id": "file_00000000d4b482a7b5f991262c8be032",
+      "library_file_id": "libfile_fde3_f-015ac145ccfc819192aa6ef3e34c9304_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 91653,
+      "created_at": "2026-12-17T10:41:58.444409+00:00",
+      "modified_at": "2026-12-17T10:41:58.444409+00:00",
+      "model_family_id": "CAD-HBM",
+      "selection_status": "working_reference",
+      "normalized_filename": "FSP_HBM-25_v0_1_Placeholder.step",
+      "reference_library_id": "libfile_fde3_f-015ac145ccfc819192aa6ef3e34c9304_3412496c49588191aff3a917ba3b8e29",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Heavy_Robot_Arm_v0_1_Extended(1).step",
+      "file_id": "file_0000000076ac82079fdb6af8f4847579",
+      "library_file_id": "libfile_9f16fe7a46c08191b46d60c26899276e",
+      "library_version": null,
+      "size_bytes": 273692,
+      "created_at": "2026-12-06T16:12:45.416976+00:00",
+      "modified_at": "2026-12-06T16:12:45.416976+00:00",
+      "model_family_id": "CAD-HEAVY-ARM",
+      "selection_status": "possible_duplicate_unverified",
+      "normalized_filename": "FSP_Heavy_Robot_Arm_v0_1_Extended.step",
+      "reference_library_id": "libfile_563bb2c717d08191b07b3ab931bf081d",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Heavy_Robot_Arm_v0_1_Extended.step",
+      "file_id": "file_00000000cbbc8207ac9c593f3670da77",
+      "library_file_id": "libfile_563bb2c717d08191b07b3ab931bf081d",
+      "library_version": null,
+      "size_bytes": 273692,
+      "created_at": "2026-12-06T16:12:33.252096+00:00",
+      "modified_at": "2026-12-06T16:12:33.252096+00:00",
+      "model_family_id": "CAD-HEAVY-ARM",
+      "selection_status": "working_reference",
+      "normalized_filename": "FSP_Heavy_Robot_Arm_v0_1_Extended.step",
+      "reference_library_id": "libfile_563bb2c717d08191b07b3ab931bf081d",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Heavy_Robot_Arm_v0_1_Folded.step",
+      "file_id": "file_00000000196082118f21c7d30bd179cb",
+      "library_file_id": "libfile_fcea833e08f08191be6c2d1541fbb037",
+      "library_version": "1",
+      "size_bytes": 274403,
+      "created_at": "2026-12-06T16:12:35.903466+00:00",
+      "modified_at": "2026-12-06T16:12:53.856394+00:00",
+      "model_family_id": "CAD-HEAVY-ARM",
+      "selection_status": "working_reference",
+      "normalized_filename": "FSP_Heavy_Robot_Arm_v0_1_Folded.step",
+      "reference_library_id": "libfile_fcea833e08f08191be6c2d1541fbb037",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Full_Ship_v0_13_Industrial_Deployed(1).step",
+      "file_id": "file_00000000133082118cbd8350860df181",
+      "library_file_id": "libfile_fde3_f-523ba6530ab481918a9bc9f46dd50dd2_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 68517489,
+      "created_at": "2026-12-13T11:10:06.118616+00:00",
+      "modified_at": "2026-12-13T11:10:06.118616+00:00",
+      "model_family_id": "CAD-INDUSTRIAL-SHIP",
+      "selection_status": "possible_duplicate_unverified",
+      "normalized_filename": "FSP_Full_Ship_v0_13_Industrial_Deployed.step",
+      "reference_library_id": "libfile_fde3_f-81b32afc11b081919d65a74953524507_3412496c49588191aff3a917ba3b8e29",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Full_Ship_v0_13_Industrial_Deployed.step",
+      "file_id": "file_0000000014e48211929a33a8d9a639b4",
+      "library_file_id": "libfile_fde3_f-81b32afc11b081919d65a74953524507_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 68517489,
+      "created_at": "2026-12-13T11:09:42.908438+00:00",
+      "modified_at": "2026-12-13T11:09:42.908438+00:00",
+      "model_family_id": "CAD-INDUSTRIAL-SHIP",
+      "selection_status": "working_reference",
+      "normalized_filename": "FSP_Full_Ship_v0_13_Industrial_Deployed.step",
+      "reference_library_id": "libfile_fde3_f-81b32afc11b081919d65a74953524507_3412496c49588191aff3a917ba3b8e29",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Raw_Material_Cube_Production_Placeholder_v0_1.step",
+      "file_id": "file_000000006b248211b690c1c23cb73064",
+      "library_file_id": "libfile_fde3_f-96ab9f7ef60c819197d2955e7b7df366_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 1550998,
+      "created_at": "2026-12-13T10:11:58.967810+00:00",
+      "modified_at": "2026-12-13T10:11:58.967810+00:00",
+      "model_family_id": "CAD-ISRU-CUBE",
+      "selection_status": "historical_revision",
+      "normalized_filename": "FSP_Raw_Material_Cube_Production_Placeholder_v0_1.step",
+      "reference_library_id": "libfile_fde3_f-96ab9f7ef60c819197d2955e7b7df366_3412496c49588191aff3a917ba3b8e29",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Raw_Material_Cube_Production_Placeholder_v0_2_Box.step",
+      "file_id": "file_00000000d768821187ef1e3b55089bd6",
+      "library_file_id": "libfile_fde3_f-b80bfc5313b081919409ddd230b46de7_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 695709,
+      "created_at": "2026-12-13T10:18:33.533578+00:00",
+      "modified_at": "2026-12-13T10:18:33.533578+00:00",
+      "model_family_id": "CAD-ISRU-CUBE",
+      "selection_status": "working_reference",
+      "normalized_filename": "FSP_Raw_Material_Cube_Production_Placeholder_v0_2_Box.step",
+      "reference_library_id": "libfile_fde3_f-b80bfc5313b081919409ddd230b46de7_3412496c49588191aff3a917ba3b8e29",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_raw_cube_excavator_v2.step",
+      "file_id": "file_00000000bb6c8207bc2bb684e8e143a8",
+      "library_file_id": "libfile_fde3_f-6d5cdff00d788191b519ea5e1d76841b_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 816908,
+      "created_at": "2026-12-14T14:52:26.260960+00:00",
+      "modified_at": "2026-12-14T14:52:26.260960+00:00",
+      "model_family_id": "CAD-ISRU-TRUNK",
+      "selection_status": "historical_revision",
+      "normalized_filename": "FSP_raw_cube_excavator_v2.step",
+      "reference_library_id": "libfile_fde3_f-6d5cdff00d788191b519ea5e1d76841b_3412496c49588191aff3a917ba3b8e29",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_raw_cube_excavator_v3_snabel.step",
+      "file_id": "file_000000003d18820ab20bc92f90208f59",
+      "library_file_id": "libfile_fde3_f-98b11c3158948191bbf35cae3b61ce09_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 1452691,
+      "created_at": "2026-12-15T03:30:28.833459+00:00",
+      "modified_at": "2026-12-15T03:30:28.833459+00:00",
+      "model_family_id": "CAD-ISRU-TRUNK",
+      "selection_status": "working_reference",
+      "normalized_filename": "FSP_raw_cube_excavator_v3_snabel.step",
+      "reference_library_id": "libfile_fde3_f-98b11c3158948191bbf35cae3b61ce09_3412496c49588191aff3a917ba3b8e29",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Landing_Leg_Placeholder_v0_1_Deployed.step",
+      "file_id": "file_000000008c88821190235b41eb46c3b4",
+      "library_file_id": "libfile_fde3_f-93730c1f11748191894c597eb159013e_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 170612,
+      "created_at": "2026-12-13T10:04:47.784902+00:00",
+      "modified_at": "2026-12-13T10:04:47.784902+00:00",
+      "model_family_id": "CAD-LANDING",
+      "selection_status": "working_reference",
+      "normalized_filename": "FSP_Landing_Leg_Placeholder_v0_1_Deployed.step",
+      "reference_library_id": "libfile_fde3_f-93730c1f11748191894c597eb159013e_3412496c49588191aff3a917ba3b8e29",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Landing_Leg_Placeholder_v0_1_Stowed.step",
+      "file_id": "file_000000002520820784233835ebefcd5b",
+      "library_file_id": "libfile_fde3_f-cc971c3cc9b48191a5f352a56af51ecf_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 170291,
+      "created_at": "2026-12-13T10:04:44.834034+00:00",
+      "modified_at": "2026-12-13T10:04:44.834034+00:00",
+      "model_family_id": "CAD-LANDING",
+      "selection_status": "working_reference",
+      "normalized_filename": "FSP_Landing_Leg_Placeholder_v0_1_Stowed.step",
+      "reference_library_id": "libfile_fde3_f-cc971c3cc9b48191a5f352a56af51ecf_3412496c49588191aff3a917ba3b8e29",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Main_Ship_Overview_v0_1.step",
+      "file_id": "file_00000000ede0820ab7798dbbdb481fee",
+      "library_file_id": "libfile_6c26974981a08191ac9ba88d81a54686",
+      "library_version": null,
+      "size_bytes": 26301296,
+      "created_at": "2026-12-06T13:56:52.775747+00:00",
+      "modified_at": "2026-12-06T13:56:52.775747+00:00",
+      "model_family_id": "CAD-MATRIX",
+      "selection_status": "historical_revision",
+      "normalized_filename": "FSP_Main_Ship_Overview_v0_1.step",
+      "reference_library_id": "libfile_6c26974981a08191ac9ba88d81a54686",
+      "matching_layout_json": "FSP_Main_Ship_Overview_v0_1_layout.json",
+      "matching_layout_library_id": "libfile_3822574ce7ec8191aee617cd2855c5d8",
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Main_Ship_Overview_v0_10_Hex_Aligned_Frame.step",
+      "file_id": "file_000000004ce0820783347b0edee50d88",
+      "library_file_id": "libfile_fde3_f-00e71c52a57c81919ffa2817515901eb_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 27042014,
+      "created_at": "2026-12-13T05:39:39.863022+00:00",
+      "modified_at": "2026-12-13T05:39:39.863022+00:00",
+      "model_family_id": "CAD-MATRIX",
+      "selection_status": "historical_revision",
+      "normalized_filename": "FSP_Main_Ship_Overview_v0_10_Hex_Aligned_Frame.step",
+      "reference_library_id": "libfile_fde3_f-00e71c52a57c81919ffa2817515901eb_3412496c49588191aff3a917ba3b8e29",
+      "matching_layout_json": "FSP_Main_Ship_Overview_v0_10_layout.json",
+      "matching_layout_library_id": "libfile_fde3_f-1e3744a2d2248191abb912aced18a697_3412496c49588191aff3a917ba3b8e29",
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Main_Ship_Overview_v0_11_Main_Matrix.step",
+      "file_id": "file_00000000249c8207a52cc69f6dc4e2e2",
+      "library_file_id": "libfile_fde3_f-1987eb0677688191b1d7e930a81aa2fd_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 58307792,
+      "created_at": "2026-12-13T05:57:00.481018+00:00",
+      "modified_at": "2026-12-13T05:57:00.481018+00:00",
+      "model_family_id": "CAD-MATRIX",
+      "selection_status": "working_reference",
+      "normalized_filename": "FSP_Main_Ship_Overview_v0_11_Main_Matrix.step",
+      "reference_library_id": "libfile_fde3_f-1987eb0677688191b1d7e930a81aa2fd_3412496c49588191aff3a917ba3b8e29",
+      "matching_layout_json": "FSP_Main_Ship_Overview_v0_11_layout.json",
+      "matching_layout_library_id": "libfile_fde3_f-5bcb379fa3c481918a82a7c9f8f15b08_3412496c49588191aff3a917ba3b8e29",
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Main_Ship_Overview_v0_2_Rails.step",
+      "file_id": "file_00000000b530820aa3defb0028094ef9",
+      "library_file_id": "libfile_0a27daa52c608191925224a7b7afd22b",
+      "library_version": null,
+      "size_bytes": 31864607,
+      "created_at": "2026-12-06T14:02:37.171439+00:00",
+      "modified_at": "2026-12-06T14:02:37.171439+00:00",
+      "model_family_id": "CAD-MATRIX",
+      "selection_status": "historical_revision",
+      "normalized_filename": "FSP_Main_Ship_Overview_v0_2_Rails.step",
+      "reference_library_id": "libfile_0a27daa52c608191925224a7b7afd22b",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Main_Ship_Overview_v0_3_Reduced_Frame.step",
+      "file_id": "file_00000000dbe08211b5acb08ba46d2f4e",
+      "library_file_id": "libfile_766c5e5c65588191a9292598239340f7",
+      "library_version": "1",
+      "size_bytes": 28836922,
+      "created_at": "2026-12-06T15:32:29.508105+00:00",
+      "modified_at": "2026-12-06T15:33:09.322742+00:00",
+      "model_family_id": "CAD-MATRIX",
+      "selection_status": "historical_revision",
+      "normalized_filename": "FSP_Main_Ship_Overview_v0_3_Reduced_Frame.step",
+      "reference_library_id": "libfile_766c5e5c65588191a9292598239340f7",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Main_Ship_Overview_v0_4_Mid_Frame.step",
+      "file_id": "file_00000000da448211aac509c74ad43b8c",
+      "library_file_id": "libfile_56549863bd708191af8a9933d3566bb1",
+      "library_version": "1",
+      "size_bytes": 36848205,
+      "created_at": "2026-12-06T15:46:25.883349+00:00",
+      "modified_at": "2026-12-06T15:47:00.990406+00:00",
+      "model_family_id": "CAD-MATRIX",
+      "selection_status": "historical_revision",
+      "normalized_filename": "FSP_Main_Ship_Overview_v0_4_Mid_Frame.step",
+      "reference_library_id": "libfile_56549863bd708191af8a9933d3566bb1",
+      "matching_layout_json": "FSP_Main_Ship_Overview_v0_4_layout.json",
+      "matching_layout_library_id": "libfile_c1e41ff12cd481919bf31bb5519da34b",
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Main_Ship_Overview_v0_5_Radial_Frame.step",
+      "file_id": "file_000000006fd48207ad52ea16bf87e317",
+      "library_file_id": "libfile_69bc4e2d70648191a169c7851caa36d6",
+      "library_version": null,
+      "size_bytes": 41217283,
+      "created_at": "2026-12-07T01:06:40.262511+00:00",
+      "modified_at": "2026-12-07T01:06:40.262511+00:00",
+      "model_family_id": "CAD-MATRIX",
+      "selection_status": "historical_revision",
+      "normalized_filename": "FSP_Main_Ship_Overview_v0_5_Radial_Frame.step",
+      "reference_library_id": "libfile_69bc4e2d70648191a169c7851caa36d6",
+      "matching_layout_json": "FSP_Main_Ship_Overview_v0_5_layout.json",
+      "matching_layout_library_id": "libfile_9ca392cc8fd08191924322950703ad4c",
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Main_Ship_Overview_v0_6_Open_Cargo.step",
+      "file_id": "file_00000000731c8207abcc33d1d4219e47",
+      "library_file_id": "libfile_364015657fac819188d36ba499d72506",
+      "library_version": null,
+      "size_bytes": 30641067,
+      "created_at": "2026-12-07T01:20:27.128304+00:00",
+      "modified_at": "2026-12-07T01:20:27.128304+00:00",
+      "model_family_id": "CAD-MATRIX",
+      "selection_status": "historical_revision",
+      "normalized_filename": "FSP_Main_Ship_Overview_v0_6_Open_Cargo.step",
+      "reference_library_id": "libfile_364015657fac819188d36ba499d72506",
+      "matching_layout_json": "FSP_Main_Ship_Overview_v0_6_layout.json",
+      "matching_layout_library_id": "libfile_e37cafa51ad481919dcde459883c1f50",
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Main_Ship_Overview_v0_7_External_Propulsion.step",
+      "file_id": "file_000000009920820783fd28e281e12b00",
+      "library_file_id": "libfile_08c2fe65fa508191a4ef0667f3add471",
+      "library_version": null,
+      "size_bytes": 41859746,
+      "created_at": "2026-12-07T02:38:00.299142+00:00",
+      "modified_at": "2026-12-07T02:38:00.299142+00:00",
+      "model_family_id": "CAD-MATRIX",
+      "selection_status": "historical_revision",
+      "normalized_filename": "FSP_Main_Ship_Overview_v0_7_External_Propulsion.step",
+      "reference_library_id": "libfile_08c2fe65fa508191a4ef0667f3add471",
+      "matching_layout_json": "FSP_Main_Ship_Overview_v0_7_layout.json",
+      "matching_layout_library_id": "libfile_b8cd9c8fc92881919311a923b0c266ee",
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Main_Ship_Overview_v0_8_Complete_Bottom.step",
+      "file_id": "file_0000000086ec8211ab4d2abe6f369f5e",
+      "library_file_id": "libfile_e0ab6325f9b88191ba61833b9dedc96f",
+      "library_version": null,
+      "size_bytes": 41312391,
+      "created_at": "2026-12-07T05:00:23.273829+00:00",
+      "modified_at": "2026-12-07T05:00:23.273829+00:00",
+      "model_family_id": "CAD-MATRIX",
+      "selection_status": "historical_revision",
+      "normalized_filename": "FSP_Main_Ship_Overview_v0_8_Complete_Bottom.step",
+      "reference_library_id": "libfile_e0ab6325f9b88191ba61833b9dedc96f",
+      "matching_layout_json": "FSP_Main_Ship_Overview_v0_8_layout.json",
+      "matching_layout_library_id": "libfile_a2c093353a0881918d1717da74cfff72",
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Main_Ship_Overview_v0_9_Cassette_Support.step",
+      "file_id": "file_00000000fe048207aeccddb84a5d6a6a",
+      "library_file_id": "libfile_7a6d69fc19448191a1eec3cb2986cb57",
+      "library_version": null,
+      "size_bytes": 49334859,
+      "created_at": "2026-12-07T05:22:21.510526+00:00",
+      "modified_at": "2026-12-07T05:22:21.510526+00:00",
+      "model_family_id": "CAD-MATRIX",
+      "selection_status": "historical_revision",
+      "normalized_filename": "FSP_Main_Ship_Overview_v0_9_Cassette_Support.step",
+      "reference_library_id": "libfile_7a6d69fc19448191a1eec3cb2986cb57",
+      "matching_layout_json": "FSP_Main_Ship_Overview_v0_9_layout.json",
+      "matching_layout_library_id": "libfile_a565aebf9f808191a786f6815aa419ca",
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Propulsion_Layout_v0_1_Three_Towers.step",
+      "file_id": "file_00000000eec88207b49cc53f87d37a67",
+      "library_file_id": "libfile_f015aa8d0fbc8191b2750b3deb1ffc78",
+      "library_version": null,
+      "size_bytes": 4452344,
+      "created_at": "2026-12-07T11:03:53.238540+00:00",
+      "modified_at": "2026-12-07T11:03:53.238540+00:00",
+      "model_family_id": "CAD-PROPULSION",
+      "selection_status": "historical_revision",
+      "normalized_filename": "FSP_Propulsion_Layout_v0_1_Three_Towers.step",
+      "reference_library_id": "libfile_f015aa8d0fbc8191b2750b3deb1ffc78",
+      "matching_layout_json": "FSP_Propulsion_Layout_v0_1.json",
+      "matching_layout_library_id": "libfile_369dce0ad22c8191a81987acd86a2a31",
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Propulsion_Layout_v0_2_Five_Cells.step",
+      "file_id": "file_000000001e5c8211825c6f20bf953f0d",
+      "library_file_id": "libfile_fde3_f-9850be709d10819187c8c733e6829f84_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 9305173,
+      "created_at": "2026-12-13T06:09:46.257625+00:00",
+      "modified_at": "2026-12-13T06:09:46.257625+00:00",
+      "model_family_id": "CAD-PROPULSION",
+      "selection_status": "historical_revision",
+      "normalized_filename": "FSP_Propulsion_Layout_v0_2_Five_Cells.step",
+      "reference_library_id": "libfile_fde3_f-9850be709d10819187c8c733e6829f84_3412496c49588191aff3a917ba3b8e29",
+      "matching_layout_json": "FSP_Propulsion_Layout_v0_2.json",
+      "matching_layout_library_id": "libfile_fde3_f-ecbf4a6cbb248191a3f2418fda92aeb9_3412496c49588191aff3a917ba3b8e29",
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Propulsion_Layout_v0_3_Integrated_Feeders.step",
+      "file_id": "file_00000000dc188211a978bff03e8c45c7",
+      "library_file_id": "libfile_fde3_f-148a6965a170819189ebd1eb02cd20db_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 9468769,
+      "created_at": "2026-12-13T06:35:11.945459+00:00",
+      "modified_at": "2026-12-13T06:35:11.945459+00:00",
+      "model_family_id": "CAD-PROPULSION",
+      "selection_status": "historical_revision",
+      "normalized_filename": "FSP_Propulsion_Layout_v0_3_Integrated_Feeders.step",
+      "reference_library_id": "libfile_fde3_f-148a6965a170819189ebd1eb02cd20db_3412496c49588191aff3a917ba3b8e29",
+      "matching_layout_json": "FSP_Propulsion_Layout_v0_3.json",
+      "matching_layout_library_id": "libfile_fde3_f-24fb6656644081918ae4a5ed81a1e3d9_3412496c49588191aff3a917ba3b8e29",
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Propulsion_Layout_v0_4_Centered_Feeders.step",
+      "file_id": "file_0000000000248211a74979a25aa6b4f7",
+      "library_file_id": "libfile_fde3_f-4965ac746a488191a920fcf14209f47a_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 9471025,
+      "created_at": "2026-12-13T06:52:32.102631+00:00",
+      "modified_at": "2026-12-13T06:52:32.102631+00:00",
+      "model_family_id": "CAD-PROPULSION",
+      "selection_status": "historical_revision",
+      "normalized_filename": "FSP_Propulsion_Layout_v0_4_Centered_Feeders.step",
+      "reference_library_id": "libfile_fde3_f-4965ac746a488191a920fcf14209f47a_3412496c49588191aff3a917ba3b8e29",
+      "matching_layout_json": "FSP_Propulsion_Layout_v0_4.json",
+      "matching_layout_library_id": "libfile_fde3_f-9c6440a897ac8191bc49b7fd63e08757_3412496c49588191aff3a917ba3b8e29",
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Propulsion_Layout_v0_5_Modular_Engine.step",
+      "file_id": "file_000000007d888207bfcc0b0328cc2cef",
+      "library_file_id": "libfile_fde3_f-abd0ef4f17508191b62c484af70061f7_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 9932340,
+      "created_at": "2026-12-13T09:44:13.011342+00:00",
+      "modified_at": "2026-12-13T09:44:13.011342+00:00",
+      "model_family_id": "CAD-PROPULSION",
+      "selection_status": "historical_revision",
+      "normalized_filename": "FSP_Propulsion_Layout_v0_5_Modular_Engine.step",
+      "reference_library_id": "libfile_fde3_f-abd0ef4f17508191b62c484af70061f7_3412496c49588191aff3a917ba3b8e29",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Propulsion_Layout_v0_6_Service_Frame.step",
+      "file_id": "file_000000000fb48207aa0be6574786c495",
+      "library_file_id": "libfile_fde3_f-abe6a7e9c8508191851889cd27189409_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 11371478,
+      "created_at": "2026-12-13T09:50:10.478837+00:00",
+      "modified_at": "2026-12-13T09:50:10.478837+00:00",
+      "model_family_id": "CAD-PROPULSION",
+      "selection_status": "historical_revision",
+      "normalized_filename": "FSP_Propulsion_Layout_v0_6_Service_Frame.step",
+      "reference_library_id": "libfile_fde3_f-abe6a7e9c8508191851889cd27189409_3412496c49588191aff3a917ba3b8e29",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Propulsion_Layout_v0_7_Rotated_Motor.step",
+      "file_id": "file_0000000082a8821184c017d604a5c6e0",
+      "library_file_id": "libfile_fde3_f-51c8feee318481919f2c97889d043b8c_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 11422003,
+      "created_at": "2026-12-13T09:53:56.526286+00:00",
+      "modified_at": "2026-12-13T09:53:56.526286+00:00",
+      "model_family_id": "CAD-PROPULSION",
+      "selection_status": "working_reference",
+      "normalized_filename": "FSP_Propulsion_Layout_v0_7_Rotated_Motor.step",
+      "reference_library_id": "libfile_fde3_f-51c8feee318481919f2c97889d043b8c_3412496c49588191aff3a917ba3b8e29",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_T_Rail_Network_and_Robots_v0_1.step",
+      "file_id": "file_0000000035c8820aaa411a3ccbc9df4e",
+      "library_file_id": "libfile_5a96db56428c8191a970a6f73b3df09b",
+      "library_version": null,
+      "size_bytes": 2353749,
+      "created_at": "2026-12-06T14:02:39.204403+00:00",
+      "modified_at": "2026-12-06T14:02:39.204403+00:00",
+      "model_family_id": "CAD-RAIL",
+      "selection_status": "working_reference",
+      "normalized_filename": "FSP_T_Rail_Network_and_Robots_v0_1.step",
+      "reference_library_id": "libfile_5a96db56428c8191a970a6f73b3df09b",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_RCS_Module_Placeholder_v0_1.step",
+      "file_id": "file_000000007cc08207b4c3ffc464f10c5c",
+      "library_file_id": "libfile_fde3_f-8d2b655cfb68819190776b18147eb736_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 105758,
+      "created_at": "2026-12-13T07:00:23.959845+00:00",
+      "modified_at": "2026-12-13T07:00:23.959845+00:00",
+      "model_family_id": "CAD-RCS",
+      "selection_status": "working_reference",
+      "normalized_filename": "FSP_RCS_Module_Placeholder_v0_1.step",
+      "reference_library_id": "libfile_fde3_f-8d2b655cfb68819190776b18147eb736_3412496c49588191aff3a917ba3b8e29",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Service_Station_Placeholder_v0_1.step",
+      "file_id": "file_000000005b848207a8bbc25cf8fb92ac",
+      "library_file_id": "libfile_a82a6f1253cc8191b403d7279ba5fcef",
+      "library_version": null,
+      "size_bytes": 35080,
+      "created_at": "2026-12-06T10:56:38.165876+00:00",
+      "modified_at": "2026-12-06T10:56:38.165876+00:00",
+      "model_family_id": "CAD-SERVICE",
+      "selection_status": "historical_revision",
+      "normalized_filename": "FSP_Service_Station_Placeholder_v0_1.step",
+      "reference_library_id": "libfile_a82a6f1253cc8191b403d7279ba5fcef",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Service_Station_Placeholder_v0_3.step",
+      "file_id": "file_0000000003348207ae4ce8bfe140f320",
+      "library_file_id": "libfile_4d646df0ce608191ba7bd0a88c5acc75",
+      "library_version": null,
+      "size_bytes": 213008,
+      "created_at": "2026-12-06T11:03:56.623730+00:00",
+      "modified_at": "2026-12-06T11:03:56.623730+00:00",
+      "model_family_id": "CAD-SERVICE",
+      "selection_status": "historical_revision",
+      "normalized_filename": "FSP_Service_Station_Placeholder_v0_3.step",
+      "reference_library_id": "libfile_4d646df0ce608191ba7bd0a88c5acc75",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Service_Station_Placeholder_v0_4_Side_Rail.step",
+      "file_id": "file_00000000f93482079aff238566b5c108",
+      "library_file_id": "libfile_fde3_f-305164ca517481919029345c6f4e8d23_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 244611,
+      "created_at": "2026-12-12T03:31:09.972358+00:00",
+      "modified_at": "2026-12-12T03:31:09.972358+00:00",
+      "model_family_id": "CAD-SERVICE",
+      "selection_status": "working_reference",
+      "normalized_filename": "FSP_Service_Station_Placeholder_v0_4_Side_Rail.step",
+      "reference_library_id": "libfile_fde3_f-305164ca517481919029345c6f4e8d23_3412496c49588191aff3a917ba3b8e29",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Full_Ship_v0_14_Tanker(1).step",
+      "file_id": "file_00000000140c8207a59d7476e4f7bd45",
+      "library_file_id": "libfile_fde3_f-e4f416ac6e3c81919c57c0e54e6816b6_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 67809022,
+      "created_at": "2026-12-13T11:17:42.700837+00:00",
+      "modified_at": "2026-12-13T11:17:42.700837+00:00",
+      "model_family_id": "CAD-TANKER",
+      "selection_status": "possible_duplicate_unverified",
+      "normalized_filename": "FSP_Full_Ship_v0_14_Tanker.step",
+      "reference_library_id": "libfile_fde3_f-09c9b8be57a4819194f9d78c0cc45170_3412496c49588191aff3a917ba3b8e29",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Full_Ship_v0_14_Tanker.step",
+      "file_id": "file_00000000e21c8207a38920f85e1f2ec6",
+      "library_file_id": "libfile_fde3_f-09c9b8be57a4819194f9d78c0cc45170_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 67809022,
+      "created_at": "2026-12-13T11:17:23.663658+00:00",
+      "modified_at": "2026-12-13T11:17:23.663658+00:00",
+      "model_family_id": "CAD-TANKER",
+      "selection_status": "working_reference",
+      "normalized_filename": "FSP_Full_Ship_v0_14_Tanker.step",
+      "reference_library_id": "libfile_fde3_f-09c9b8be57a4819194f9d78c0cc45170_3412496c49588191aff3a917ba3b8e29",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Underslung_Hex_Attachment_Placeholder_v0_1.step",
+      "file_id": "file_0000000096a88207b6257c2ae61245ef",
+      "library_file_id": "libfile_fde3_f-1521c509546881919c77a64510951ea8_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 58094,
+      "created_at": "2026-12-13T07:13:16.128120+00:00",
+      "modified_at": "2026-12-13T07:13:16.128120+00:00",
+      "model_family_id": "CAD-US-ATTACH",
+      "selection_status": "working_reference",
+      "normalized_filename": "FSP_Underslung_Hex_Attachment_Placeholder_v0_1.step",
+      "reference_library_id": "libfile_fde3_f-1521c509546881919c77a64510951ea8_3412496c49588191aff3a917ba3b8e29",
+      "matching_layout_json": null,
+      "matching_layout_library_id": null,
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    },
+    {
+      "filename": "FSP_Underslung_Industrial_Payload_Placeholder_v0_1.step",
+      "file_id": "file_00000000c3788207a9b33a59521a6823",
+      "library_file_id": "libfile_fde3_f-82112271721c8191ae118d99fd61d41d_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 1226869,
+      "created_at": "2026-12-13T07:13:13.123593+00:00",
+      "modified_at": "2026-12-13T07:13:13.123593+00:00",
+      "model_family_id": "CAD-US-PAYLOAD",
+      "selection_status": "working_reference",
+      "normalized_filename": "FSP_Underslung_Industrial_Payload_Placeholder_v0_1.step",
+      "reference_library_id": "libfile_fde3_f-82112271721c8191ae118d99fd61d41d_3412496c49588191aff3a917ba3b8e29",
+      "matching_layout_json": "FSP_Underslung_Industrial_Payload_v0_1_layout.json",
+      "matching_layout_library_id": "libfile_fde3_f-53883b6afb2881918ec7bf599e33fd4f_3412496c49588191aff3a917ba3b8e29",
+      "geometry_verification": "not_imported_or_geometrically_checked"
+    }
+  ],
+  "layout_json_inventory": [
+    {
+      "filename": "FSP_Main_Ship_Overview_v0_12_layout.json",
+      "file_id": "file_000000009c908207893ce70603820870",
+      "library_file_id": "libfile_fde3_f-a01be75772848191a6230469a877eb7b_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "1",
+      "size_bytes": 3528,
+      "created_at": "2026-12-13T07:20:33.686361+00:00",
+      "modified_at": "2026-12-13T07:21:03.324528+00:00"
+    },
+    {
+      "filename": "FSP_Underslung_Industrial_Payload_v0_1_layout.json",
+      "file_id": "file_00000000cc8482118df57d1b0b4c7d57",
+      "library_file_id": "libfile_fde3_f-53883b6afb2881918ec7bf599e33fd4f_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 2582,
+      "created_at": "2026-12-13T07:13:19.163211+00:00",
+      "modified_at": "2026-12-13T07:13:19.163211+00:00"
+    },
+    {
+      "filename": "FSP_Propulsion_Layout_v0_4.json",
+      "file_id": "file_0000000053e48207a3edfa7e7d29bcc9",
+      "library_file_id": "libfile_fde3_f-9c6440a897ac8191bc49b7fd63e08757_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 4142,
+      "created_at": "2026-12-13T06:52:34.895458+00:00",
+      "modified_at": "2026-12-13T06:52:34.895458+00:00"
+    },
+    {
+      "filename": "FSP_Propulsion_Layout_v0_3.json",
+      "file_id": "file_000000003818820787c607f010689090",
+      "library_file_id": "libfile_fde3_f-24fb6656644081918ae4a5ed81a1e3d9_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 3916,
+      "created_at": "2026-12-13T06:35:14.896091+00:00",
+      "modified_at": "2026-12-13T06:35:14.896091+00:00"
+    },
+    {
+      "filename": "FSP_Propulsion_Layout_v0_2.json",
+      "file_id": "file_00000000d66c8207bc89d246d2952b70",
+      "library_file_id": "libfile_fde3_f-ecbf4a6cbb248191a3f2418fda92aeb9_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 3279,
+      "created_at": "2026-12-13T06:09:49.039357+00:00",
+      "modified_at": "2026-12-13T06:09:49.039357+00:00"
+    },
+    {
+      "filename": "FSP_Main_Ship_Overview_v0_11_layout.json",
+      "file_id": "file_000000002d0482119fa2c502d08102d7",
+      "library_file_id": "libfile_fde3_f-5bcb379fa3c481918a82a7c9f8f15b08_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 2713,
+      "created_at": "2026-12-13T05:57:03.890591+00:00",
+      "modified_at": "2026-12-13T05:57:03.890591+00:00"
+    },
+    {
+      "filename": "FSP_Main_Ship_Overview_v0_10_layout.json",
+      "file_id": "file_00000000dc6082078cbeb00035db75d4",
+      "library_file_id": "libfile_fde3_f-1e3744a2d2248191abb912aced18a697_3412496c49588191aff3a917ba3b8e29",
+      "library_version": "0",
+      "size_bytes": 2255,
+      "created_at": "2026-12-13T05:39:42.775267+00:00",
+      "modified_at": "2026-12-13T05:39:42.775267+00:00"
+    },
+    {
+      "filename": "FSP_Propulsion_Layout_v0_1.json",
+      "file_id": "file_0000000037e88207b9bbb335314ecc69",
+      "library_file_id": "libfile_369dce0ad22c8191a81987acd86a2a31",
+      "library_version": null,
+      "size_bytes": 1309,
+      "created_at": "2026-12-07T11:03:55.812058+00:00",
+      "modified_at": "2026-12-07T11:03:55.812058+00:00"
+    },
+    {
+      "filename": "FSP_Main_Ship_Overview_v0_9_layout.json",
+      "file_id": "file_00000000e7388211b89b7809a74e90cb",
+      "library_file_id": "libfile_a565aebf9f808191a786f6815aa419ca",
+      "library_version": null,
+      "size_bytes": 7576,
+      "created_at": "2026-12-07T05:22:24.393320+00:00",
+      "modified_at": "2026-12-07T05:22:24.393320+00:00"
+    },
+    {
+      "filename": "FSP_Main_Ship_Overview_v0_8_layout.json",
+      "file_id": "file_00000000544882119d3a6a46b4ad5cf9",
+      "library_file_id": "libfile_a2c093353a0881918d1717da74cfff72",
+      "library_version": null,
+      "size_bytes": 6211,
+      "created_at": "2026-12-07T05:00:26.280779+00:00",
+      "modified_at": "2026-12-07T05:00:26.280779+00:00"
+    },
+    {
+      "filename": "FSP_Main_Ship_Overview_v0_7_layout.json",
+      "file_id": "file_00000000be608207b124c85c6c8d4f91",
+      "library_file_id": "libfile_b8cd9c8fc92881919311a923b0c266ee",
+      "library_version": null,
+      "size_bytes": 4004,
+      "created_at": "2026-12-07T02:38:02.876517+00:00",
+      "modified_at": "2026-12-07T02:38:02.876517+00:00"
+    },
+    {
+      "filename": "FSP_Main_Ship_Overview_v0_6_layout.json",
+      "file_id": "file_000000009d888207b67723d2057a7a74",
+      "library_file_id": "libfile_e37cafa51ad481919dcde459883c1f50",
+      "library_version": null,
+      "size_bytes": 5791,
+      "created_at": "2026-12-07T01:20:32.510973+00:00",
+      "modified_at": "2026-12-07T01:20:32.510973+00:00"
+    },
+    {
+      "filename": "FSP_Main_Ship_Overview_v0_5_layout.json",
+      "file_id": "file_00000000721082078a7067c9dde93322",
+      "library_file_id": "libfile_9ca392cc8fd08191924322950703ad4c",
+      "library_version": null,
+      "size_bytes": 2979,
+      "created_at": "2026-12-07T01:06:45.580701+00:00",
+      "modified_at": "2026-12-07T01:06:45.580701+00:00"
+    },
+    {
+      "filename": "FSP_Main_Ship_Overview_v0_4_layout.json",
+      "file_id": "file_000000001b38821192ea6750c21923af",
+      "library_file_id": "libfile_c1e41ff12cd481919bf31bb5519da34b",
+      "library_version": "1",
+      "size_bytes": 1089,
+      "created_at": "2026-12-06T15:46:29.180587+00:00",
+      "modified_at": "2026-12-06T15:47:07.820228+00:00"
+    },
+    {
+      "filename": "FSP_Main_Ship_Overview_v0_1_layout.json",
+      "file_id": "file_0000000034d8820ab9a3cf3df5a8a545",
+      "library_file_id": "libfile_3822574ce7ec8191aee617cd2855c5d8",
+      "library_version": null,
+      "size_bytes": 3045,
+      "created_at": "2026-12-06T13:56:54.584546+00:00",
+      "modified_at": "2026-12-06T13:56:54.584546+00:00"
+    }
+  ],
+  "possible_duplicates": [
+    {
+      "normalized_filename": "FSP_Full_Ship_v0_14_Tanker.step",
+      "reference_library_file_id": "libfile_fde3_f-09c9b8be57a4819194f9d78c0cc45170_3412496c49588191aff3a917ba3b8e29",
+      "possible_copy_library_ids": [
+        "libfile_fde3_f-e4f416ac6e3c81919c57c0e54e6816b6_3412496c49588191aff3a917ba3b8e29"
+      ],
+      "same_size": true,
+      "content_identity_confirmed": false
+    },
+    {
+      "normalized_filename": "FSP_Full_Ship_v0_13_Industrial_Deployed.step",
+      "reference_library_file_id": "libfile_fde3_f-81b32afc11b081919d65a74953524507_3412496c49588191aff3a917ba3b8e29",
+      "possible_copy_library_ids": [
+        "libfile_fde3_f-523ba6530ab481918a9bc9f46dd50dd2_3412496c49588191aff3a917ba3b8e29"
+      ],
+      "same_size": true,
+      "content_identity_confirmed": false
+    },
+    {
+      "normalized_filename": "FSP_Main_Engine_Placeholder_v0_3.step",
+      "reference_library_file_id": "libfile_ed74ac92776481918837c2d3028d5920",
+      "possible_copy_library_ids": [
+        "libfile_fde3_f-3205cfeb77788191854080d66f449498_3412496c49588191aff3a917ba3b8e29"
+      ],
+      "same_size": true,
+      "content_identity_confirmed": false
+    },
+    {
+      "normalized_filename": "FSP_Main_Ship_Overview_v0_12_Combined_Assembly.step",
+      "reference_library_file_id": "libfile_fde3_f-9c831445e5508191ab166de4269a2cb3_3412496c49588191aff3a917ba3b8e29",
+      "possible_copy_library_ids": [
+        "libfile_fde3_f-0e67ee39dcbc8191bfdf967c07bd50d5_3412496c49588191aff3a917ba3b8e29"
+      ],
+      "same_size": true,
+      "content_identity_confirmed": false
+    },
+    {
+      "normalized_filename": "FSP_Heavy_Robot_Arm_v0_1_Extended.step",
+      "reference_library_file_id": "libfile_563bb2c717d08191b07b3ab931bf081d",
+      "possible_copy_library_ids": [
+        "libfile_9f16fe7a46c08191b46d60c26899276e"
+      ],
+      "same_size": true,
+      "content_identity_confirmed": false
+    },
+    {
+      "normalized_filename": "FSP_Main_Engine_Placeholder_v0_1.step",
+      "reference_library_file_id": "libfile_1c0839f1ceac8191b98924e8dfbf5697",
+      "possible_copy_library_ids": [
+        "libfile_1370e863d4388191ae9d5fcc37b39391"
+      ],
+      "same_size": true,
+      "content_identity_confirmed": false
+    },
+    {
+      "normalized_filename": "FSP_Cassette_Envelope_v0_1.step",
+      "reference_library_file_id": "libfile_44e98c9e81dc81918505edb0cb16797d",
+      "possible_copy_library_ids": [
+        "libfile_fcb5d031941481919dd2124eaf5de9e9"
+      ],
+      "same_size": true,
+      "content_identity_confirmed": false
+    }
+  ],
+  "documentary_layout_snapshots": [
+    {
+      "filename": "FSP_Main_Ship_Overview_v0_11_layout.json",
+      "scope": "Main matrix; 217 cells, clear cell side 1020 mm, grid centreline side 1037.320508 mm, 8 m height; illustrative 35 mm collar projection and 20 mm collar height; rail/insertion conflict remains unresolved."
+    },
+    {
+      "filename": "FSP_Propulsion_Layout_v0_4.json",
+      "scope": "Five-cell external module; three active towers, two empty reserve towers, five cassettes per active tower; three visual feeders. Does not establish functional feeding, qualification, or exact v0.7 geometry."
+    },
+    {
+      "filename": "FSP_Main_Ship_Overview_v0_12_layout.json",
+      "scope": "217 main cells, six engines, 18 feeders, 18 active and 12 reserve towers, 90 nominal loaded propellant cassettes. Previously documented overall dimensions 41.927 × 36.632 × 24.307 m. RCS, pulse motors and arms not integrated in this recorded layout. Do not apply these counts and dimensions automatically to newer assemblies."
+    },
+    {
+      "filename": "FSP_Underslung_Industrial_Payload_v0_1_layout.json",
+      "scope": "Illustrative 24 × 12 × 6 m payload body, seven seated attachments including central position. Qualification open."
+    }
+  ],
+  "illustration_readiness_priorities": [
+    {
+      "id": "CAD-Q01",
+      "priority": "high",
+      "task": "Inspect v0.13 industrial and v0.14 tanker assemblies; verify actual geometry and counts against Master; identify missing/placeholder subsystems and clarify which variant is shown."
+    },
+    {
+      "id": "CAD-Q02",
+      "priority": "high",
+      "task": "Inspect v0.7 propulsion module and v0.6 engine together; confirm packaging of active and reserve towers and feeder placeholders, and whether pulse motors are modeled. Document visual limitations."
+    },
+    {
+      "id": "CAD-Q03",
+      "priority": "high",
+      "task": "Inspect cassette geometry, insertion path and collars/rails. Do not infer qualified loads or 250 kg structural validation from CAD."
+    },
+    {
+      "id": "CAD-Q04",
+      "priority": "medium",
+      "task": "Document heavy and precision robot-arm access and service rail layout. No separately named precision-arm STEP file found in the inventory; may be incorporated in earlier robots/rail geometry."
+    },
+    {
+      "id": "CAD-Q05",
+      "priority": "medium",
+      "task": "Review stand-alone RCS, landing and underslung attachments for representation in the current assemblies; engineering fit, plume clearance and deployment remain open."
+    },
+    {
+      "id": "CAD-Q06",
+      "priority": "optional_research",
+      "task": "HBM stacked tank and pressurant variants and ISRU trunk internals are not independently confirmed as STEP models; develop only if needed for future illustrations. Do not promote to baseline."
+    },
+    {
+      "id": "CAD-Q07",
+      "priority": "housekeeping",
+      "task": "Compare possible duplicate models by content hash when convenient; retain all existing files until verified and authorized for cleanup."
+    }
+  ],
+  "scope_limits": [
+    "Inventory metadata only, with documented layout snapshots from the prior consistency review. No new STEP geometry import, interference check, design validation or mass closure.",
+    "Newer filename is not proof of technical superiority or geometry compatibility.",
+    "No Master, approved v3.3.1 ZIP, frozen companion documents or presentation PDF changes."
+  ]
+}

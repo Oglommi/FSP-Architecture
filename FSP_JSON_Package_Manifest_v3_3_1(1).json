@@ -1,0 +1,202 @@
+{
+  "document_id": "FSP_JSON_Package_Manifest_v3_3_1",
+  "date": "2026-12-20",
+  "language": "en",
+  "package_version": "3.3.1 Approved conceptual documentation package (Master documentary patch)",
+  "status": "approved_conceptual_documentation_baseline",
+  "approval": {
+    "promotion_approved": true,
+    "date": "2026-12-20",
+    "approved_by": "Øystein Glømmi",
+    "authorization": "Explicit approval of Master v3.3.1 candidate in project conversation: “ok godkjent”.",
+    "current_authoritative_master": "FSP_Master_Architecture_v3_3_1.json",
+    "approved_master_sha256": "031a3c5de16c8f7e0e9c92b9f970f0adcc1027f15ec7bbd561ffa6b6791c9e01",
+    "previous_authoritative_master": "FSP_Master_Architecture_v3_3_0.json",
+    "previous_approved_baseline_sha256": "3a30f1baaf6c2a39a84bd1f0fe09a3267808106244ef063673d4c452d19c71f9",
+    "source_candidate": {
+      "file": "FSP_Master_Architecture_v3_3_1_CANDIDATE.json",
+      "sha256": "fd0e8dc7134fe74e7cb7b69b2d0c72595b66b0bae31d0bf17a381de2993fc37a"
+    },
+    "previous_approved_manifest": {
+      "file": "FSP_JSON_Package_Manifest_v3_3_0.json",
+      "sha256": "6250008f43ac37e300469b4368a7c282f5aa6cf39687c78659e7debe1524c16c"
+    },
+    "scope": "Narrow documentary Master promotion only. Four companion selections unchanged. No engineering qualification or approval of post-freeze research.",
+    "previous_approval": {
+      "promotion_approved": true,
+      "date": "2026-12-17",
+      "approved_by": "Øystein Glømmi",
+      "authorization": "Explicit concept-originator approval in project conversation: “Ok godkjent”.",
+      "current_authoritative_master": "FSP_Master_Architecture_v3_3_0.json",
+      "approved_master_sha256": "3a30f1baaf6c2a39a84bd1f0fe09a3267808106244ef063673d4c452d19c71f9",
+      "previous_authoritative_master": "FSP_Master_Architecture_v3_2_0.json",
+      "previous_approved_baseline_sha256": "2abc3237fcd5df912274e180064d1340f79191e37a0864eca0e2dd557be8a158",
+      "source_candidate_manifest": {
+        "file": "FSP_JSON_Package_Manifest_v3_3_0_CANDIDATE.json",
+        "sha256": "d5fb6b711ca08326f8a406e593caf6df91ce2a3f903484b06483a96217940d89"
+      },
+      "previous_approved_manifest": {
+        "file": "FSP_JSON_Package_Manifest_v3_2_0.json",
+        "sha256": "7e38ae0534a44412e7546ced861b15c7593aae26ade4c08803fe6ce70a4f9bf7"
+      },
+      "scope": "Approval of the reviewed conceptual documentation package only. Not engineering validation, qualified performance, mass closure, flight readiness, mission authorization, legal licensing or a commercial endorsement. HBM and other study candidates remain non-binding."
+    }
+  },
+  "core_documents": [
+    {
+      "filename": "FSP_Master_Architecture_v3_3_1.json",
+      "version": "3.3.1",
+      "role": "Approved shared definitions, working references and conceptual architecture; gas-accounting narrative correction only.",
+      "sha256": "031a3c5de16c8f7e0e9c92b9f970f0adcc1027f15ec7bbd561ffa6b6791c9e01",
+      "size_bytes": 248641,
+      "library_file_id": "libfile_fde3_f-5298a48c30d48191bc08426e83a1ba34_3412496c49588191aff3a917ba3b8e29",
+      "logical_document_id": "FSP_Master_Architecture"
+    },
+    {
+      "filename": "FSP_ISRU_Industrial_Architecture_v1_3_0.json",
+      "version": "1.3.0",
+      "role": "Detailed industrial architecture, resource extraction, ISRU evidence, logistics and supplier interfaces.",
+      "size_bytes": 68832,
+      "sha256": "3a156c5f4e0cdf2a2c2383aa39b57978b94a22811aa97c54fb2b76c7ece9588a",
+      "library_file_id": "libfile_fde3_f-d1b8940f3a448191ad6b8277a979832f_3412496c49588191aff3a917ba3b8e29",
+      "logical_document_id": "FSP_ISRU_Industrial_Architecture"
+    },
+    {
+      "filename": "FSP_Industrial_Knowledge_Base_v0_5.json",
+      "version": "0.5",
+      "role": "Detailed industrial competence entries, local sources and transfer limits.",
+      "size_bytes": 46231,
+      "sha256": "d89db10a9cfa797f53675b3618337b9557238ead2f03d10d2f75433b4a9e447c",
+      "library_file_id": "libfile_fde3_f-961e790702888191a7c503f4650625dc_3412496c49588191aff3a917ba3b8e29",
+      "logical_document_id": "FSP_Industrial_Knowledge_Base"
+    },
+    {
+      "filename": "FSP_Development_Log_v1_6_0.json",
+      "version": "1.6.0",
+      "role": "Append-only development and approval record; non-authoritative.",
+      "sha256": "a922ffb17d041bee6ea3fc6b12ad199347dce940e6e8f000007e99ff79f079d8",
+      "size_bytes": 159512,
+      "library_file_id": "libfile_fde3_f-78ec320142348191b1afc80a00eb061b_3412496c49588191aff3a917ba3b8e29",
+      "logical_document_id": "FSP_Development_Log"
+    },
+    {
+      "filename": "FSP_Space_Economy_Perspectives_v1_5.json",
+      "version": "1.5.0",
+      "role": "Independent qualitative economic context, not a forecast or architecture authority.",
+      "size_bytes": 82265,
+      "sha256": "b2ae267faebe9ac28f3596bb39b646721f2c635dc2d762b00b1fb369e2da0966",
+      "library_file_id": "libfile_fde3_f-f0686a666b008191bb0d9db6f20de19c_3412496c49588191aff3a917ba3b8e29",
+      "logical_document_id": "FSP_Space_Economy_Perspectives"
+    }
+  ],
+  "audit_appendix": [
+    {
+      "filename": "FSP_Cross_Domain_Consistency_Review_v3_3_0_2026-12-17.json",
+      "version": "2026-12-17",
+      "role": "Scoped R1/R2 documentary review; no engineering validation.",
+      "sha256": "a62528185825e2f941f41fa89ef270e266dc582c9619f47c9a819c22f5190730",
+      "size_bytes": 8827,
+      "library_file_id": "libfile_fde3_f-f31578a672d88191b8580b583e3203f4_3412496c49588191aff3a917ba3b8e29"
+    },
+    {
+      "filename": "FSP_JSON_Package_Manifest_v3_3_0_CANDIDATE.json",
+      "version": "3.3.0 Candidate R2",
+      "role": "Reviewed candidate selection and historical approval input.",
+      "sha256": "d5fb6b711ca08326f8a406e593caf6df91ce2a3f903484b06483a96217940d89",
+      "size_bytes": 6207,
+      "library_file_id": "libfile_fde3_f-068d7efaf25081919b7e895e9e5a5dbd_3412496c49588191aff3a917ba3b8e29"
+    },
+    {
+      "filename": "FSP_Presentation_Consistency_Review_v3_3_0_2026-12-20.json",
+      "version": "2026-12-20",
+      "role": "Presentation consistency review; FSP-PCR-001 corrected, CAD and post-freeze log tasks remain open.",
+      "sha256": "62bdb4c5675da9296a7f533ebc0ea5ec1053096dac962c4d0071ace72dfce8f2",
+      "size_bytes": 15543,
+      "library_file_id": "libfile_fde3_f-ad100144e988819197e6484484b30ba3_3412496c49588191aff3a917ba3b8e29"
+    },
+    {
+      "filename": "FSP_Master_Architecture_v3_3_1_CANDIDATE.json",
+      "version": "3.3.1 Candidate",
+      "role": "Reviewed candidate and historical approval input.",
+      "sha256": "fd0e8dc7134fe74e7cb7b69b2d0c72595b66b0bae31d0bf17a381de2993fc37a",
+      "size_bytes": 246754,
+      "library_file_id": "libfile_fde3_f-c5a158ce108081919b97448a3d0b9f71_3412496c49588191aff3a917ba3b8e29"
+    }
+  ],
+  "package_resolution_policy": {
+    "rule": "Select exact five core documents by filename, size and SHA-256. Master controls shared definitions; detailed ISRU and industrial competency definitions reside in their domain companions; Development Log and Space Economy Perspectives remain contextual. Prior reviewed-input hashes are historical provenance, not competing current choices.",
+    "historical_snapshots": [
+      {
+        "location": "Master R4 governance/domain_document_index and industrial knowledge summary",
+        "historical_input": "FSP_Industrial_Knowledge_Base_v0_3.json",
+        "active_package_selection": "FSP_Industrial_Knowledge_Base_v0_5.json",
+        "boundary": "20-entry/26-source compatibility snapshot only; detailed current competency register is v0.5 (26 entries and 31 local sources)."
+      },
+      {
+        "location": "ISRU v1.3.0 provenance",
+        "historical_input": "FSP_Master_Architecture_v3_2_0_CANDIDATE_R3.json",
+        "active_package_selection": "FSP_Master_Architecture_v3_3_1.json",
+        "boundary": "Master R3 was the reviewed input when ISRU v1.3.0 was prepared; earlier package selections are historical. The current approved Master v3.3.1 is authoritative for shared definitions."
+      },
+      {
+        "location": "ISRU v1.3.0 provenance",
+        "historical_input": "FSP_Industrial_Knowledge_Base_v0_3.json",
+        "active_package_selection": "FSP_Industrial_Knowledge_Base_v0_5.json",
+        "boundary": "Older reviewed-input reference retained; v0.5 is selected for current competence definitions."
+      },
+      {
+        "location": "Development Log historic annotations and consistency-review appendix",
+        "historical_input": "Earlier versions identified in those entries",
+        "active_package_selection": "See core_documents",
+        "boundary": "History and candidate decisions are retained for traceability; no historic version or annotation supersedes this selection."
+      },
+      {
+        "location": "Reviewed candidate package and later companion provenance",
+        "historical_input": "Candidate Master R4, ISRU v1.3.0 and Industrial Knowledge Base v0.5; Development Log v1.5.0",
+        "active_package_selection": "See core_documents",
+        "boundary": "Candidate files remain immutable historical inputs. Approval versions preserve substantive architecture and evidence. Development Log v1.5.1 appends only the approval event and updates reference metadata; earlier log statuses and economic perspectives remain unchanged."
+      }
+    ],
+    "boundary": "This manifest selects the approved 3.3.1 conceptual package with frozen v3.3.0 companion selections. 250 kg standard cassette reference, 70/50 t dry targets and 220 s reference Isp remain assumptions, not validated values. The 6 t combined RCS/feed gas planning allowance remains mixed hardware and consumables. 320 s HBM study does not replace the 350 s illustrative departure comparison."
+  },
+  "final_documentary_review": {
+    "file": "FSP_Presentation_Consistency_Review_v3_3_0_2026-12-20.json",
+    "sha256": "62bdb4c5675da9296a7f533ebc0ea5ec1053096dac962c4d0071ace72dfce8f2",
+    "result": "FSP-PCR-001 resolved by v3.3.1. All candidate domain contents retained on promotion. Approved companion bytes unchanged. CAD and post-freeze log packaging remain open. Existing presentations not regenerated.",
+    "previous_review": {
+      "file": "FSP_Cross_Domain_Consistency_Review_v3_3_0_2026-12-17.json",
+      "sha256": "a62528185825e2f941f41fa89ef270e266dc582c9619f47c9a819c22f5190730",
+      "result": "Scoped R2 review passed 11 checks. Promotion verified that all domain content is identical to R2; no new numerical or engineering claim. Three detailed companions byte-identical to approved v3.2.0 selection.",
+      "log_entries": 69
+    }
+  },
+  "open_engineering_domains": [
+    "Approve whether core processing language is relaxed or remains inherited until experimental results.",
+    "Reconcile rack extraction and directional stack feed geometry without silently dropping Addendum C constraints.",
+    "Review unclosed structural, RCS, engine thermal and landing mass allocations; 50 t demonstrator and 70 t fleet are targets, not proven.",
+    "Confirm mission-specific assumptions, stage Isp and dry fraction, trajectory, finite-burn effects and reserve; no flight safety claim.",
+    "Review missing part 3 handoff against original discussion before declaring coverage exhaustive.",
+    "Confirm commercial and future modules remain hypotheses and do not silently alter earlier rights or governance.",
+    "Close the prototype dry-mass model, including RCS hardware, landing gear, thermal scope, spares and reserve; qualify actual cassette count and lightweight material.",
+    "Verify each reference configuration against actual trajectories and qualified performance; stable IDs do not imply feasibility.",
+    "Technical interfaces, actual capacity, gas demand, fault-accessible inventory and mission reserve remain open.",
+    "Reassess mass closure after external propulsion and revised structural layout.",
+    "Validate payload-integrated and underslung configurations, torsional stiffness, temporary states, plume clearance, robot access and landing geometry.",
+    "Reconcile detailed cassette/support and feeder packaging only after integrated CAD and engineering checks.",
+    "Reconcile 1.0 m nominal historical cell model, 1.02 m clear CAD cell, centerline and lower collar/rail fit; verify insertion and extraction.",
+    "Verify five-cell module access, 150 geometric positions versus 90 nominal loaded positions; reserve frames and any additional cassette support mass.",
+    "Qualify distributed RCS, dual-use inventory accounting, passive recovery and external attachment/landing clearances.",
+    "Review the single adaptive payload table against actual trajectory, structural and mass budgets; no route or rating inferred.",
+    "Confirm inclusion and scope of inherited LDEF evidence and industrial knowledge summary; no independent source audit in R2.",
+    "Close reference and prototype mass budgets separately; split gas consumables and resolve overlaps.",
+    "Validate new cassette working mass and revised tower load paths / positioning.",
+    "Review HBM independent and stacked candidate variants separately; do not promote illustrative CAD or Isp as validated performance.",
+    "Review open collaboration and IP boundaries before public release."
+  ],
+  "next_actions": [
+    "Prepare separate CAD manifest and inspect latest STEP variants before illustration work.",
+    "Review post-freeze Development Log v1.6.2 and record v3.3.1 approval in an append-only successor; keep research proposals non-binding and select updated log separately.",
+    "Retain and review existing v3.3.0 presentation PDFs; update version labels and any legacy discrepancy notes only after separate presentation revision.",
+    "Require explicit approval for subsequent reference baseline changes."
+  ]
+}
