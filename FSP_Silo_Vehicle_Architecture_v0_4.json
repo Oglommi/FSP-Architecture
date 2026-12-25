@@ -1,0 +1,518 @@
+{
+  "document_id": "FSP_Silo_Vehicle_Architecture_v0_4",
+  "logical_document_id": "FSP_Silo_Vehicle_Architecture",
+  "version": "0.4",
+  "date": "2026-12-25",
+  "language": "en",
+  "concept_originator": "Øystein Glømmi",
+  "variant_id": "FSP-SILO",
+  "status": "Independent FSP-SILO working revision v0.4; originator-selected first full planning allocation, without engineering mass closure. Approved v3.4.0 package remains unchanged.",
+  "revision_provenance": {
+    "parent_working_variant": {
+      "file": "FSP_Silo_Vehicle_Architecture_v0_3.json",
+      "sha256": "a10f55254b4477d32a8018de4d7d7354a44135e1e999b05854e49a5ab797d0a4",
+      "size_bytes": 34420,
+      "library_file_id": "libfile_fde3_f-903d38b8cc848191be12738bcd1d9e5e_3412496c49588191aff3a917ba3b8e29"
+    },
+    "approved_package_context": {
+      "master_file": "FSP_Master_Architecture_v3_4_0.json",
+      "master_sha256": "dbb47d9d6bc18d49f4b07f77f87d6f1fe569b28f870967db3a58f9a08809e03a",
+      "package_manifest_file": "FSP_JSON_Package_Manifest_v3_4_0.json",
+      "package_manifest_sha256": "54edec1f2a27050abe9f6afd4ea3faabe6a01529595d14bc84cfff64dfad1526",
+      "boundary": "Approved v3.4.0 package and its v0.1 variant snapshot are unchanged."
+    },
+    "basis": "Originator accepted the proposed 68.8 t mixed planning budget and expressed an expectation of potentially removing 4 t through later analysis; explicitly deferred that analysis.",
+    "scope": "Variant-only provisional planning allocation. No optimization implemented; no technical mass estimates promoted to certified or achieved masses.",
+    "previous_revision_provenance": {
+      "parent_working_variant": {
+        "file": "FSP_Silo_Vehicle_Architecture_v0_2.json",
+        "sha256": "4acd9718c5611cae40f6444353f637a5572bdb1f9bdcc2b5a275f2f86e4565f0",
+        "size_bytes": 20002,
+        "library_file_id": "libfile_fde3_f-e879f685ab208191af23eba432112a0d_3412496c49588191aff3a917ba3b8e29"
+      },
+      "approved_package_context": {
+        "master_file": "FSP_Master_Architecture_v3_4_0.json",
+        "master_sha256": "dbb47d9d6bc18d49f4b07f77f87d6f1fe569b28f870967db3a58f9a08809e03a",
+        "package_manifest_file": "FSP_JSON_Package_Manifest_v3_4_0.json",
+        "package_manifest_sha256": "54edec1f2a27050abe9f6afd4ea3faabe6a01529595d14bc84cfff64dfad1526",
+        "boundary": "Approved v3.4.0 package and its v0.1 variant snapshot are unchanged."
+      },
+      "basis": "Originator selected six partially integrated corner silo/motor assemblies, four reference hexagonal cell positions per corner, free loading sides, compact vertical placement, nominal 2 m diameter by 4 m bag format on a plate, simple mechanical bag closure, and an internal following inventory concept with accessible exterior service hardware. Originator requested updating the JSON on 2026-12-25.",
+      "scope": "Variant-specific architectural choices and geometry interpretation only. No shared Master changes, package promotion, CAD qualification, complete mass closure, source re-audit or new industrial-domain requirements.",
+      "previous_revision_provenance": {
+        "parent_approved_variant": {
+          "file": "FSP_Silo_Vehicle_Architecture_v0_1_APPROVED.json",
+          "sha256": "4f3a6b9bddafaef40bf02e4cb26199212e623d98b45ce6bd8a3757bcf2d0a80d",
+          "size_bytes": 10441,
+          "library_file_id": "libfile_fde3_f-2a98ef48daa081919766eaa5a144f848_3412496c49588191aff3a917ba3b8e29"
+        },
+        "approved_package_context": {
+          "master_file": "FSP_Master_Architecture_v3_4_0.json",
+          "master_sha256": "dbb47d9d6bc18d49f4b07f77f87d6f1fe569b28f870967db3a58f9a08809e03a",
+          "package_manifest_file": "FSP_JSON_Package_Manifest_v3_4_0.json",
+          "package_manifest_sha256": "54edec1f2a27050abe9f6afd4ea3faabe6a01529595d14bc84cfff64dfad1526",
+          "boundary": "Approved v3.4.0 package and its v0.1 variant snapshot are unchanged."
+        },
+        "basis": "2026-12-25 discussion: originator chose a 4.5 m silo diameter and approved documentation of the collapsible tubular mesh sleeve, cinchable lower attachment ring and replaceable refill components as the preferred working concept.",
+        "scope": "Variant-only packaging and refilling concept; no new shared requirement, mass closure, qualified geometry, package promotion or source audit.",
+        "previous_revision_provenance": {
+          "parent_candidate": {
+            "file": "FSP_Master_Architecture_v3_4_0_CANDIDATE_R2.json",
+            "sha256": "420abe753e20658c73a58a47a4a9b86294987c1393f7128e964a27f655140e5f",
+            "authority": "Parent candidate R2; approved v3.3.1 remains frozen."
+          },
+          "development_log": {
+            "file": "FSP_Development_Log_v1_6_10.json",
+            "sha256": "49821c1b08b3d6f66bc099ab9ad5a67dd0c8db14ef99ca50c09f232fa83ba99a",
+            "entries": [
+              "FSP-DL-0079",
+              "FSP-DL-0080"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "governance": {
+    "authority": "Master defines shared platform, interfaces, review governance and comparative assumptions. This document owns variant-specific design studies, geometry, mass budget and validation; it does not redefine the shared platform.",
+    "change_control": "Independent working revisions are permitted. Review Master only when changing a shared interface, common reference, core principle or package selection. No automatic promotion of variant revisions. A candidate manifest will pin reviewed versions.",
+    "reference_policy": "Local JSON Pointer or logical_document_id plus section_pointer; historical descriptions are snapshots, not normative links. Other variant references are comparative only.",
+    "master_common_basis_ref": {
+      "logical_document_id": "FSP_Master_Architecture",
+      "section_pointer": "/domain_modules/storage_variant_architecture/common_basis"
+    },
+    "master_storage_variant_registry_ref": {
+      "logical_document_id": "FSP_Master_Architecture",
+      "section_pointer": "/domain_modules/storage_variant_architecture"
+    },
+    "master_industrial_container_role_ref": {
+      "logical_document_id": "FSP_Master_Architecture",
+      "section_pointer": "/domain_modules/cassette/industrial_logistics_role"
+    },
+    "master_shared_mission_reference_ref": {
+      "logical_document_id": "FSP_Master_Architecture",
+      "section_pointer": "/domain_modules/reference_mission_configurations"
+    }
+  },
+  "approval": {
+    "status": "working_concept_selected_pending_release_review",
+    "authorization": "Originator accepted the provisional budget and deferred further optimization.",
+    "scope": "Selected independent working allocation only; no package promotion or engineering qualification.",
+    "previous_working_revision_approval": {
+      "status": "working_concept_selected_pending_release_review",
+      "authorization": "Originator selected the recorded working design directions and requested the JSON update.",
+      "scope": "Document independent v0.3 design development only. Approved v3.4.0 package and v0.1 snapshot remain unchanged; no validated loads, capacity, transfer rate or flight qualification.",
+      "previous_working_revision_approval": {
+        "status": "working_concept_selected_pending_release_review",
+        "authorization": "Originator expressed satisfaction with the concept and requested adding it to the JSON.",
+        "scope": "Document the concept in independent working v0.2; no release promotion, engineering qualification, quantified spare mass or validated transfer performance.",
+        "parent_approved_snapshot": {
+          "status": "approved",
+          "date": "2026-12-25",
+          "approved_by": "Øystein Glømmi",
+          "authorization": "Explicit concept-originator approval in project conversation: “Godkjent”.",
+          "scope": "Approval of the coordinated conceptual documentation baseline and independent variant document ownership only. No engineering qualification, validated mass closure, flight readiness, mission authorization, selected storage-variant winner, commercial or legal endorsement, or automatic adoption of unrelated research.",
+          "source_candidate": {
+            "file": "FSP_Silo_Vehicle_Architecture_v0_1.json",
+            "sha256": "ae3f66873ecc5dea3d78ff79b3ca3f600a90a3103832badce4f7f2ee926f7eb7",
+            "size_bytes": 8938,
+            "library_file_id": "libfile_fde3_f-a426f84515ec8191a6f20fd1bd3c6b7a_3412496c49588191aff3a917ba3b8e29"
+          },
+          "approved_package_candidate_manifest": {
+            "file": "FSP_JSON_Package_Manifest_v3_4_0_CANDIDATE.json",
+            "sha256": "1743fd51103b0e1619aa6e5314f23388457a2cbe97d8393c3ac992c43e863553",
+            "size_bytes": 20159,
+            "library_file_id": "libfile_fde3_f-caf941bce7c88191867b76425c850944_3412496c49588191aff3a917ba3b8e29"
+          },
+          "previous_candidate_approval": {
+            "status": "pending",
+            "scope": "Creation of independent variant development document authorized; no design or release approval."
+          },
+          "interpretation": "Candidate and research labels in technical sections describe the maturity of the underlying concepts, or historical reviewed inputs. Package approval does not convert a study, provisional value, or open question into a validated requirement."
+        }
+      }
+    }
+  },
+  "storage_variant": {
+    "display_name": "FSP-Silo",
+    "status": "Peer study variant; originator-selected working allocation of 2 t per complete silo for comparative study only.",
+    "storage_model": "One fixed bulk storage assembly associated with each reference main engine; retained independent serviceable feed channels may access shared qualified inventory. Individual storage and feeder interfaces remain configuration-specific.",
+    "silos_per_main_engine": 1,
+    "silo_count_derived": 6,
+    "nominal_pellet_inventory_per_silo_t_derived": 66.666667,
+    "empty_complete_silo_mass_t_study": 2,
+    "advantages_to_test": [
+      "Lower repetitive container and retention mass; potential reduction in robot reassignment workload",
+      "Shared bulk inventory may let surviving feeder paths access fuel without shuffling storage containers",
+      "Potential industrial scale-up without producing flight-qualified cassettes for all local stored inventory"
+    ],
+    "tradeoffs_to_test": [
+      "Shared silo is a potential common failure point for three reference feeder paths; assess accessible inventory, isolation and degraded operation independently",
+      "Larger concentrated pellet inventory changes load paths and mass balance, including handling, recovery and replacement",
+      "Require compatible replenishment infrastructure and qualified pellet retention/availability during storage, motion and mission phases; no performance benefit has been demonstrated"
+    ],
+    "evidence_boundary": "See scoped Industrial Knowledge Base candidate IND-KNOW-27 and IND-KNOW-28 (including FSP-DL-0080 benchmark inputs and model-specific manufacturer restrictions). Industrial competence and product data are not flight sizing; no measured FSP structural margin or usable capacity established.",
+    "industrial_competence_ref": {
+      "logical_document_id": "FSP_Industrial_Knowledge_Base",
+      "industry_ids": [
+        "IND-KNOW-27",
+        "IND-KNOW-28"
+      ],
+      "boundary": "Detailed terrestrial benchmark values and source records reside in the Knowledge Base; not vehicle design authority."
+    },
+    "geometry_study_ref": "/vehicle_design/silo_geometry",
+    "mass_ledger_ref": "/mass_budget",
+    "refill_system_ref": "/refill_system"
+  },
+  "vehicle_design": {
+    "silo_geometry": {
+      "gross_volume_per_silo_m3_illustrative": 72.62,
+      "bulk_density_basis_ref": {
+        "logical_document_id": "FSP_Master_Architecture",
+        "section_pointer": "/domain_modules/storage_variant_architecture/common_basis/volumetric_comparison_assumptions"
+      },
+      "equivalent_cylinder_diameter_m_illustrative": 4.5,
+      "equivalent_cylinder_height_m_illustrative": 4.57,
+      "boundary": "Ideal closed-cylinder volume comparison only. Actual vessel envelope, internal usable volume, ends, freeboard, hatch, load paths, motor packaging and supports must be assessed independently. No rated capacity or shell design.",
+      "status": "Originator-selected first diameter study; end shapes, hatch geometry, clearances, actual overall height and verified CAD remain open.",
+      "previous_v0_1_geometry_study": {
+        "gross_volume_per_silo_m3_illustrative": 72.62,
+        "bulk_density_basis_ref": {
+          "logical_document_id": "FSP_Master_Architecture",
+          "section_pointer": "/domain_modules/storage_variant_architecture/common_basis/volumetric_comparison_assumptions"
+        },
+        "equivalent_cylinder_diameter_m_illustrative": 4.0,
+        "equivalent_cylinder_height_m_illustrative": 5.78,
+        "boundary": "Volumetric packaging sensitivity based on inherited assumed pellet material density, packing and usable fraction, not a rated design or silo operating geometry. End shape, freeboard, support, actual motor-module footprint, accessibility, interfaces and final assembly CAD are open."
+      },
+      "diameter_selection_basis": "Compact cylindrical envelope, comparable volumetric basis; geometry chosen for initial layout study, not a mandatory final shape."
+    },
+    "common_comparison_geometry_ref": {
+      "logical_document_id": "FSP_Master_Architecture",
+      "section_pointer": "/domain_modules/vehicle_reference/geometry/parallel_variant_study_geometry"
+    },
+    "status": "Preferred partially integrated four-cell corner arrangement and compact vertical placement documented; integrated CAD, loads, clearances and mass remain open.",
+    "refill_system_ref": "/refill_system",
+    "corner_integration": {
+      "status": "Originator-selected preferred layout for v0.3 working development; ideal planar study, no verified CAD.",
+      "topology": "Six partially integrated silo and motor assemblies at the outer hexagonal matrix corners. Maintain available straight sides as logistics and industrial access zones, and reserve the central and underside space for mission-adaptive payload and ISRU modules. Avoid permanent side obstructions.",
+      "common_geometry_ref": {
+        "logical_document_id": "FSP_Master_Architecture",
+        "section_pointer": "/domain_modules/vehicle_reference/geometry/parallel_variant_study_geometry"
+      },
+      "reserved_hex_cell_positions_per_corner": 4,
+      "corner_count": 6,
+      "nominal_reserved_cells_total_derived": 24,
+      "nominal_noncorner_cell_positions_derived": 145,
+      "cell_count_boundary": "169-cell working comparison cluster only. 145 is the count after conceptual reservation of 24 distinct corner positions, not a verified number of loadable cells. Reconcile all actual structural members, rail junctions, service bays, access paths, collars, interference envelopes and payload openings.",
+      "planar_overlap_study": {
+        "model": "Complete ideal 169-cell, seven-ring hexagonal cluster of contiguous clear-area regular hexagons, side 1.22 m. Center the ideal 4.5 m diameter circle on the outermost corner-cell center. Approximate circle intersection with each of the ideal cell polygons. Omit structural thickness and clearances.",
+        "ideal_single_cell_area_m2": 3.867,
+        "ideal_silo_circle_area_m2": 15.904,
+        "intersected_cell_count": 4,
+        "ideal_area_inside_matrix_m2": 9.886,
+        "ideal_area_outside_matrix_m2": 6.019,
+        "ideal_footprint_inside_matrix_percent": 62.16,
+        "ideal_footprint_outside_matrix_percent": 37.84,
+        "boundary": "Nominal geometric overlap only. Structural bays are not rectangular or circular storage clearances, and four reserved cells do not automatically qualify a silo fit. No assigned centerline pitch, member dimensions, support rating or overall vehicle span."
+      },
+      "vertical_placement": {
+        "matrix_height_ref": {
+          "logical_document_id": "FSP_Master_Architecture",
+          "section_pointer": "/domain_modules/vehicle_reference/geometry/nominal_matrix_height_m"
+        },
+        "nominal_matrix_height_m_snapshot": 8,
+        "preferred_arrangement": "Locate silos as low as practical within the matrix, with refill opening only slightly above the upper matrix edge. Corner-associated motor assemblies may protrude below the matrix. Preserve upper rail access and short robotic handling reach for long bag loads.",
+        "ideal_remaining_matrix_height_m_illustrative": 3.43,
+        "boundary": "The height difference is purely arithmetic for the equivalent ideal cylinder. Real silo ends, hatch, supports, access, vehicle load paths and motor/service envelope remain unallocated. No confirmed combined package height."
+      },
+      "structural_intent": {
+        "concept": "Common load-bearing corner substructure for the silo and motor assembly, integrated into multiple potential primary-matrix attachment nodes and vertical levels. Evaluate load continuity, torsional stiffness, distributed attachment and access. Do not rely on the silo shell as a primary thrust load path in the initial study.",
+        "boundary": "No quantified load distribution, safety margin, reduced structural mass or center-of-mass benefit established. Apply mission-specific engineering verification before any structural credit. Free loading sides are a functional design constraint, not proof of unobstructed CAD."
+      }
+    },
+    "standardized_bag_load_unit_ref": "/refill_system/standardized_bag_load_unit",
+    "internal_inventory_conditioning_ref": "/internal_inventory_conditioning"
+  },
+  "mass_budget": {
+    "status": "Originator-selected provisional planning allocation; detailed mass closure, split of mixed gas line and component estimates remain open.",
+    "empty_silo_assemblies_t_derived": 12,
+    "silo_support_and_ship_attachment_t": null,
+    "storage_specific_transfer_and_service_hardware_t": null,
+    "incremental_or_changed_feed_and_propulsion_hardware_t": null,
+    "primary_matrix_and_revised_rails_t": null,
+    "other_common_and_variant_specific_dry_hardware_t": null,
+    "rcs_and_feed_gas_consumables_t": null,
+    "mission_specific_allowances_t": null,
+    "dry_mass_closure_t": null,
+    "common_hardware_planning_comparison_ref": {
+      "logical_document_id": "FSP_Cassette_Vehicle_Architecture",
+      "section_pointer": "/mass_budget/provisional_allocations_t"
+    },
+    "boundary": "Study allocation is for complete silo container assemblies. Separately reconcile ship-side load paths, supports, feed and transfer/service interfaces, reserves, containment, structure, common hardware, consumables, margins and temporary inventory. Do not carry over cassette tower/retention allocations, old matrix mass, or subtract gross savings from the 70 t target as a closed dry mass.",
+    "common_hardware_planning_comparison_scope": "Historical cassette comparison only; not a dependency, nor permission to inherit hardware allocations.",
+    "refill_hardware_breakdown": {
+      "basis": "Suballocation of unresolved storage-specific transfer and service hardware, not an additional closed total. Reconcile any silo-integral closure under container assembly or attachment categories to avoid double counting.",
+      "silo_integral_opening_and_attachment_t": null,
+      "portable_refill_module_t": null,
+      "spare_sleeves_and_rings_t": null,
+      "robot_handling_increment_t": null,
+      "depot_side_equipment_not_carried_boundary": "Station-side items accounted for separately as industrial infrastructure; any carried equipment is included in ship or mission mass.",
+      "boundary": "The inherited 2 t/silo and 12 t combined working allocations are unchanged, with adequacy of integral hardware still to validate."
+    },
+    "corner_and_inventory_study_breakdown": {
+      "basis": "Unresolved suballocations of existing mass-budget categories; do not add twice or credit savings before CAD and system assessment.",
+      "corner_primary_structure_and_attachment_t": null,
+      "silo_integral_following_inventory_hardware_t": null,
+      "exterior_serviceable_actuation_hardware_t": null,
+      "bag_load_plate_and_carried_bag_retention_t": null,
+      "rail_and_robot_handling_increment_t": null,
+      "boundary": "No change to 2 t/silo or 12 t gross silo working allocations. Independently reconcile whether closures, follower, attachments, shared external mechanism and carried bag plates fit within those allocations or belong to other dry-hardware or mission inventory lines. Actual plate/bag/spare counts and masses remain open."
+    },
+    "selected_working_allocation": {
+      "status": "Originator accepted the proposed planning allocation on 2026-12-25. Budget targets, not calculated hardware masses or an engineering-certified dry mass.",
+      "basis_reference": {
+        "logical_document_id": "FSP_Cassette_Vehicle_Architecture",
+        "section_pointer": "/mass_budget/provisional_allocations_t"
+      },
+      "scope": "400 t nominal pellet reference; 50 t nominal payload and existing 70 t fleet dry target remain separate Master values. This ledger excludes pellet inventory and payload. No change to propulsion, geometry, component count or interface requirements.",
+      "allocations_t_excluding_mixed_gas_line": {
+        "empty_silo_assemblies": 12,
+        "complete_motor_packages": 9,
+        "primary_matrix": 12,
+        "corner_structure_attachment_and_bracing": 4,
+        "inventory_followers_and_exterior_mechanisms": 4,
+        "four_robot_arms": 4,
+        "rails_carriages_and_switches": 2.5,
+        "computers_sensors_communications": 2.5,
+        "vehicle_power_supply": 0.3,
+        "thermal_systems": 1.5,
+        "maintenance_station": 2,
+        "docking_and_cargo_interfaces": 2,
+        "landing_gear_and_anchoring": 1.5,
+        "refill_equipment_and_carried_load_plates": 1.5,
+        "spares": 1,
+        "mass_contingency": 3
+      },
+      "allocation_basis": {
+        "empty_silo_assemblies": "Inherited six 2 t working allocations, not a qualified container mass.",
+        "complete_motor_packages": "Cassette reference 9 t planning allowance; reconcile exact variant hardware scope.",
+        "primary_matrix": "12 t comparison placeholder retained deliberately; no verified matrix mass.",
+        "corner_structure_attachment_and_bracing": "New variant-specific allowance; reconcile shared and incremental structural items without double counting.",
+        "inventory_followers_and_exterior_mechanisms": "New provisional system allocation, not rated or designed hardware.",
+        "four_robot_arms": "Inherited 4 t provisional reference.",
+        "rails_carriages_and_switches": "Prior 2 t rail reference plus 0.5 t incremental rail equipment.",
+        "computers_sensors_communications": "Grouped provisional electronics/distribution/communication allowance.",
+        "vehicle_power_supply": "Inherited 0.3 t reference.",
+        "thermal_systems": "Prior service thermal plus incremental thermal allowance.",
+        "maintenance_station": "Midpoint study allocation, not verified.",
+        "docking_and_cargo_interfaces": "Grouped provisional docking and attachment allowance.",
+        "landing_gear_and_anchoring": "1.5 t prior provisional reference, subject to lander study.",
+        "refill_equipment_and_carried_load_plates": "New provisional allowance for carried shared system and carried plates; no assumption that the entire depot stock is carried.",
+        "spares": "Provisional 1 t reference; verify inventory and overlaps.",
+        "mass_contingency": "New 3 t reserve included in totals; not an as-built hardware mass."
+      },
+      "subtotal_excluding_mixed_gas_including_contingency_t": 62.8,
+      "mass_contingency_t": 3,
+      "combined_rcs_and_feed_gas_hardware_and_consumables_t": 6,
+      "rcs_dry_hardware_t": null,
+      "feed_gas_dry_hardware_t": null,
+      "rcs_consumable_gas_t": null,
+      "feed_consumable_gas_t": null,
+      "mixed_planning_total_t": 68.8,
+      "dry_mass_target_ref": {
+        "logical_document_id": "FSP_Master_Architecture",
+        "section_pointer": "/domain_modules/vehicle_reference/planning_values/stage_2_dry_mass_tonnes_target"
+      },
+      "dry_mass_target_t_snapshot": 70,
+      "accounting_boundary": "62.8 t is allocated non-gas subtotal including contingency, not a verified dry mass. 68.8 t is the combined planning subtotal including the full 6 t mixed hardware and consumable allowance. Split hardware and gas consumables before assigning dry mass. Reconcile overlaps in local motor fixtures, silo-integral openings, corner support, follower mechanism, rails, external service hardware, gas systems, and carried plates and spares. All original unresolved actual mass entries remain null.",
+      "future_optimization": {
+        "status": "Deferred at originator request; not implemented.",
+        "potential_reduction_goal_t": 4,
+        "hypothetical_mixed_total_if_full_reduction_achieved_t": 64.8,
+        "boundary": "Illustrative arithmetic only. No assumed savings are booked. Do not confuse hypothetical mixed total with dry mass. First qualify designs and analyze actual subsystem mass and structural load paths."
+      }
+    }
+  },
+  "comparison_snapshot": {
+    "inherited_cassette_empty_container_total_t_ref": {
+      "logical_document_id": "FSP_Cassette_Vehicle_Architecture",
+      "section_pointer": "/vehicle_design/legacy_geometry/cassette_empty_mass_total_t"
+    },
+    "optimistic_cassette_gross_90_count_total_t_derived": 9.0,
+    "silo_empty_container_total_t_ref": "/mass_budget/empty_silo_assemblies_t_derived",
+    "gross_silo_saving_vs_inherited_cassette_reference_t_derived": 10.5,
+    "gross_silo_extra_vs_90x100kg_cassette_study_t_derived": 3.0,
+    "status": "Inherited matched nominal inventory gross-container comparison, R2 snapshot only; no full-vehicle conclusion.",
+    "boundary": "Comparisons isolate storage-container mass only; actual optimized cassette count, fill and usable quantity may differ. A complete system comparison includes common and unique structure, retention, transfer, mass distribution, service, fault tolerance, reserves and all mission-specific components. No winner assumed."
+  },
+  "validation": {
+    "silo_path": [
+      "S0 Passive contained bulk storage, material compatibility and traceability",
+      "S1 Vessel, support, handling and integrated storage-system qualification",
+      "S2 Pellet availability and controllable access under representative vehicle conditions",
+      "S3 Shared-inventory fault isolation, serviceability and transfer compatibility",
+      "S4 Integrated feed and depot/logistics evidence under qualified conditions"
+    ],
+    "refill_system_ref": "/refill_system/open_qualification_topics",
+    "corner_integration_ref": "/vehicle_design/corner_integration",
+    "bag_unit_ref": "/refill_system/standardized_bag_load_unit",
+    "internal_inventory_conditioning_ref": "/internal_inventory_conditioning/open_studies"
+  },
+  "candidate_cad_references": {
+    "status": "No qualified v0.3 CAD; new corner integration, bag envelope, top access and mechanical service layout require independent model development.",
+    "shared_study_ref": {
+      "logical_document_id": "FSP_Master_Architecture",
+      "section_pointer": "/candidate_cad_references/storage_variant_study"
+    },
+    "refill_system_ref": "/refill_system",
+    "corner_integration_ref": "/vehicle_design/corner_integration",
+    "bag_unit_ref": "/refill_system/standardized_bag_load_unit",
+    "internal_inventory_conditioning_ref": "/internal_inventory_conditioning"
+  },
+  "refill_system": {
+    "status": "Originator-selected concept for independent v0.2 study; no qualified hardware or validated operating procedure.",
+    "functional_objective": "Provide a compact reusable means of replenishing permanent ship silos from flexible local bulk-storage bags in low gravity and microgravity; no reliance on terrestrial gravity-driven dumping.",
+    "architecture": "Separate the inexpensive inner storage bag, removable external collapsible tubular mesh sleeve, and reusable handling components. The sleeve is not a propellant containment barrier; the compatible bag and enclosed transfer interface provide containment. Use a common accessible top interface on the silo and study one shared portable refill unit for the six ship silos.",
+    "silo_top_interface": {
+      "concept": "Robot accessible opening mechanism at top of each silo, with an interface for temporary attachment of the portable emptying module and a closed transfer boundary.",
+      "closure_status": "Opening size, closure design, attachment loads, seal and isolation requirements remain open; no full-diameter lid required by this concept.",
+      "compatibility": "Ship-side variant-specific proposal; station-side bag and replenishment implementation belongs to ISRU. The proposed interface is not yet a common FSP mandatory standard.",
+      "placement_intent": "Prefer a top opening only slightly above the matrix upper edge, accessible from upper robot rails without a tall permanent refill tower. Exact envelope and service clearances remain open."
+    },
+    "removable_module": {
+      "tubular_mesh_sleeve": {
+        "concept": "Collapsible tubular perforated or knitted polymer netting placed outside the compatible flexible bag; compactly stowable when not in use. Provide lateral form control and make the lightweight sleeve independently replaceable.",
+        "candidate_material_and_process": "Investigate ordinary industrial knitted or extruded polymer mesh as manufacturing analogues; knitted construction is the preferred initial study for flexibility. No material or sizing qualified."
+      },
+      "lower_attachment_ring": {
+        "concept": "Replaceable cinchable ring at the lower sleeve boundary for attachment around the silo top-opening interface. Study a mechanically retained attachment rather than relying on friction alone.",
+        "manufacture_study": "Potential polymer additive manufacturing of replaceable ring or modular ring parts; first-generation imported components also possible. No design, material, load rating or printable geometry established."
+      },
+      "upper_component": {
+        "concept": "Reusable robot-handled upper component for controlled shape change of the bag and sleeve; assess a movable endplate as discussed.",
+        "status": "Actuation, attachment, dimensions, transfer-control details and qualification remain open."
+      },
+      "stowage_and_spares": {
+        "concept": "Study compact folded or flattened stowage of the flexible sleeve between reusable components. Carry replaceable spare sleeves and rings where mission requirements justify them; prioritize low-mass replaceable parts and eventual local fabrication.",
+        "spare_count": null,
+        "spare_mass_kg": null,
+        "boundary": "No assumed negligible spare mass in the mass budget. Actual dimensions, service life, replacement frequency and manufacturing acceptance criteria remain open."
+      }
+    },
+    "resource_and_logistics_boundary": "Refill hardware may be shared across silos and potentially based at a depot where appropriate; do not assume a permanent complex mechanism per silo or no onboard equipment. The exact number, location, and ownership of portable units are open.",
+    "industrial_relationship": {
+      "logical_document_id": "FSP_ISRU_Industrial_Architecture",
+      "section_pointer": "/isru_industrial_architecture/chemical_material_storage/finished_propellant_inventory",
+      "boundary": "Stationary bulk bags, local manufacture and storage practices remain ISRU-owned. This is a variant side interface proposal, not a change to ISRU or Master."
+    },
+    "terrestrial_analogue_context": {
+      "logical_document_id": "FSP_Industrial_Knowledge_Base",
+      "industry_ids": [
+        "IND-KNOW-27",
+        "IND-KNOW-28"
+      ],
+      "boundary": "Terrestrial bulk packaging, tubular polymer netting and reusable flexible protective products are manufacturing analogues only. No demonstrated FSP-scale load capacity or repeated-use life. Detailed source additions belong in IKB; none added to frozen package here."
+    },
+    "open_qualification_topics": [
+      "Compatible bag and containment integrity in low gravity and vacuum; retention of inventory and traceability.",
+      "Sleeve and ring strength, environmental degradation, repeated folding, wear and compatibility.",
+      "Portable module stowage, robot access, structural interface, independent isolation and recovery from a failed refill operation.",
+      "Representative non-energetic surrogate testing before qualification of the storage concept.",
+      "Usable inventory and complete mass accounting including all necessary components, spares and station-side equipment."
+    ],
+    "standardized_bag_load_unit": {
+      "status": "Originator-selected nominal 2 m diameter and 4 m length envelope for matrix-compatible bag study; 10 t is an assistant-proposed illustrative planning case, not a selected capacity ceiling or qualified payload.",
+      "nominal_bag_diameter_m": 2,
+      "nominal_bag_length_m": 4,
+      "reference_clear_hex_flat_to_flat_m_derived": 2.113,
+      "ideal_external_cylinder_volume_m3": 12.566,
+      "illustrative_packed_bulk_density_t_m3": 1.02,
+      "bulk_density_basis_ref": {
+        "logical_document_id": "FSP_Master_Architecture",
+        "section_pointer": "/domain_modules/storage_variant_architecture/common_basis/volumetric_comparison_assumptions"
+      },
+      "ideal_pellet_capacity_t_before_clearance_and_volume_reserve": 12.82,
+      "illustrative_handling_case_t": 10,
+      "capacity_boundary": "Ideal cylinder multiplied by assumed packed bulk density only; excludes closure, freeboard, plate, bag shape/control, clearances and qualified load limits. A 2 m by 4 m bag is not proof of fit in a 4 m total installed module envelope. Actual bag dimensions and total load unit envelope require reconciliation. Do not count temporarily staged bags as additional mission propellant without updating the inventory and mass ledger.",
+      "load_plate": "Study a standardized hexagonal base plate with compatible robotic handling and positively retained load interfaces. Plate, flexible bag and containment/retention components are a separate load unit; do not assume a rigid fuel cassette is required. Fit and holding loads remain open.",
+      "closure_and_stabilization": {
+        "preferred_concept": "Simple replaceable mechanical bag closure, such as a robot-compatible broad locking strap, and compatible bag retention. Keep the contents contained and minimize uncontrolled free motion while avoiding material damage.",
+        "boundary": "Closing the bag alone does not demonstrate adequate pellet stabilization. Retention and closure integrity, compatibility, wear, dust/particle containment, and low-gravity behavior require testing. Do not assume external atmospheric pressure or apply unqualified compression. Use inert surrogate material for initial studies."
+      },
+      "handling_and_logistics": "Keep long bag loads and their reusable support hardware compatible with matrix storage and robot access. Preserve use of flexible local bulk-storage bags and separate station-side inventory; the bag load unit is a proposed variant interface, not an approved universal container standard."
+    }
+  },
+  "revision_checks": {
+    "status": "Scoped documentary update only; no engineering validation.",
+    "previous_revision_checks": {
+      "status": "Scoped documentary checks, no engineering validation.",
+      "previous_revision_checks": {
+        "status": "Scope-limited document check; not engineering validation.",
+        "preserved_reference_values": [
+          "silo count",
+          "silos per engine",
+          "nominal pellet inventory per silo",
+          "gross illustrative volume per silo",
+          "2 t empty silo working allocation",
+          "12 t combined empty silo allocation",
+          "comparison snapshot",
+          "shared Master reference pointers"
+        ],
+        "changed_variant_study_values": [
+          "Illustrative cylinder diameter changed from 4.0 m to originator-selected 4.5 m; corresponding ideal height recalculated from 5.78 m to 4.57 m at unchanged volume. Earlier geometry retained as historical comparison."
+        ],
+        "frozen_package_changed": false
+      },
+      "checks": [
+        "Parent v0.2 byte hash and identity verified.",
+        "Preserve shared governance and every prior numerical leaf in the original variant geometry, comparison, storage and mass sections; additions do not supersede selected values except administrative states.",
+        "Recomputed ideal planar intersection for four corner positions, nominal 24/145 reservation arithmetic and illustrative bag volume using inherited bulk-density assumption.",
+        "Maintain separate ship and ISRU scope, unclosed mass ledgers and no new CAD or qualified operational method."
+      ],
+      "frozen_package_changed": false,
+      "prior_numeric_leaves_verified": 14
+    },
+    "checks": [
+      "Verified v0.3 parent hash",
+      "Exact proposed allocations sum to 62.8 t plus 6 t mixed allowance = 68.8 t",
+      "Potential future 4 t optimization recorded but not subtracted",
+      "All geometry, storage, interfaces, prior comparison and validation sections unchanged",
+      "Approved baseline and actual dry mass closure unchanged"
+    ]
+  },
+  "internal_inventory_conditioning": {
+    "status": "Preferred conceptual mechanical following-inventory principle for research; no selected actuator, hardware rating, qualified material behavior or operational procedure.",
+    "purpose": "Assess a movable internal follower as a way to limit uncontrolled pellet motion and maintain accessible bulk inventory under different gravity and vehicle-motion conditions, without using hard compaction as the objective.",
+    "architecture": "Investigate a simple movable following surface with compatible protective separation and guide/retention elements. A collapsible sleeve or bellows is a candidate concept, not a mandatory internal component. Do not treat the inner flexible element as proven compatible with energetic inventory.",
+    "serviceability": "Prefer locating actuators, drive and serviceable mechanisms outside the silo wherever practical, within the corner module service envelope. Keep only necessary following and guide elements inside; provide accessible, replaceable service modules without obstructing free side loading zones.",
+    "boundary": "Keep independently controllable and isolable reference feeder paths; following inventory does not prove uninterrupted access, eliminate shared-inventory common failures or validate propulsion operation. No selected mechanism, force, speeds, sizing, detailed feed architecture, pressure or actuation settings. External/internal boundaries, containment, qualification and recovery from a failed or jammed mechanism require separate review.",
+    "terrestrial_analogue_context": {
+      "scope": "Industrial cardboard balers demonstrate established competence in guided movable plates, compact actuator packaging and serviceability. Their purpose is strong waste compaction; this does not qualify the FSP inventory concept or justify applying compaction loads to pellets.",
+      "reviewed_discussion_examples": [
+        {
+          "name": "Bramidan X25",
+          "url": "https://www.bramidan.com/vertical-balers/baler-x25/",
+          "relevance": "Compact vertical baler with internal cross cylinders; packaging and service analogy only."
+        },
+        {
+          "name": "Mil-tek A102",
+          "url": "https://www.miltek.com.au/balers-and-compactors/pneumatic/a102-cardboard-plastic-baler/",
+          "relevance": "Pneumatic movement of a pressing plate; equipment portfolio example, not an FSP actuation selection."
+        },
+        {
+          "name": "HSM horizontal balers",
+          "url": "https://eu.hsm.eu/en/compressing/products/horizontal-balers",
+          "relevance": "Industrial guided pressing and material handling architecture; no energetic-material applicability implied."
+        }
+      ],
+      "authority": "Detailed terrestrial evidence and competency entries belong in FSP_Industrial_Knowledge_Base; these are explicit conversation provenance and potential review leads, not a new approved evidence registry."
+    },
+    "open_studies": [
+      "Inert surrogate demonstrations of inventory stability, material retention and compatible follower motion.",
+      "External service access, removable hardware and containment interface; preserve the six logistics sides.",
+      "Assess fault containment and recovery, wear, particulate contamination and shared-inventory common-mode risk.",
+      "Separate qualification of motion, actual usable inventory and full vehicle mass budgets; no credit for changed propulsion or eliminated rotation requirements."
+    ]
+  }
+}
