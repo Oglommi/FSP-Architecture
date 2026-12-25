@@ -1,0 +1,163 @@
+{
+  "document_id": "FSP_Silo_Vehicle_Architecture_v0_1_APPROVED",
+  "logical_document_id": "FSP_Silo_Vehicle_Architecture",
+  "version": "0.1",
+  "date": "2026-12-25",
+  "language": "en",
+  "concept_originator": "Øystein Glømmi",
+  "variant_id": "FSP-SILO",
+  "status": "Approved conceptual documentation baseline for FSP-SILO v0.1; independent vehicle research branch, engineering unqualified.",
+  "revision_provenance": {
+    "parent_candidate": {
+      "file": "FSP_Master_Architecture_v3_4_0_CANDIDATE_R2.json",
+      "sha256": "420abe753e20658c73a58a47a4a9b86294987c1393f7128e964a27f655140e5f",
+      "authority": "Parent candidate R2; approved v3.3.1 remains frozen."
+    },
+    "development_log": {
+      "file": "FSP_Development_Log_v1_6_10.json",
+      "sha256": "49821c1b08b3d6f66bc099ab9ad5a67dd0c8db14ef99ca50c09f232fa83ba99a",
+      "entries": [
+        "FSP-DL-0079",
+        "FSP-DL-0080"
+      ]
+    }
+  },
+  "governance": {
+    "authority": "Master defines shared platform, interfaces, review governance and comparative assumptions. This document owns variant-specific design studies, geometry, mass budget and validation; it does not redefine the shared platform.",
+    "change_control": "Independent working revisions are permitted. Review Master only when changing a shared interface, common reference, core principle or package selection. No automatic promotion of variant revisions. A candidate manifest will pin reviewed versions.",
+    "reference_policy": "Local JSON Pointer or logical_document_id plus section_pointer; historical descriptions are snapshots, not normative links. Other variant references are comparative only.",
+    "master_common_basis_ref": {
+      "logical_document_id": "FSP_Master_Architecture",
+      "section_pointer": "/domain_modules/storage_variant_architecture/common_basis"
+    },
+    "master_storage_variant_registry_ref": {
+      "logical_document_id": "FSP_Master_Architecture",
+      "section_pointer": "/domain_modules/storage_variant_architecture"
+    },
+    "master_industrial_container_role_ref": {
+      "logical_document_id": "FSP_Master_Architecture",
+      "section_pointer": "/domain_modules/cassette/industrial_logistics_role"
+    },
+    "master_shared_mission_reference_ref": {
+      "logical_document_id": "FSP_Master_Architecture",
+      "section_pointer": "/domain_modules/reference_mission_configurations"
+    }
+  },
+  "approval": {
+    "status": "approved",
+    "date": "2026-12-25",
+    "approved_by": "Øystein Glømmi",
+    "authorization": "Explicit concept-originator approval in project conversation: “Godkjent”.",
+    "scope": "Approval of the coordinated conceptual documentation baseline and independent variant document ownership only. No engineering qualification, validated mass closure, flight readiness, mission authorization, selected storage-variant winner, commercial or legal endorsement, or automatic adoption of unrelated research.",
+    "source_candidate": {
+      "file": "FSP_Silo_Vehicle_Architecture_v0_1.json",
+      "sha256": "ae3f66873ecc5dea3d78ff79b3ca3f600a90a3103832badce4f7f2ee926f7eb7",
+      "size_bytes": 8938,
+      "library_file_id": "libfile_fde3_f-a426f84515ec8191a6f20fd1bd3c6b7a_3412496c49588191aff3a917ba3b8e29"
+    },
+    "approved_package_candidate_manifest": {
+      "file": "FSP_JSON_Package_Manifest_v3_4_0_CANDIDATE.json",
+      "sha256": "1743fd51103b0e1619aa6e5314f23388457a2cbe97d8393c3ac992c43e863553",
+      "size_bytes": 20159,
+      "library_file_id": "libfile_fde3_f-caf941bce7c88191867b76425c850944_3412496c49588191aff3a917ba3b8e29"
+    },
+    "previous_candidate_approval": {
+      "status": "pending",
+      "scope": "Creation of independent variant development document authorized; no design or release approval."
+    },
+    "interpretation": "Candidate and research labels in technical sections describe the maturity of the underlying concepts, or historical reviewed inputs. Package approval does not convert a study, provisional value, or open question into a validated requirement."
+  },
+  "storage_variant": {
+    "display_name": "FSP-Silo",
+    "status": "Peer study variant; originator-selected working allocation of 2 t per complete silo for comparative study only.",
+    "storage_model": "One fixed bulk storage assembly associated with each reference main engine; retained independent serviceable feed channels may access shared qualified inventory. Individual storage and feeder interfaces remain configuration-specific.",
+    "silos_per_main_engine": 1,
+    "silo_count_derived": 6,
+    "nominal_pellet_inventory_per_silo_t_derived": 66.666667,
+    "empty_complete_silo_mass_t_study": 2,
+    "advantages_to_test": [
+      "Lower repetitive container and retention mass; potential reduction in robot reassignment workload",
+      "Shared bulk inventory may let surviving feeder paths access fuel without shuffling storage containers",
+      "Potential industrial scale-up without producing flight-qualified cassettes for all local stored inventory"
+    ],
+    "tradeoffs_to_test": [
+      "Shared silo is a potential common failure point for three reference feeder paths; assess accessible inventory, isolation and degraded operation independently",
+      "Larger concentrated pellet inventory changes load paths and mass balance, including handling, recovery and replacement",
+      "Require compatible replenishment infrastructure and qualified pellet retention/availability during storage, motion and mission phases; no performance benefit has been demonstrated"
+    ],
+    "evidence_boundary": "See scoped Industrial Knowledge Base candidate IND-KNOW-27 and IND-KNOW-28 (including FSP-DL-0080 benchmark inputs and model-specific manufacturer restrictions). Industrial competence and product data are not flight sizing; no measured FSP structural margin or usable capacity established.",
+    "industrial_competence_ref": {
+      "logical_document_id": "FSP_Industrial_Knowledge_Base",
+      "industry_ids": [
+        "IND-KNOW-27",
+        "IND-KNOW-28"
+      ],
+      "boundary": "Detailed terrestrial benchmark values and source records reside in the Knowledge Base; not vehicle design authority."
+    },
+    "geometry_study_ref": "/vehicle_design/silo_geometry",
+    "mass_ledger_ref": "/mass_budget"
+  },
+  "vehicle_design": {
+    "silo_geometry": {
+      "gross_volume_per_silo_m3_illustrative": 72.62,
+      "bulk_density_basis_ref": {
+        "logical_document_id": "FSP_Master_Architecture",
+        "section_pointer": "/domain_modules/storage_variant_architecture/common_basis/volumetric_comparison_assumptions"
+      },
+      "equivalent_cylinder_diameter_m_illustrative": 4.0,
+      "equivalent_cylinder_height_m_illustrative": 5.78,
+      "boundary": "Volumetric packaging sensitivity based on inherited assumed pellet material density, packing and usable fraction, not a rated design or silo operating geometry. End shape, freeboard, support, actual motor-module footprint, accessibility, interfaces and final assembly CAD are open."
+    },
+    "common_comparison_geometry_ref": {
+      "logical_document_id": "FSP_Master_Architecture",
+      "section_pointer": "/domain_modules/vehicle_reference/geometry/parallel_variant_study_geometry"
+    },
+    "status": "Branch study; fit, integration and revised primary structure not established."
+  },
+  "mass_budget": {
+    "status": "Provisional storage allocation only; independent full vehicle ledger to be reconciled.",
+    "empty_silo_assemblies_t_derived": 12,
+    "silo_support_and_ship_attachment_t": null,
+    "storage_specific_transfer_and_service_hardware_t": null,
+    "incremental_or_changed_feed_and_propulsion_hardware_t": null,
+    "primary_matrix_and_revised_rails_t": null,
+    "other_common_and_variant_specific_dry_hardware_t": null,
+    "rcs_and_feed_gas_consumables_t": null,
+    "mission_specific_allowances_t": null,
+    "dry_mass_closure_t": null,
+    "common_hardware_planning_comparison_ref": {
+      "logical_document_id": "FSP_Cassette_Vehicle_Architecture",
+      "section_pointer": "/mass_budget/provisional_allocations_t"
+    },
+    "boundary": "Study allocation is for complete silo container assemblies. Separately reconcile ship-side load paths, supports, feed and transfer/service interfaces, reserves, containment, structure, common hardware, consumables, margins and temporary inventory. Do not carry over cassette tower/retention allocations, old matrix mass, or subtract gross savings from the 70 t target as a closed dry mass.",
+    "common_hardware_planning_comparison_scope": "Historical cassette comparison only; not a dependency, nor permission to inherit hardware allocations."
+  },
+  "comparison_snapshot": {
+    "inherited_cassette_empty_container_total_t_ref": {
+      "logical_document_id": "FSP_Cassette_Vehicle_Architecture",
+      "section_pointer": "/vehicle_design/legacy_geometry/cassette_empty_mass_total_t"
+    },
+    "optimistic_cassette_gross_90_count_total_t_derived": 9.0,
+    "silo_empty_container_total_t_ref": "/mass_budget/empty_silo_assemblies_t_derived",
+    "gross_silo_saving_vs_inherited_cassette_reference_t_derived": 10.5,
+    "gross_silo_extra_vs_90x100kg_cassette_study_t_derived": 3.0,
+    "status": "Inherited matched nominal inventory gross-container comparison, R2 snapshot only; no full-vehicle conclusion.",
+    "boundary": "Comparisons isolate storage-container mass only; actual optimized cassette count, fill and usable quantity may differ. A complete system comparison includes common and unique structure, retention, transfer, mass distribution, service, fault tolerance, reserves and all mission-specific components. No winner assumed."
+  },
+  "validation": {
+    "silo_path": [
+      "S0 Passive contained bulk storage, material compatibility and traceability",
+      "S1 Vessel, support, handling and integrated storage-system qualification",
+      "S2 Pellet availability and controllable access under representative vehicle conditions",
+      "S3 Shared-inventory fault isolation, serviceability and transfer compatibility",
+      "S4 Integrated feed and depot/logistics evidence under qualified conditions"
+    ]
+  },
+  "candidate_cad_references": {
+    "status": "No silo-specific CAD yet; existing bulk-cargo/cassette placeholders do not qualify silo vehicle fit.",
+    "shared_study_ref": {
+      "logical_document_id": "FSP_Master_Architecture",
+      "section_pointer": "/candidate_cad_references/storage_variant_study"
+    }
+  }
+}

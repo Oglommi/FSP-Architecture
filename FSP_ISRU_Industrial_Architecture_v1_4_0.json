@@ -1,0 +1,1361 @@
+{
+  "document_id": "FSP_ISRU_Industrial_Architecture_v1_4_0",
+  "version": "1.4.0",
+  "date": "2026-12-25",
+  "language": "en",
+  "status": "Approved conceptual ISRU documentation baseline v1.4.0; research status and engineering limitations retained.",
+  "engineering_validation": false,
+  "purpose": "Document the long-term distributed asteroid industrial ecosystem as a separate FSP domain. Preserve shared interfaces and architectural principles without prescribing internal supplier technologies or making first-generation spacecraft requirements.",
+  "provenance": {
+    "primary_basis": "User-supplied isru_industrial_architecture handover of 2026-12-14, consolidated with subsequent discussion on vibration isolation, machine supports, staged storage, oxygen surplus management, early volatile recovery, energy and heat management.",
+    "editorial_method": "Semantic consolidation of the supplied handover; not a verbatim archive. New explanatory boundaries are explicitly conceptual. No external source audit or engineering validation.",
+    "related_documents": [
+      {
+        "file": "FSP_Master_Architecture_v3_2_0_CANDIDATE_R3.json",
+        "sha256": "0e38a326eaf43a4ebd321f3eeba393eced01a86751be9f9a177a6909f0324b7a",
+        "role": "Current candidate spacecraft architecture reference; no promotion or modification of Master by this ISRU revision."
+      },
+      {
+        "file": "FSP_Master_Architecture_v3_2_0_CANDIDATE_R2.json",
+        "sha256": "4b9637a51474ec210d62dda460c9db851783b98eb63c5e6654cbdc9c614904f6",
+        "role": "Historical spacecraft architecture reference used in preparation of ISRU v1.2.0; retained for provenance."
+      },
+      {
+        "file": "FSP_Industrial_Knowledge_Base_v0_3.json",
+        "sha256": "3808ef4488dcc5b0c1c68b7f2f0cd1e7807bbee8e2d49fcd5bfb287381a2f570",
+        "role": "Separate industrial expertise and evidence register; relevant experience does not validate ISRU."
+      },
+      {
+        "file": "FSP_Master_Architecture_v3_4_0_CANDIDATE_R1.json",
+        "sha256": "075366421a95ddc31ffa2846fd681c3198ce08286cbcf0ed4d078f287f2c5291",
+        "role": "Reviewed unapproved Master candidate; storage-variant scope basis, not approved authority."
+      },
+      {
+        "file": "FSP_Development_Log_v1_6_10.json",
+        "sha256": "49821c1b08b3d6f66bc099ab9ad5a67dd0c8db14ef99ca50c09f232fa83ba99a",
+        "role": "Working Development Log FSP-DL-0079 and FSP-DL-0080; record of research and discussion, not authoritative."
+      }
+    ],
+    "revision_history": [
+      {
+        "parent_document_id": "FSP_ISRU_Industrial_Architecture_v1_0_0_CANDIDATE",
+        "parent_file": "FSP_ISRU_Industrial_Architecture_v1_0_0_CANDIDATE.json",
+        "parent_sha256": "b9612138e49cc487c6511d270b3d4c1778317020befc7187fdc584849c18b8b9",
+        "date": "2026-12-15",
+        "change": "Added user-supplied fsp_isru_cross_domain_technology_synergies block verbatim in content, under isru_industrial_architecture. Existing architecture sections preserved. Cross-references identify intended document relationships; no other documents modified. No new evidence or engineering validation."
+      },
+      {
+        "parent_document_id": "FSP_ISRU_Industrial_Architecture_v1_1_0_CANDIDATE",
+        "parent_file": "FSP_ISRU_Industrial_Architecture_v1_1_0_CANDIDATE.json",
+        "parent_sha256": "956cfb216b0f13b10a1eb4d94f92fe30be3870e11062f40572de2d94d407b8c7",
+        "date": "2026-12-15",
+        "change": "Added user-supplied isru_articulated_extraction_trunk block without substantive edits, as an optional extraction-system concept within the existing ISRU domain. Prior architecture sections preserved. Added editorial integration review notes only. No CAD inspection, new evidence, or engineering validation."
+      },
+      {
+        "parent_document_id": "FSP_ISRU_Industrial_Architecture_v1_2_0_CANDIDATE",
+        "parent_file": "FSP_ISRU_Industrial_Architecture_v1_2_0_CANDIDATE.json",
+        "parent_sha256": "293c4a1015ead47383a8bdd477ef118c75665655bf807951ce2b109a37acdc4f",
+        "date": "2026-12-16",
+        "change": "Added scoped evidence register for thermal release from returned asteroid samples and terrestrial gas-derived industrial materials, context for prior NASA-affiliated research, optional continuous thermal pretreatment concept, and explicit residual-material inventory planning. Updated the reference from Master R2 to R3 without altering Master. No integrated process, throughput, mass budget or performance validation."
+      },
+      {
+        "parent_document_id": "FSP_ISRU_Industrial_Architecture_v1_3_0_CANDIDATE",
+        "parent_file": "FSP_ISRU_Industrial_Architecture_v1_3_0_CANDIDATE.json",
+        "parent_sha256": "1f58421fc45de904be5bf130c99685262b063cbab663947e22fb072f7a9a86f5",
+        "date": "2026-12-16",
+        "change": "Explicit concept-originator package approval. Document promotion metadata only; architecture, evidence, candidate technologies and open technical items preserved."
+      },
+      {
+        "parent_document_id": "FSP_ISRU_Industrial_Architecture_v1_3_0",
+        "parent_file": "FSP_ISRU_Industrial_Architecture_v1_3_0.json",
+        "parent_sha256": "3a156c5f4e0cdf2a2c2383aa39b57978b94a22811aa97c54fb2b76c7ece9588a",
+        "date": "2026-12-25",
+        "change": "Reconcile cassette-only strategic pellet storage preference with the proposed peer storage architectures. Add a scoped stationary finished-pellet inventory, replenishment, flexible bulk packaging and polymer-container fabrication study. Preserve returned-sample evidence, chemical/gas storage alternatives, industrial safety and unrelated technical content."
+      }
+    ]
+  },
+  "isru_industrial_architecture": {
+    "title": "Distributed Asteroid Industrial Architecture",
+    "status": "Conceptual industrial ecosystem; candidate storage-domain additions pending review, no qualified implementation.",
+    "engineering_validation": false,
+    "architecture_scope": "Long-term FSP industrial ecosystem",
+    "design_philosophy": [
+      "Open industrial architecture",
+      "Standardized material logistics",
+      "Independent industrial processing modules",
+      "Shared maintenance infrastructure",
+      "Progressive industrial deployment",
+      "Prefer solid material storage where practical, especially qualified finished propellant pellets for strategic propellant inventories",
+      "Minimize permanent physical connections between industrial modules",
+      "Prioritize physical separation of vibration-generating machinery from vibration-sensitive equipment",
+      "Develop supports and anchoring for asteroid conditions rather than copying terrestrial machine foundations",
+      "Prefer robust and maintainable machinery over extreme miniaturization",
+      "Allow industrial suppliers substantial freedom in internal machine design"
+    ],
+    "asteroid_mechanical_design": {
+      "status": "Governing conceptual architecture principle",
+      "primary_rationale": "Vibration isolation is a primary reason for physical separation. Heavy shared terrestrial foundations are not the default in space. The reduced local gravity changes the support problem but does not remove dynamic mechanical loads.",
+      "principles": [
+        "Do not directly inherit terrestrial machine foundation standards or assume heavy cast-iron or concrete foundations are necessary.",
+        "Exploit reduced static self-weight loads where applicable.",
+        "Distinguish weight from inertia, reaction forces, vibration and angular momentum.",
+        "Physically separate vibration-generating industrial modules from precision equipment and other sensitive modules.",
+        "Avoid unnecessary rigid mechanical links that transmit vibration.",
+        "Account for vibration transmission through the asteroid substrate and local geology.",
+        "Provide suitable independent support and anchoring where needed; use supplier-defined internal isolation and support arrangements.",
+        "Account for transportation, deployment and operational loads.",
+        "Consider internally balanced machinery and verify position and attitude stability of free-flying equipment."
+      ],
+      "boundary": "Physical separation mitigates cross-module vibration transmission but does not eliminate internal machinery loads, substrate transmission or vibration through utility links. Local materials may eventually permit alternative foundations; no blanket prohibition on mass or rigid foundations.",
+      "mass_savings": "Potential; not quantified",
+      "engineering_validation": false
+    },
+    "primary_extraction_module": {
+      "description": "Independent asteroid excavation and primary processing machine producing standardized raw material cubes and collecting volatile substances.",
+      "preferred_material_flow": [
+        "Excavate loose material into an enclosed intake",
+        "Contain dust and loose particles",
+        "Crush larger fragments where required for processing",
+        "Perform enclosed thermal treatment and recover released volatile constituents before cube compaction",
+        "Collect and analyze volatile substances",
+        "Recover process heat where economically practical",
+        "Compact remaining solid material into standardized raw material cubes",
+        "Register material in the industrial inventory",
+        "Transfer cubes to storage or downstream processing"
+      ],
+      "sequence_priority": "Early volatile recovery before compaction is the preferred reference process; it can begin before advanced chemical processing or refining facilities are available.",
+      "alternative_material_flow": {
+        "description": "Direct compaction followed by separate thermal processing",
+        "status": "retained_alternative",
+        "disadvantage": "May require repeated crushing and compaction if thermal treatment follows immediately."
+      },
+      "dust_management": {
+        "working_area_enclosure": true,
+        "enclosed_material_processing": true,
+        "objective": "Prevent uncontrolled dust and solid particle release."
+      },
+      "anchoring": {
+        "independent_anchoring_system": true,
+        "dedicated_anchoring_arms": true,
+        "purpose": [
+          "Absorb excavation reaction forces",
+          "Maintain stability",
+          "Operate independently from the spacecraft",
+          "Potential controlled surface relocation"
+        ],
+        "implementation": "Supplier-defined, geology-dependent."
+      }
+    },
+    "raw_material_cube_system": {
+      "nominal_dimensions_m": {
+        "length": 1.0,
+        "width": 1.0,
+        "height": 1.0
+      },
+      "nominal_volume_m3": 1.0,
+      "mass": "Variable with composition, porosity and compaction; no assumed density or qualified mass rating.",
+      "primary_objective": "Standardize raw material itself as a logistics unit without a permanent separate transport container where material integrity permits.",
+      "intended_properties": [
+        "Robotic handling integrity",
+        "Reduced handling dust",
+        "Stackable geometry",
+        "Standardized gripping compatibility",
+        "Distributed processing compatibility",
+        "Long-term storage where material properties permit"
+      ],
+      "processing_principle": {
+        "description": "Cube geometry is a logistics standard, not a restriction on internal processes.",
+        "permitted_internal_processing": [
+          "Crushing",
+          "Grinding",
+          "Heating",
+          "Melting",
+          "Mineral separation",
+          "Chemical processing",
+          "Metallurgical refining"
+        ],
+        "output_requirement": "Return remaining solid material to a manageable standardized form where practical.",
+        "recompaction": true,
+        "combine_compatible_residual_material": true
+      },
+      "secondary_applications": [
+        "Strategic raw material reserves",
+        "Solar radiation shielding",
+        "Thermal shielding",
+        "Partial particle radiation shielding",
+        "Physical protection of sensitive equipment",
+        "Protective storage structures",
+        "Potential temporary thermal storage subject to material and heat-transfer qualification"
+      ],
+      "inventory_management": {
+        "preferred_method": "Location-based digital material inventory",
+        "individual_electronic_tags_required": false,
+        "tracking_fields": [
+          "Storage coordinates",
+          "Origin asteroid",
+          "Production batch",
+          "Estimated composition",
+          "Estimated mass",
+          "Processing history",
+          "Previously extracted constituents",
+          "Remaining industrial potential"
+        ],
+        "batch_tracking": true,
+        "inventory_redundancy": true,
+        "principle": "Track identity and processing history without mandatory individual electronic tags.",
+        "material_identity_recovery": "Inventory reconciliation and material analysis when location records are lost.",
+        "boundary": "Distinct from electronic cassette manifests; material mixing must preserve traceability."
+      },
+      "unresolved_questions": [
+        "Mechanical strength of compacted asteroid material",
+        "Compaction energy",
+        "Dust from repeated handling",
+        "Cohesion after volatile removal",
+        "Composition-dependent suitability",
+        "Integrity during transportation and acceleration"
+      ],
+      "residual_material_inventory_planning": {
+        "status": "Industrial planning principle; no quantitative production forecast",
+        "principle": "Primary volatile recovery may leave substantial residual solid mass. Plan for material handling, storage and productive use of this inventory as an industrial capacity requirement, rather than assuming the residual solids are waste or that every cube has a near-term buyer.",
+        "objectives": [
+          "Track incoming feedstock, extracted material and residual solid mass without double counting",
+          "Provide storage and handling capacity matched to the actual throughput",
+          "Preserve processing history and remaining industrial potential",
+          "Evaluate shielding and later mineral recovery where qualified",
+          "Assess dust, material stability and unintended environmental effects"
+        ],
+        "boundary": "A terrestrial mining-residue analogy does not establish identical waste fractions, composition, compaction properties or hazard characteristics on asteroids."
+      }
+    },
+    "volatile_extraction": {
+      "preferred_stage": "Primary extraction and pretreatment before compaction",
+      "objective": "Recover valuable volatile constituents before long-term storage of residual solids.",
+      "potential_constituents": [
+        "Water",
+        "Ammonia",
+        "Carbon dioxide",
+        "Carbon monoxide",
+        "Methane",
+        "Hydrogen",
+        "Nitrogen-bearing compounds",
+        "Other volatile chemical compounds"
+      ],
+      "CHON_resource_hypothesis": {
+        "principle": "A suitably characterized asteroid may yield recoverable carbon, hydrogen, oxygen and nitrogen in volatile-bearing compounds during primary treatment.",
+        "status": "Resource-dependent hypothesis; all four elements are not guaranteed to be released in useful quantities by a single thermal process.",
+        "boundary": "No pure-element recovery, yield, extraction temperature or propellant production process assumed. Downstream separation and processing remain independent development tasks.",
+        "supporting_evidence": {
+          "status": "Partially supported by laboratory measurements on actual returned asteroid material; industrial recovery remains hypothetical.",
+          "findings": [
+            {
+              "element_coverage": [
+                "C",
+                "H",
+                "O"
+              ],
+              "observed_products": [
+                "H2O",
+                "CO2"
+              ],
+              "material": "Returned Bennu samples",
+              "source_ids": [
+                "ISRU-E01"
+              ],
+              "interpretation": "Heating experiments measured water and carbon dioxide released from actual asteroidal material."
+            },
+            {
+              "element_coverage": [
+                "N"
+              ],
+              "observed_products": [
+                "N2 (analytical form)"
+              ],
+              "material": "Returned Ryugu particle",
+              "source_ids": [
+                "ISRU-E02"
+              ],
+              "interpretation": "Laboratory step heating under static vacuum liberated nitrogen measured in the form of molecular nitrogen. The measured form is not a guarantee of the chemical form of the original nitrogen-bearing phases or of an industrial gas stream."
+            },
+            {
+              "element_coverage": [
+                "N",
+                "H"
+              ],
+              "observed_products": [
+                "Ammonia",
+                "Nitrogen-bearing soluble organic matter"
+              ],
+              "material": "Returned Bennu samples",
+              "source_ids": [
+                "ISRU-E03"
+              ],
+              "interpretation": "Composition analyses corroborate the presence of nitrogen-bearing feedstock potential; these measurements are not a demonstration of thermal ammonia extraction."
+            }
+          ],
+          "combined_interpretation": "Taken together, returned-sample thermal experiments have demonstrated release of compounds or analytical gases containing each of C, H, O and N. Evidence is drawn from different experiments and asteroid materials, not a demonstrated single process recovering all four at one site.",
+          "not_established": [
+            "Useful industrial yields and recovery efficiency for a specific target asteroid",
+            "Simultaneous recovery of all four elements from one process or sample",
+            "Purity, energy per tonne, gas-handling capacity or economic feasibility",
+            "Conversion into finished qualified FSP propellant"
+          ]
+        }
+      },
+      "scientific_limitations": [
+        "Constituents and concentrations depend on asteroid composition",
+        "Simple heating does not recover all chemically bound elements",
+        "Thermal extraction does not automatically produce pure feedstocks",
+        "Residual material is not necessarily chemically inert"
+      ],
+      "industrial_relevance": {
+        "chemical_feedstocks": true,
+        "potential_CHON_feedstock_recovery": true,
+        "nitrogen_resource_recovery": true,
+        "future_propellant_industry_support": true,
+        "principle": "Early resource recovery and buffer inventories may precede advanced chemical facilities."
+      },
+      "continuous_thermal_pretreatment": {
+        "title": "Continuous enclosed thermal pretreatment (industrial oven analogy)",
+        "status": "Optional conceptual study direction; not a selected equipment technology.",
+        "principle": "Investigate a slow, continuously advancing stream of enclosed asteroid material through a thermal processing module, analogous to a continuous industrial oven. Recover released volatile material and subsequently form residual solid material into standardized raw material cubes.",
+        "preferred_objectives": [
+          "Maintain continuous throughput where economically justified",
+          "Keep loose material and released gases contained",
+          "Avoid unnecessary intermediate compaction and repeated material handling",
+          "Balance extraction and thermal treatment capacity",
+          "Use process heat recovery where beneficial",
+          "Allow planned inspection, maintenance and safe shutdown"
+        ],
+        "terrestrial_industrial_analogy": {
+          "source_ids": [
+            "ISRU-E07"
+          ],
+          "relevance": "Terrestrial rotary kilns and other continuous thermal processing equipment provide engineering experience in material throughput, heating and heat transfer. This does not select a rotary kiln or establish its suitability in microgravity."
+        },
+        "supplier_defined_internal_equipment": true,
+        "gravity_dependent_material_transport_required": false,
+        "alternative_batch_or_parallel_processing_permitted": true,
+        "validation_questions": [
+          "Controlled material movement and containment in low gravity and vacuum",
+          "Representative material heating and volatile recovery performance",
+          "Energy demand and heat rejection",
+          "Dust and condensate effects on equipment",
+          "Inspection, maintenance and safe isolation",
+          "Compatibility with extraction trunk or alternative intake",
+          "Downstream storage and cube compaction capacity"
+        ],
+        "selected_throughput_tonnes_per_day": null,
+        "engineering_validation": false
+      }
+    },
+    "chemical_material_storage": {
+      "general_principle": "Prefer qualified stable solid materials for strategic storage; gases and liquids are often necessary temporary intermediates. For finished qualified propellant pellets, distinguish local bulk inventory from shipboard storage and transport containers. Do not require standardized flight cassettes for all local inventory.",
+      "storage_tiers": {
+        "process_buffer": "Temporary gas or other intermediate storage to decouple process rates.",
+        "intermediate_inventory": "Stable compounds, frozen materials and raw material cubes awaiting processing or demand.",
+        "strategic_inventory": "Contained, qualified finished pellets in site-appropriate storage, plus processed solids and stable feedstocks where appropriate; see finished_propellant_inventory for proposed storage roles. Cassette exchange remains useful but does not define all strategic inventory."
+      },
+      "temporary_gas_storage": {
+        "candidate_technology": "Multiple independent flexible low-pressure gas containers (gas balloons)",
+        "status": "unvalidated_candidate",
+        "objectives": [
+          "Avoid unnecessary high-pressure compression",
+          "Reduce unnecessary cryogenic refrigeration",
+          "Provide temporary buffers",
+          "Limit loss from individual failures"
+        ],
+        "design_preferences": [
+          "Multiple smaller containers",
+          "Independent compartments",
+          "Physical separation of incompatible substances",
+          "Robotic inspection and replacement",
+          "Short duration where practical"
+        ],
+        "unresolved_questions": [
+          "Membrane mass and strength",
+          "Permeation",
+          "Chemical compatibility",
+          "Radiation degradation",
+          "Puncture resistance",
+          "Leakage",
+          "Comparison with conventional storage",
+          "Retention and safe handling in low gravity"
+        ]
+      },
+      "solid_chemical_storage": {
+        "candidate_approaches": [
+          "Stable solid compounds",
+          "Frozen water and carbon dioxide and other suitable feedstocks in sealed compatible packaging",
+          "Flexible polymer packaging as a research option",
+          "Passive solar and thermal shielding with locally produced raw or slag cubes"
+        ],
+        "limitations": [
+          "Sublimation and vapor pressure",
+          "Temperature variation and heat leakage",
+          "Container permeability",
+          "Internal pressure development",
+          "Long-term chemical stability",
+          "Shielding alone does not guarantee the required equilibrium temperature."
+        ]
+      },
+      "strategic_storage_preference": [
+        "Finished qualified propellant pellets for propellant inventories",
+        "Processed solid raw materials",
+        "Stable solid chemical feedstocks"
+      ],
+      "buffer_objective": "Separate process schedules, maintenance outages, progressive deployment and transport windows; do not require all production stages to operate simultaneously.",
+      "gas_derived_material_industry_context": {
+        "status": "Documented terrestrial industrial precedent; FSP-specific production remains unverified.",
+        "principle": "Gas-origin feedstocks can support industrial production of chemicals, ordinary fuels and solid organic materials. Thus moving from gaseous resources to solid materials is not an inherently novel physical proposition.",
+        "documented_examples": [
+          {
+            "source_ids": [
+              "ISRU-E04"
+            ],
+            "example": "Commercial GTL production of ordinary liquid fuels and waxes",
+            "scope": "Evidence of terrestrial conversion of gas-origin feedstocks to liquid fuels and solid organic products."
+          },
+          {
+            "source_ids": [
+              "ISRU-E05"
+            ],
+            "example": "Commercial hard hydrocarbon waxes from natural gas",
+            "scope": "Specific commercial example of solid organic products from gaseous feedstocks; not a CHON energetic formulation or qualified rocket propellant."
+          },
+          {
+            "source_ids": [
+              "ISRU-E06"
+            ],
+            "example": "Established industrial ammonia production",
+            "scope": "Demonstrates large-scale nitrogen chemistry from industrial feedstocks; not a demonstration of FSP propellant production."
+          }
+        ],
+        "space_resource_research_context": {
+          "source_ids": [
+            "ISRU-E08"
+          ],
+          "scope": "A 2016 NASA-funded feasibility study addresses recovery of space-derived volatiles and evaluates storable propellant options distinct from FSP pellets. It is a relevant precedent for research, not an operational demonstration."
+        },
+        "boundary": "No documented integrated route from raw asteroid gases to qualified solid CHON FSP pellets has been established by the sources in this register. These examples do not establish that all production steps can be performed directly, cheaply, at industrial scale, without additional feedstocks, or in vacuum and microgravity.",
+        "research_status": "Chemical formulation, material qualification, production process selection, safety and space-environment adaptation remain specialist work. No particular manufacturing process is specified or selected."
+      },
+      "finished_propellant_inventory": {
+        "status": "Conceptual study for both peer FSP variants. No adopted containment material, storage construction, local factory process, installed capacity, or demonstrated safe operation.",
+        "scope": "Stationary asteroid industrial storage and depot replenishment of qualified finished solid pellets. Not gaseous membrane storage, energetic-material manufacturing design or spacecraft silo sizing.",
+        "ship_storage_variants": {
+          "logical_document_id": "FSP_Master_Architecture",
+          "section_pointer": "/domain_modules/storage_variant_architecture",
+          "variant_ids": [
+            "FSP-CASSETTE",
+            "FSP-SILO"
+          ],
+          "boundary": "Master owns spacecraft storage topology, flight mass targets, geometry and ship-side compatibility; neither variant prescribes stationary storage hardware."
+        },
+        "storage_roles": {
+          "flight_exchange_cassettes": {
+            "role": "Retain qualified exchangeable fuel cassettes where needed for cassette-equipped ships and flexible logistics; ordinary industrial containers require separate cargo compatibility.",
+            "scope": "Track availability, condition, custody and turnaround independent of total local inventory."
+          },
+          "stationary_buffer_silos": {
+            "role": "Evaluate fixed local containers for buffer inventory, custody measurement and qualified replenishment of either spacecraft variant.",
+            "scope": "Capacity, containment, interfaces, support, safe isolation and maintainability are site- and material-dependent; do not transplant flight silo mass/geometry or terrestrial gravity-dependent behavior."
+          },
+          "flexible_bulk_storage": {
+            "role": "Investigate protected flexible bags, replaceable liners and supporting stationary enclosures for segregated local pellet stockpiles; compare against rigid storage.",
+            "scope": "Ordinary terrestrial FIBCs are not qualified for FSP energetic materials or vacuum. Assess the complete container, support, shielding, restraint, access, replacement and containment system, not just bag mass. Low gravity reduces static weight but not inertia or reaction loads."
+          },
+          "rigid_local_polymer_containers": {
+            "role": "Investigate rigid polymer containers and non-flight industrial fixtures for selected compatible materials; qualify individually.",
+            "scope": "Rigid and flexible container designs need not share manufacturing processes or identical transport ratings."
+          }
+        },
+        "inventory_and_replenishment": {
+          "principle": "Decouple production schedules, buffer inventory, long-duration reserves, transfer logistics and vehicle departure. Ground-infrastructure capacity and operational reserves depend on assessed demand, outages, turnaround, available handling equipment and material stability.",
+          "cassette_variant": "Use qualified cassette inventory and exchange/refill arrangements as applicable; size the circulating fleet separately from local strategic stock. Study the earlier one-to-two-ship-load inventory example only as a sensitivity, not a requirement or capacity target.",
+          "silo_variant": "Evaluate compatible contained bulk replenishment, inventory accounting and inspection interfaces. Preserve material identity and qualified compatibility from production through delivery; no assumed gravity-driven transfer, lossless transfer, or common qualification.",
+          "shared": "Use standardized industrial cassettes for minerals, processed materials, spare components and other compatible cargo where useful. Keep qualified fuel containers, ordinary industrial containers, raw material cubes and bulk stock distinguished by function and accounting.",
+          "risk_boundary": "Sharing an inventory or transfer infrastructure introduces common-mode and contamination risks. Segregate incompatible materials, retain fault isolation, safe inventory condition, traceability and controlled handling; no automatic availability or safety assumption."
+        },
+        "polymer_container_manufacture": {
+          "status": "Optional longer-term industrial capability; not demonstrated on asteroids.",
+          "candidate_directions": [
+            "Imported qualified flexible packaging or liners and containers during early establishment where appropriate",
+            "Evaluate local film, fabric or other suitable flexible packaging manufacture once material availability, production equipment and quality control are demonstrated",
+            "Evaluate polymer additive manufacturing for rigid compatible containers, fixtures and replaceable nonflight components where beneficial; do not assume it is the best method for large flexible bags"
+          ],
+          "boundary": "Local production requires a qualified polymer feedstock supply chain, appropriate process energy, equipment, quality assurance and material compatibility. Do not infer that asteroid CHON availability or terrestrial plastics processing establishes economical polymer production. Layer bonding and part properties can be process-dependent; no polymer, fabrication setting, containment lifetime or rating selected."
+        },
+        "validation_and_lifecycle": [
+          "Assess vacuum compatibility/outgassing, radiation and thermal cycling, aging, abrasion, puncture, compatibility, electrostatic and dust hazards and containment integrity.",
+          "Assess mass distribution, restraint, support, anchoring, low-gravity handling/transfer and credible failure cases. Prevent material escape and uncontrolled motion; ensure safe isolation, inspection and inventory recovery.",
+          "Compare full installed and delivered mass, lifecycle cost, maintenance, replacement and processing/replenishment throughput at equivalent usable inventory and safety boundaries.",
+          "Use appropriate qualified specialist review and representative non-energetic early handling studies; no terrestrial non-dangerous-goods packaging certification transferred to energetic storage."
+        ],
+        "industrial_competence_refs": {
+          "logical_document_id": "FSP_Industrial_Knowledge_Base",
+          "industry_ids": [
+            "IND-KNOW-27",
+            "IND-KNOW-28",
+            "IND-KNOW-19",
+            "IND-KNOW-04",
+            "IND-KNOW-09"
+          ],
+          "boundary": "Detailed manufacturer and public standard/research source records reside in the Industrial Knowledge Base candidate; ISRU source evidence register remains the authoritative home for its pre-existing ISRU-E entries."
+        }
+      }
+    },
+    "oxygen_management": {
+      "description": "Some metallurgical processes for oxygen-bearing minerals may produce more oxygen than local industry needs. Quantity depends on ore and processing method.",
+      "oxygen_surplus": "Potential; process and demand dependent.",
+      "management_candidates": [
+        "Use in other industrial processes",
+        "Supply external customers",
+        "Store economically justified quantities",
+        "Investigate binding into useful stable compounds, including water or carbon dioxide if inputs and storage conditions justify it",
+        "Investigate controlled discharge away from industrial installations"
+      ],
+      "preferred_preliminary_disposal_reference": {
+        "concept": "Extended gas discharge pipelines to remote controlled release locations",
+        "status": "Preferred preliminary study direction from project discussion; not selected or qualified final disposal technology.",
+        "boundary": "Safe release, material compatibility, contamination, orbital consequences and interaction with nearby facilities require assessment. No pipe dimensions, release rates or direction specified."
+      },
+      "retained_exploratory_concepts": [
+        "Remote controlled gas release",
+        "Transportable temporary gas containers"
+      ],
+      "selected_disposal_technology": null,
+      "energy_considerations": {
+        "recover_reaction_heat_where_practical": true,
+        "evaluate_complete_energy_and_material_balance": true,
+        "principle": "Avoid consuming valuable refined materials, hydrogen, carbon or excessive energy merely to dispose of oxygen unless justified by safety or resource value. Producing and cooling solid compounds has a system cost even where chemical binding itself releases heat."
+      },
+      "environmental_requirements": [
+        "Avoid persistent uncontrolled gas release near facilities",
+        "Avoid unnecessary space debris",
+        "Evaluate contamination of neighboring facilities",
+        "Consider orbital consequences of released objects and gases"
+      ]
+    },
+    "industrial_safety": {
+      "local_gas_monitoring": true,
+      "leak_detection": true,
+      "automatic_emergency_shutdown": true,
+      "independent_safety_interlocks": true,
+      "intermodule_hazard_communication": true,
+      "controlled_restart": true,
+      "sensor_requirement": "Gas detection appropriate to low-density and vacuum environments.",
+      "shutdown_conditions": [
+        "Unsafe local gas conditions",
+        "Loss of containment",
+        "Loss of essential process control",
+        "Inability to safely manage byproducts",
+        "Uncontrolled dust or material release",
+        "Structural or anchoring failure"
+      ],
+      "governing_principle": "Production must not continue when hazards or byproducts cannot be safely controlled."
+    },
+    "distributed_industrial_modules": {
+      "description": "Independent processing modules can operate apart from spacecraft and central hive factories.",
+      "physical_separation_preferred_where_beneficial": true,
+      "primary_separation_rationale": "Vibration isolation; see asteroid_mechanical_design.",
+      "additional_reasons": [
+        "Dust contamination",
+        "Gas release",
+        "Thermal interference",
+        "Fire hazards",
+        "Mechanical failure propagation",
+        "Independent maintenance and replacement"
+      ],
+      "possible_operating_locations": [
+        "Asteroid surface",
+        "Remote surface work areas",
+        "Free-flying processing modules",
+        "Mechanically isolated hive factory sections",
+        "Central service areas"
+      ],
+      "free_flying_processing_candidates": [
+        "Mechanical crushing",
+        "Grinding",
+        "Material separation",
+        "Other vibration-generating processes"
+      ],
+      "free_flying_limitations": [
+        "Position control",
+        "Power supply",
+        "Material transportation",
+        "Angular momentum management",
+        "Internal dynamic loads",
+        "Safe separation"
+      ],
+      "mechanical_design_philosophy": [
+        "Exploit reduced static gravitational loads",
+        "Do not confuse low weight with low inertia",
+        "Account for reaction forces",
+        "Prefer internally balanced processes where practical",
+        "Isolate vibration-generating machinery",
+        "Design for transport and deployment loads"
+      ],
+      "material_transport": {
+        "preferred_solid_logistics_unit": "Standardized raw material cube",
+        "permanent_material_connections_required": false,
+        "independent_intermediate_storage": true,
+        "robotic_material_transport": true
+      }
+    },
+    "industrial_module_deployment": {
+      "transport_method": "Large interchangeable underslung FSP cargo modules",
+      "module_own_landing_legs_permitted": true,
+      "module_own_anchoring_arms_permitted": true,
+      "independent_operation_after_deployment": true,
+      "spacecraft_retrieval_possible": true,
+      "conceptual_deployment_sequence": [
+        "Transport module",
+        "Deploy supports and anchors where applicable",
+        "Place and stabilize",
+        "Verify condition",
+        "Disconnect qualified standardized interfaces",
+        "Release spacecraft for independent operation"
+      ],
+      "engineering_requirements": [
+        "Compatible structural interfaces",
+        "Verified transportation and deployment loads",
+        "Safe separation",
+        "Protection from exhaust",
+        "Retrieval compatibility"
+      ]
+    },
+    "industrial_robotics": {
+      "spacecraft_robotics": {
+        "primary_responsibilities": [
+          "Spacecraft maintenance",
+          "Cargo handling",
+          "Cassette handling",
+          "Industrial component transportation",
+          "Raw material cube handling",
+          "External industrial maintenance support",
+          "Support qualified compatible material handoff or bulk replenishment where provided by the selected ship/storage configuration; no universal mechanism required."
+        ],
+        "interchangeable_end_effectors": true,
+        "dedicated_cube_gripper": true,
+        "continuous_industrial_production_responsibility": false
+      },
+      "industrial_module_robotics": {
+        "supplier_defined": true,
+        "primary_responsibilities": [
+          "Excavation",
+          "Anchoring",
+          "Internal production",
+          "Local material handling",
+          "Routine maintenance"
+        ],
+        "independent_production_capability": true
+      },
+      "governing_principle": "Spacecraft arms support industry but should not become an essential bottleneck for continuous production."
+    },
+    "shared_industrial_service_infrastructure": {
+      "description": "Shared FSP maintenance station provides advanced inspection, repair and diagnostics to compatible industrial modules.",
+      "maintenance_levels": {
+        "level_1": "Local module maintenance",
+        "level_2": "External spacecraft robotic support",
+        "level_3": "Advanced shared service station repair and testing"
+      },
+      "service_station_capabilities": [
+        "Component inspection",
+        "Mechanical repair",
+        "Worn component replacement",
+        "Diagnostics",
+        "Material analysis",
+        "Functional testing",
+        "Remote specialist support from Earth"
+      ],
+      "material_analysis": {
+        "raw_cube_sampling_supported": true,
+        "dedicated_robotic_handling_tools": true,
+        "earth_based_specialist_analysis": true,
+        "optional_laboratory_modules": true
+      },
+      "supplier_service_packages": {
+        "dedicated_hexagonal_matrix_cells": true,
+        "preferred_location": "Near maintenance station",
+        "possible_contents": [
+          "Spare parts",
+          "Replacement modules",
+          "Specialized end effectors",
+          "Diagnostic instruments",
+          "Repair tools",
+          "Consumables"
+        ],
+        "commercial_models": [
+          "Purchase of matrix space",
+          "Lease of matrix space",
+          "Maintenance service contracts",
+          "Shared workshop access",
+          "Robotic handling services"
+        ]
+      },
+      "limitations": [
+        "Station capacity",
+        "Critical spares availability",
+        "Equipment compatibility",
+        "Service spacecraft availability",
+        "Maintenance bottlenecks"
+      ],
+      "optimization_principle": "Optimize ecosystem mass and maintenance cost instead of requiring every module to carry a complete advanced repair facility."
+    },
+    "energy_supply": {
+      "status": "Open architectural domain; no selected generation technology",
+      "principle": "Independent or shared modular energy infrastructure, provided by specialized suppliers; production machines need not each include a complete power plant.",
+      "candidates": [
+        "Solar electric generation",
+        "Civil fission power for early deployment",
+        "Hybrid systems"
+      ],
+      "early_fission_rationale": "Potential continuous power and useful process heat during early development; comparative mass, safety, licensing, deployment and waste heat remain to be assessed.",
+      "long_term_direction": "Evaluate local production of energy infrastructure as industry matures.",
+      "requirements": [
+        "Reliable power during safe shutdown",
+        "Electrical interface compatibility",
+        "Fault isolation",
+        "Energy and thermal accounting",
+        "Appropriate safety and environmental controls"
+      ],
+      "boundary": "No reactor design, power rating, fuel selection or validated economic advantage specified."
+    },
+    "thermal_management": {
+      "status": "Open architecture domain; essential shared industrial infrastructure",
+      "principle": "Treat usable heat as an industrial resource while providing adequate ultimate heat rejection for the complete ecosystem.",
+      "candidate_functions": [
+        "Recover compatible process heat for downstream thermal treatment or preheating",
+        "Use independent thermal buffers to decouple process schedules",
+        "Investigate large radiator arrays, potentially using locally manufactured materials",
+        "Separate high-temperature and temperature-sensitive cooling loops",
+        "Investigate local raw material or slag as temporary thermal storage",
+        "Investigate modular thermal distribution where beneficial"
+      ],
+      "constraints": [
+        "Heat must be available at a suitable temperature and time for reuse",
+        "Heat recovery does not eliminate eventual waste heat rejection",
+        "Radiator performance depends on temperature, emissivity, view factors, solar loading and degradation",
+        "Asteroid thermal storage is finite and depends on conduction and material properties",
+        "Thermal links must not defeat mechanical vibration isolation or propagate failures",
+        "Cold stores require independent thermal assessment",
+        "No mass, area or capacity budget is established"
+      ],
+      "open_questions": [
+        "Central versus local thermal infrastructure",
+        "Heat transport and storage costs",
+        "Radiator material and maintainability",
+        "Heat rejection during outages",
+        "Coexistence of heat-producing and temperature-sensitive industrial modules"
+      ]
+    },
+    "open_architecture": {
+      "standardize_external_interfaces": true,
+      "standardize_internal_industrial_processes": false,
+      "independent_suppliers_encouraged": true,
+      "parallel_technology_development": true,
+      "shared_industrial_standards": [
+        "Mechanical mounting",
+        "Robotic gripping",
+        "Electrical interfaces",
+        "Digital communications",
+        "Material logistics",
+        "Diagnostics and maintenance",
+        "Safety and emergency communication"
+      ],
+      "supplier_freedom": "Suppliers determine internal machinery, robotics and processes within applicable interface and safety requirements.",
+      "commercial_objective": "Enable specialized companies to participate without independently developing complete spacecraft and support infrastructure."
+    },
+    "progressive_industrial_deployment": {
+      "candidate_development_sequence": [
+        "Asteroid prospecting and material characterization",
+        "Primary excavation and volatile recovery",
+        "Production and storage of raw material cubes",
+        "Chemical feedstock separation and storage",
+        "Independent mineral processing",
+        "Advanced chemical production",
+        "Industrial propellant production",
+        "Metallurgical refining",
+        "Manufacture of industrial components",
+        "Progressive expansion of shared infrastructure"
+      ],
+      "sequence_is_mandatory": false,
+      "principle": "Deploy independently according to resources, technology, demand and economics. Build useful inventories before downstream facilities arrive; not a claim of realized economic value."
+    },
+    "fsp_isru_cross_domain_technology_synergies": {
+      "title": "Shared Technology Development Between FSP Propulsion and ISRU",
+      "status": "strategic_architecture_principle",
+      "core_principle": "A significant portion of the mechanical technology required for FSP propulsion overlaps with technology required for industrial resource extraction and processing in space, regardless of the selected propulsion architecture.",
+      "shared_technology_domains": [
+        {
+          "domain": "Mechanical material processing",
+          "fsp_application": "Solid propellant material handling",
+          "isru_application": "Crushing and processing asteroid raw materials"
+        },
+        {
+          "domain": "Controlled solid material feeding",
+          "fsp_application": "Controlled propellant delivery",
+          "isru_application": "Controlled material delivery into industrial processing chambers"
+        },
+        {
+          "domain": "Microgravity material transportation",
+          "fsp_application": "Internal solid material logistics",
+          "isru_application": "Transportation of minerals, powders and industrial granulates"
+        },
+        {
+          "domain": "Vacuum-compatible mechanical systems",
+          "shared_requirements": [
+            "Vacuum-compatible bearings",
+            "Mechanical actuators",
+            "Suitable lubrication technologies",
+            "Material compatibility",
+            "Long operational lifetime"
+          ]
+        },
+        {
+          "domain": "Wear management",
+          "shared_requirements": [
+            "Wear-resistant materials",
+            "Replaceable wear components",
+            "Condition monitoring",
+            "Predictive maintenance"
+          ]
+        },
+        {
+          "domain": "Particle containment",
+          "shared_requirements": [
+            "Dust containment",
+            "Contamination prevention",
+            "Enclosed material handling",
+            "Inspection and cleaning"
+          ]
+        },
+        {
+          "domain": "Thermal process management",
+          "shared_requirements": [
+            "Thermal isolation",
+            "Temperature monitoring",
+            "Protection of mechanical components",
+            "Management of thermal expansion"
+          ]
+        },
+        {
+          "domain": "Autonomous maintenance",
+          "shared_requirements": [
+            "Robotic inspection",
+            "Standardized service interfaces",
+            "Replaceable mechanical modules",
+            "Automated diagnostics",
+            "Remote specialist support"
+          ]
+        },
+        {
+          "domain": "Contained bulk storage and industrial container interoperability",
+          "fsp_application": "Peer cassette or bulk-silo storage and standardized general industrial logistics",
+          "isru_application": "Stationary inventory, buffer storage, metal or polymer container manufacture and service",
+          "boundary": "Shared competence and external interfaces do not require identical storage containers, manufacturing techniques or qualification."
+        }
+      ],
+      "industrial_development_model": {
+        "parallel_development_encouraged": true,
+        "cross_domain_knowledge_transfer": true,
+        "shared_supplier_ecosystem": true,
+        "shared_research_opportunities": true,
+        "component_standardization_where_practical": true,
+        "identical_component_design_required": false,
+        "description": "Independent industrial suppliers may develop mechanical technologies applicable to both spacecraft systems and ISRU machinery. Experience accumulated in either domain may contribute to improvements in the other."
+      },
+      "potential_economic_benefits": [
+        "Reduced duplication of research and development",
+        "Broader commercial markets for industrial suppliers",
+        "Shared technology qualification experience",
+        "Faster accumulation of operational experience",
+        "Potential component and spare part standardization",
+        "Reduced dependence on propulsion-specific suppliers",
+        "Improved economic justification for developing industrial machinery for vacuum and microgravity",
+        "Potential reduction in total industrial infrastructure development costs"
+      ],
+      "competitive_architecture_implications": {
+        "description": "Future asteroid industries will require mechanical solid material handling regardless of whether spacecraft use solid, liquid, cryogenic or electric propulsion.",
+        "fsp_opportunity": "FSP may benefit directly from mechanical technology development already justified by the requirements of asteroid industrialization.",
+        "reciprocal_benefit": "Technology developed for FSP spacecraft may subsequently support industrial resource extraction and processing.",
+        "comparison_requirement": "Evaluate equivalent cross-domain technology synergies for competing propulsion architectures.",
+        "competitive_advantage_status": "Plausible but not quantitatively validated"
+      },
+      "development_cost_assessment": {
+        "avoid_double_counting": true,
+        "distinguish_cost_categories": [
+          "Shared fundamental technology development",
+          "Application-specific adaptation",
+          "Application-specific safety qualification",
+          "System integration",
+          "Operational validation"
+        ],
+        "principle": "Do not assume that propulsion-related and ISRU-related mechanical development costs are entirely independent.",
+        "quantified_cost_reduction": null
+      },
+      "engineering_limitations": [
+        "Similar mechanical functions do not necessarily require identical machinery.",
+        "Energetic materials introduce application-specific safety requirements.",
+        "Operating temperatures, pressures and mechanical loads may differ substantially.",
+        "Successful ISRU material handling does not validate an integrated FSP propulsion system.",
+        "Technology transfer must be evaluated and qualified for each application."
+      ],
+      "technology_risk_assessment": {
+        "shared_technology_maturity": "Varies by technology domain",
+        "space_environment_adaptation_difficulty": "Not sufficiently quantified",
+        "potential_synergy_magnitude": "Not sufficiently quantified",
+        "specialist_review_required": true,
+        "experimental_validation_required": true,
+        "reviewer_guidance": [
+          "Recognize relevant industrial experience outside the traditional space sector.",
+          "Distinguish shared engineering challenges from application-specific challenges.",
+          "Do not interpret missing experimental validation as evidence of inherently high engineering difficulty.",
+          "Do not assume technology transfer is straightforward without supporting evidence.",
+          "Assess development requirements at the level of the complete industrial ecosystem."
+        ]
+      },
+      "documentation_relationship": {
+        "primary_location": "FSP ISRU Industrial Architecture JSON",
+        "cross_references": [
+          "FSP Master Architecture JSON",
+          "FSP Industrial Knowledge Base",
+          "FSP Business Case",
+          "FSP Technology Development Roadmap"
+        ]
+      }
+    },
+    "technology_risk_assessment": {
+      "principles": [
+        "Absence of technological validation is not evidence of high engineering difficulty.",
+        "Distinguish maturity, complexity and integration risk.",
+        "Distinguish established industrial processes from unverified adaptations.",
+        "Do not assume terrestrial expertise automatically validates space applications.",
+        "Do not classify universal challenges of asteroid industrialization as exclusively FSP-specific weaknesses.",
+        "Compare competing architectures under equivalent industrial and mission conditions.",
+        "Do not infer difficulty, cost or development time without sufficient evidence.",
+        "Challenge unsupported optimism and pessimism equally."
+      ],
+      "current_engineering_difficulty": "Not sufficiently quantified",
+      "integration_risk": "Unresolved",
+      "specialist_review_required": true,
+      "experimental_validation_required": true,
+      "economic_validation_required": true
+    },
+    "documentation_policy": {
+      "architecture_status": "Conceptual",
+      "binding_first_generation_spacecraft_requirement": false,
+      "individual_technologies_subject_to_revision": true,
+      "placeholder_CAD_models": "Illustrative only; no engineering validation.",
+      "master_json_relationship": "Referenced ISRU industrial domain. Master retains shared spacecraft interfaces, high-level architecture and governance; this document owns detailed ISRU concepts after approval. Proposed peer ship variants are defined by Master; stationary finished pellet inventory and replenishment are owned here, subject to independent approval.",
+      "industrial_knowledge_base_relationship": "Separate evidence and competence register; cross-reference rather than duplicate sources. Proposed silo and polymer-container competency entries are cross-referenced by stable ID; no source metadata duplicated.",
+      "development_log_relationship": "Record changes, discarded concepts and open questions separately.",
+      "promotion_requires_explicit_approval": true,
+      "evidence_authority": "This domain owns the detailed ISRU evidence synthesis and optional process concepts. The Master may reference the conclusions and evidence IDs after a separate integration review; the Industrial Knowledge Base may reference complementary supplier competencies."
+    },
+    "isru_articulated_extraction_trunk": {
+      "title": "Articulated Asteroid Extraction and Material Conveyor System",
+      "short_name": "Extraction Trunk",
+      "status": "conceptual_development",
+      "engineering_validation": false,
+      "technology_selection": "Candidate architecture",
+      "core_concept": {
+        "description": "A long, articulated or flexible extraction system combining a movable excavation head with continuous enclosed material transportation to a stationary industrial processing module.",
+        "primary_objective": "Move the extraction point rather than repeatedly relocating the entire industrial processing facility.",
+        "design_philosophy": [
+          "Exploit extremely low gravitational loads",
+          "Prefer continuous material transportation",
+          "Minimize intermediate material handling",
+          "Minimize uncontrolled dust release",
+          "Prioritize robustness and maintainability",
+          "Accept slow mechanical movement",
+          "Avoid unnecessary terrestrial machinery design constraints"
+        ]
+      },
+      "extraction_trunk": {
+        "configuration": [
+          "Modular articulated sections",
+          "Enclosed material transportation system",
+          "Integrated power and communication connections",
+          "Replaceable extraction head",
+          "Accessible maintenance interfaces"
+        ],
+        "material_transport": {
+          "preferred_concept": "Continuous mechanically constrained conveyor system",
+          "gravity_dependent_transport": false,
+          "enclosed_transport": true,
+          "continuous_operation_objective": true,
+          "implementation": "To be determined by specialized industrial suppliers."
+        },
+        "extraction_head": {
+          "functions": [
+            "Collect loose asteroid material",
+            "Disaggregate larger material fragments where necessary",
+            "Transfer collected material into the enclosed conveyor",
+            "Contain dust and loose particles",
+            "Monitor local geological conditions"
+          ],
+          "replaceable": true,
+          "wear_resistant_components": true,
+          "geology_specific_variants_permitted": true
+        }
+      },
+      "three_dimensional_extraction": {
+        "surface_extraction": true,
+        "subsurface_extraction": true,
+        "progressive_depth_extension": true,
+        "description": "The extraction trunk may gradually extend across the asteroid surface and into subsurface material without requiring relocation of the primary processing module.",
+        "potential_advantages": [
+          "Access to material less affected by solar heating",
+          "Access to potentially volatile-rich subsurface deposits",
+          "Reduced frequency of processing module relocation",
+          "Continuous geological characterization",
+          "Selective extraction based on material composition",
+          "Reduced need for conventional mining tunnels"
+        ],
+        "limitations": [
+          "Unknown internal asteroid structure",
+          "Potential material collapse",
+          "Mechanical obstruction",
+          "Trunk entrapment",
+          "Extraction reaction forces",
+          "Recovery of damaged underground equipment"
+        ]
+      },
+      "service_trunk": {
+        "description": "A smaller independent articulated service system capable of following, inspecting and maintaining the primary extraction trunk.",
+        "independent_operation": true,
+        "interchangeable_end_effectors": true,
+        "potential_functions": [
+          "Visual inspection",
+          "Wear monitoring",
+          "Structural inspection",
+          "Cleaning",
+          "Sensor replacement",
+          "Minor component replacement",
+          "Blockage investigation",
+          "Assistance with damaged or trapped equipment",
+          "Geological inspection"
+        ],
+        "design_preferences": [
+          "Smaller dimensions than the primary extraction trunk",
+          "Greater mechanical flexibility",
+          "Compatible maintenance and gripping interfaces",
+          "Modular replaceable components",
+          "Access to individual extraction trunk sections"
+        ],
+        "maintenance_principle": "Separate heavy industrial work from specialized inspection and maintenance functions where practical.",
+        "validation_status": "Unverified conceptual solution"
+      },
+      "primary_processing_module": {
+        "configuration": "Independent anchored industrial module",
+        "preferred_material_flow": [
+          "Continuous intake of loose asteroid material",
+          "Additional crushing where necessary",
+          "Enclosed thermal pretreatment",
+          "Collection and analysis of released volatile substances",
+          "Heat recovery where economically practical",
+          "Compaction of residual solid material",
+          "Output of standardized raw material cubes",
+          "Registration and transfer to storage"
+        ],
+        "raw_material_cube_volume_m3": 1.0,
+        "compaction_before_thermal_processing": false,
+        "passive_cube_cooling": {
+          "preferred_where_practical": true,
+          "description": "Processed cubes may cool through thermal radiation in a designated external storage area, reducing the need to retain hot material inside the processing module.",
+          "limitations": [
+            "Robotic handling temperature limits",
+            "Material integrity at elevated temperatures",
+            "Thermal radiation affecting nearby equipment"
+          ]
+        },
+        "industrial_objective": "Produce recoverable chemical feedstocks and standardized solid raw material units within the same primary extraction and pretreatment module."
+      },
+      "mechanical_environment": {
+        "low_static_gravitational_loads": true,
+        "inertia_remains_unchanged": true,
+        "reaction_forces_remain_relevant": true,
+        "anchoring_required_where_appropriate": true,
+        "primary_design_considerations": [
+          "Structural stiffness",
+          "Dynamic loads",
+          "Mechanical fatigue",
+          "Excavation reaction forces",
+          "Conveyor reliability",
+          "Vibration management",
+          "Material containment",
+          "Autonomous maintenance",
+          "Thermal expansion",
+          "Transportation and deployment loads"
+        ],
+        "principle": "Low gravity may substantially reduce static structural mass requirements, but does not eliminate industrial working forces or dynamic loads."
+      },
+      "scalability": {
+        "multiple_extraction_trunks_per_module": true,
+        "independent_trunk_operation": true,
+        "incremental_extension_possible": true,
+        "modular_section_replacement_objective": true,
+        "redundant_material_intake_possible": true,
+        "long_term_vision": "Mature extraction systems may cover extensive asteroid surface areas and progressively reach deeper material deposits while the primary processing facility remains stationary.",
+        "maximum_reach_m": null,
+        "maximum_extraction_depth_m": null,
+        "material_throughput_tonnes_per_day": null,
+        "estimated_equipment_mass_kg": null
+      },
+      "production_capacity_assessment": {
+        "anticipated_bottleneck": "Thermal volatile extraction and gas collection capacity",
+        "assessment_status": "Unverified industrial hypothesis",
+        "potential_capacity_constraints": [
+          "Available process heat",
+          "Material heating rate",
+          "Required thermal treatment duration",
+          "Volatile recovery efficiency",
+          "Gas collection capacity",
+          "Process contamination and deposits",
+          "Equipment maintenance requirements",
+          "Local resource concentration"
+        ],
+        "scaling_principle": "Balance extraction capacity against actual downstream processing capacity rather than maximizing excavation throughput independently."
+      },
+      "industrial_technology_synergies": {
+        "relevant_existing_industries": [
+          "Mining machinery",
+          "Continuous bulk material transportation",
+          "Industrial conveyor systems",
+          "Industrial crushing machinery",
+          "Articulated robotics",
+          "Remote inspection systems",
+          "Mineral processing",
+          "Thermal material processing"
+        ],
+        "shared_fsp_technology_domains": [
+          "Vacuum-compatible mechanical components",
+          "Solid material transportation",
+          "Controlled material feeding",
+          "Wear management",
+          "Particle containment",
+          "Modular robotics",
+          "Autonomous maintenance"
+        ],
+        "principle": "Developments in space-compatible industrial material handling may benefit multiple FSP and ISRU applications.",
+        "limitation": "Shared engineering functions do not establish identical equipment requirements or validated technology transfer."
+      },
+      "potential_economic_advantages": [
+        "Reduced need for separate excavation vehicles",
+        "Reduced intermediate raw material transportation",
+        "Reduced handling and storage operations before processing",
+        "Potential reduction in equipment mass",
+        "Reduced frequency of industrial module relocation",
+        "Continuous production capability",
+        "Progressive expansion of accessible resource deposits",
+        "Shared maintenance infrastructure",
+        "Potentially lower energy consumption per tonne of transported material"
+      ],
+      "open_architecture": {
+        "mandatory_technology": false,
+        "supplier_defined_internal_mechanics": true,
+        "alternative_extraction_systems_permitted": true,
+        "standardized_external_interfaces_preferred": true,
+        "independent_industrial_development_encouraged": true,
+        "principle": "The extraction trunk is a candidate industrial solution. Suppliers remain free to develop alternative excavation and material transportation systems compatible with the wider FSP industrial architecture."
+      },
+      "cad_reference": {
+        "filename": "FSP_raw_cube_excavator_v3_snabel.step",
+        "model_type": "Conceptual geometry placeholder",
+        "illustrative_trunk_reach_m": 12,
+        "includes_service_trunk": true,
+        "dimensions_are_binding": false,
+        "internal_conveyor_modelled": false,
+        "engineering_validation": false
+      },
+      "technology_risk_assessment": {
+        "physical_principles": "Established",
+        "terrestrial_industrial_experience": "Relevant",
+        "space_environment_adaptation": "Unresolved",
+        "engineering_difficulty": "Not sufficiently quantified",
+        "economic_advantage": "Plausible but unverified",
+        "specialist_review_required": true,
+        "experimental_validation_required": true,
+        "reviewer_guidance": [
+          "Do not assume terrestrial excavation machinery mass is representative of asteroid extraction equipment.",
+          "Distinguish reduced gravitational loads from unchanged inertia and working forces.",
+          "Distinguish established conveyor technology from unverified space adaptations.",
+          "Do not interpret absence of validation as evidence of inherently high engineering difficulty.",
+          "Do not assume low gravity automatically guarantees lower total machinery mass.",
+          "Evaluate the complete extraction and processing system."
+        ]
+      },
+      "documentation_relationship": {
+        "primary_location": "FSP ISRU Industrial Architecture JSON",
+        "cross_references": [
+          "Primary Extraction Module",
+          "Raw Material Cube System",
+          "Volatile Extraction",
+          "Industrial Robotics",
+          "Shared Maintenance Infrastructure",
+          "Distributed Industrial Modules",
+          "FSP ISRU Cross-Domain Technology Synergies"
+        ]
+      }
+    },
+    "source_evidence_register": {
+      "status": "Scoped source review on 2026-12-16; not an exhaustive literature review.",
+      "governance": "Source entries describe only the claims supported by their retrieved publications or institutional material. Keep evidence, industrial analogies and FSP-specific hypotheses separate. Cross-reference this register from the Master and Industrial Knowledge Base rather than redefining its conclusions.",
+      "sources": [
+        {
+          "id": "ISRU-E01",
+          "title": "Analysis of hydrogen, carbon, oxygen, sulfur, chlorine, and mercury in samples returned from asteroid (101955) Bennu",
+          "authors": "Yurimoto et al.",
+          "year": 2026,
+          "doi": "10.1111/maps.70158",
+          "url": "https://doi.org/10.1111/maps.70158",
+          "evidence_type": "Peer-reviewed returned-sample laboratory analysis",
+          "supported_finding": "Thermogravimetric and gas analysis identified release of water and carbon dioxide during heating of returned Bennu samples.",
+          "scope_limit": "Laboratory material analysis; total mass loss is not a recoverable CHON yield or industrial output."
+        },
+        {
+          "id": "ISRU-E02",
+          "title": "Dissecting the complex Ne-Ar-N signature of asteroid Ryugu by step-heating analysis",
+          "year": 2024,
+          "doi": "10.7185/geochemlet.2431",
+          "url": "https://www.geochemicalperspectivesletters.org/article2431/",
+          "evidence_type": "Peer-reviewed returned-sample laboratory analysis",
+          "supported_finding": "Nitrogen was extracted from a returned Ryugu particle during step heating in static vacuum and analyzed as N2.",
+          "scope_limit": "Trace analytical experiment; does not establish practical nitrogen yield, original chemical form or industrial extraction efficiency."
+        },
+        {
+          "id": "ISRU-E03",
+          "title": "Abundant ammonia and nitrogen-rich soluble organic matter in samples from asteroid (101955) Bennu",
+          "authors": "Glavin et al.",
+          "year": 2025,
+          "doi": "10.1038/s41550-024-02472-9",
+          "url": "https://doi.org/10.1038/s41550-024-02472-9",
+          "evidence_type": "Peer-reviewed returned-sample chemical analysis",
+          "supported_finding": "Analysis identifies ammonia and diverse nitrogen-bearing organic compounds in returned Bennu material.",
+          "scope_limit": "Presence and analytical extraction of chemicals are not evidence of thermal release of ammonia or industrial recovery."
+        },
+        {
+          "id": "ISRU-E04",
+          "title": "Gas-to-liquids plants face challenges in the U.S. market",
+          "publisher": "U.S. Energy Information Administration",
+          "year": 2014,
+          "url": "https://www.eia.gov/todayinenergy/detail.php?id=15071",
+          "evidence_type": "Government industry overview",
+          "supported_finding": "GTL industrial technology manufactures ordinary liquid transport fuels and can produce waxes from natural gas.",
+          "scope_limit": "Terrestrial industrial process; not an FSP propellant process."
+        },
+        {
+          "id": "ISRU-E05",
+          "title": "Fischer Tropsch Hard Wax Products",
+          "publisher": "Sasol",
+          "url": "https://products.sasol.com/pic/products/home/categories/fischer-tropsch-hard-wax/index.html",
+          "evidence_type": "Commercial manufacturer product documentation",
+          "supported_finding": "Commercial hard wax products are manufactured using natural-gas-origin feedstocks.",
+          "scope_limit": "Manufacturer documentation of non-energetic industrial organic products; not an independent engineering qualification of a rocket propellant."
+        },
+        {
+          "id": "ISRU-E06",
+          "title": "Ammonia Technology Roadmap",
+          "publisher": "International Energy Agency",
+          "year": 2021,
+          "url": "https://www.iea.org/reports/ammonia-technology-roadmap",
+          "evidence_type": "Institutional industrial-sector report",
+          "supported_finding": "Established ammonia manufacturing provides extensive industrial experience in nitrogen-based chemical production.",
+          "scope_limit": "Terrestrial chemical industry; does not establish direct recovery or production of FSP pellets from asteroid gas mixtures."
+        },
+        {
+          "id": "ISRU-E07",
+          "title": "Rotary Kiln Handbook, heating methods",
+          "publisher": "Metso",
+          "url": "https://www.metso.com/globalassets/qbank/handbook-rotary-kiln-5455-en.pdf",
+          "evidence_type": "Industrial equipment technical handbook",
+          "supported_finding": "Industrial thermal equipment includes indirectly heated kilns with continuous material flow and a range of heat-transfer arrangements.",
+          "scope_limit": "Industrial analogy only; no gravity-independent conveying system or asteroid processing design validated."
+        },
+        {
+          "id": "ISRU-E08",
+          "title": "In-Space Production of Storable Propellants",
+          "authors": "John S. Lewis, Deep Space Industries",
+          "year": 2016,
+          "document_id": "NASA NTRS 20190001542",
+          "url": "https://ntrs.nasa.gov/citations/20190001542",
+          "evidence_type": "NASA-funded feasibility study; publicly archived report",
+          "supported_finding": "Studied volatile extraction and processing of space-resource-derived chemical feedstocks for storable non-FSP propulsion options.",
+          "scope_limit": "Feasibility analysis of a different propellant architecture; not an industrial demonstration, nor evidence that solid CHON FSP pellets have been manufactured from asteroid gases."
+        }
+      ],
+      "evidence_synthesis": "Returned-sample evidence establishes thermal liberation of CHON-bearing compounds or analytical gas species across separate laboratory experiments. Industrial precedent establishes gas-derived chemical and material manufacturing on Earth. Neither proves a complete integrated asteroid-to-pellet route."
+    }
+  },
+  "candidate_review": {
+    "review_status": "Pending candidate R1 scope review and explicit promotion; prior open engineering items retained.",
+    "open_items": [
+      "Review fidelity against original handover and subsequent clarifications",
+      "Reconcile shared interfaces with next Master revision",
+      "Review competing storage and oxygen management options",
+      "Assess geology-dependent machine supports and vibration transmission",
+      "Develop power and heat-rejection budgets when process requirements are known",
+      "Verify material cube integrity and volatile recovery for actual asteroid compositions",
+      "Assess shared technology development costs, application-specific qualification, and cross-domain supplier opportunities without double counting; future cross-references in related documents remain pending.",
+      "Assess mechanical vibration transmission and reaction forces through the extraction trunk, its supports, and its interface with the stationary processing module; retain physical separation of distinct vibration-sensitive industrial modules. A local conveyor connection within an extraction system is not a requirement for permanent intermodule material connections.",
+      "Review recovery or safe isolation of damaged or trapped extraction trunk sections and independent service-trunk access under representative geology and operational conditions.",
+      "Evaluate passive cube cooling and useful heat recovery together; qualify handling temperature, cube integrity, radiation to surrounding equipment and thermal effects on adjacent volatile storage.",
+      "The proposed thermal extraction bottleneck, 12 m CAD illustration and economic advantages are hypotheses or illustrative references only. The referenced STEP model has not been inspected. Throughput, reach, depth and equipment mass remain unspecified.",
+      "Review whether evidence in returned samples is representative of candidate industrial targets; quantify composition, recoverable yields and energy requirements in suitable specialist studies.",
+      "Do not conflate gas-derived terrestrial industrial products with demonstrated solid CHON FSP propellant; commission application-specific feasibility and qualification studies.",
+      "Compare continuous and batch thermal pretreatment under representative material conditions, including heat recovery, gas containment and autonomous maintenance; validate the residual material handling and storage capacity.",
+      "Update reciprocal Master and Industrial Knowledge Base references in separate revisions only after review; this document references Master R3 but does not modify it.",
+      "Compare station-level fixed silos, protected flexible bags/liners and reusable rigid containers at the same usable qualified inventory and industrial throughput.",
+      "Qualify compatibility and safe transfer interface with both peer FSP variants, separate industrial container classes, and verify site-specific support and material/energy supply.",
+      "Review linked terrestrial analogy source scope, including non-dangerous-goods restrictions; no local polymer-production feasibility or mass rating inferred."
+    ],
+    "master_changed": false,
+    "source_documents_changed": false,
+    "external_validation_completed": false,
+    "promotion_note": "Reviewed Master R1 is a separate candidate; source approved Master, approved ISRU and frozen manifest are untouched. New ISRU content is not authoritative until explicit package review and promotion.",
+    "prior_review_status": "Promoted as conceptual domain documentation on 2026-12-16; historical candidate review and technical open items retained."
+  },
+  "approval": {
+    "status": "approved",
+    "date": "2026-12-25",
+    "approved_by": "Øystein Glømmi",
+    "authorization": "Explicit concept-originator approval in project conversation: “Godkjent”.",
+    "scope": "Approval of the coordinated conceptual documentation baseline and independent variant document ownership only. No engineering qualification, validated mass closure, flight readiness, mission authorization, selected storage-variant winner, commercial or legal endorsement, or automatic adoption of unrelated research.",
+    "source_candidate": {
+      "file": "FSP_ISRU_Industrial_Architecture_v1_4_0_CANDIDATE_R1.json",
+      "sha256": "93abf6ffd9a087c56305347b9d04b260d9ea2de4336a0cf3b32c5ea642234646",
+      "size_bytes": 79059,
+      "library_file_id": "libfile_fde3_f-fca7c2d9608c819186899a5266d03e1d_3412496c49588191aff3a917ba3b8e29"
+    },
+    "approved_package_candidate_manifest": {
+      "file": "FSP_JSON_Package_Manifest_v3_4_0_CANDIDATE.json",
+      "sha256": "1743fd51103b0e1619aa6e5314f23388457a2cbe97d8393c3ac992c43e863553",
+      "size_bytes": 20159,
+      "library_file_id": "libfile_fde3_f-caf941bce7c88191867b76425c850944_3412496c49588191aff3a917ba3b8e29"
+    },
+    "previous_candidate_approval": {
+      "status": "pending",
+      "date": null,
+      "approved_by": null,
+      "authorization": "Originator requested continuing the Master companion review; no promotion authorization yet.",
+      "scope": "Stationary pellet inventory, replenishment and container-manufacturing concepts only; no engineering qualification.",
+      "previous_approval": {
+        "status": "approved",
+        "date": "2026-12-16",
+        "approved_by": "Øystein Glømmi",
+        "authorization": "Explicit concept-originator approval of the reviewed candidate documentation package in the project conversation: “Godkjent”.",
+        "scope": "Conceptual documentation baseline only; no engineering validation, mass closure, mission authorization, commercial or legal endorsement.",
+        "source_candidate": {
+          "file": "FSP_ISRU_Industrial_Architecture_v1_3_0_CANDIDATE.json",
+          "sha256": "1f58421fc45de904be5bf130c99685262b063cbab663947e22fb072f7a9a86f5"
+        },
+        "approved_package_candidate_manifest": {
+          "file": "FSP_JSON_Package_Manifest_v3_2_0_CANDIDATE.json",
+          "sha256": "deb4e9361236757fadff3e7c69e6f6d82e4202e3ce813d7f17fbc5cfcdc58217"
+        }
+      }
+    },
+    "interpretation": "Candidate and research labels in technical sections describe the maturity of the underlying concepts, or historical reviewed inputs. Package approval does not convert a study, provisional value, or open question into a validated requirement."
+  }
+}

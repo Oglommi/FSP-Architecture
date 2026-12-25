@@ -1,0 +1,578 @@
+{
+  "document_id": "FSP_Cassette_Vehicle_Architecture_v0_1_APPROVED",
+  "logical_document_id": "FSP_Cassette_Vehicle_Architecture",
+  "version": "0.1",
+  "date": "2026-12-25",
+  "language": "en",
+  "concept_originator": "Øystein Glømmi",
+  "variant_id": "FSP-CASSETTE",
+  "status": "Approved conceptual documentation baseline for FSP-CASSETTE v0.1; independent vehicle research branch, engineering unqualified.",
+  "revision_provenance": {
+    "parent_candidate": {
+      "file": "FSP_Master_Architecture_v3_4_0_CANDIDATE_R2.json",
+      "sha256": "420abe753e20658c73a58a47a4a9b86294987c1393f7128e964a27f655140e5f",
+      "authority": "Parent candidate R2; approved v3.3.1 remains frozen."
+    },
+    "development_log": {
+      "file": "FSP_Development_Log_v1_6_10.json",
+      "sha256": "49821c1b08b3d6f66bc099ab9ad5a67dd0c8db14ef99ca50c09f232fa83ba99a",
+      "entries": [
+        "FSP-DL-0079",
+        "FSP-DL-0080"
+      ]
+    }
+  },
+  "governance": {
+    "authority": "Master defines shared platform, interfaces, review governance and comparative assumptions. This document owns variant-specific design studies, geometry, mass budget and validation; it does not redefine the shared platform.",
+    "change_control": "Independent working revisions are permitted. Review Master only when changing a shared interface, common reference, core principle or package selection. No automatic promotion of variant revisions. A candidate manifest will pin reviewed versions.",
+    "reference_policy": "Local JSON Pointer or logical_document_id plus section_pointer; historical descriptions are snapshots, not normative links. Other variant references are comparative only.",
+    "master_common_basis_ref": {
+      "logical_document_id": "FSP_Master_Architecture",
+      "section_pointer": "/domain_modules/storage_variant_architecture/common_basis"
+    },
+    "master_storage_variant_registry_ref": {
+      "logical_document_id": "FSP_Master_Architecture",
+      "section_pointer": "/domain_modules/storage_variant_architecture"
+    },
+    "master_industrial_container_role_ref": {
+      "logical_document_id": "FSP_Master_Architecture",
+      "section_pointer": "/domain_modules/cassette/industrial_logistics_role"
+    },
+    "master_shared_mission_reference_ref": {
+      "logical_document_id": "FSP_Master_Architecture",
+      "section_pointer": "/domain_modules/reference_mission_configurations"
+    }
+  },
+  "approval": {
+    "status": "approved",
+    "date": "2026-12-25",
+    "approved_by": "Øystein Glømmi",
+    "authorization": "Explicit concept-originator approval in project conversation: “Godkjent”.",
+    "scope": "Approval of the coordinated conceptual documentation baseline and independent variant document ownership only. No engineering qualification, validated mass closure, flight readiness, mission authorization, selected storage-variant winner, commercial or legal endorsement, or automatic adoption of unrelated research.",
+    "source_candidate": {
+      "file": "FSP_Cassette_Vehicle_Architecture_v0_1.json",
+      "sha256": "7b650c90e02027c1f84ba3e21edbabecca7c4dc1c05232d816721f74c6d5fffa",
+      "size_bytes": 35734,
+      "library_file_id": "libfile_fde3_f-5776955349b08191a11f8f19b0e5538a_3412496c49588191aff3a917ba3b8e29"
+    },
+    "approved_package_candidate_manifest": {
+      "file": "FSP_JSON_Package_Manifest_v3_4_0_CANDIDATE.json",
+      "sha256": "1743fd51103b0e1619aa6e5314f23388457a2cbe97d8393c3ac992c43e863553",
+      "size_bytes": 20159,
+      "library_file_id": "libfile_fde3_f-caf941bce7c88191867b76425c850944_3412496c49588191aff3a917ba3b8e29"
+    },
+    "previous_candidate_approval": {
+      "status": "pending",
+      "scope": "Creation of independent variant development document authorized; no design or release approval."
+    },
+    "interpretation": "Candidate and research labels in technical sections describe the maturity of the underlying concepts, or historical reviewed inputs. Package approval does not convert a study, provisional value, or open question into a validated requirement."
+  },
+  "fuel_cassette": {
+    "source": "C",
+    "status": "architecture hypothesis",
+    "baseline_cassette": {
+      "external_geometry": "hexagonal barrel-like prism",
+      "pressure_model": "Non-pressurized but sealed in storage; controlled openings for discharge. No whole-cassette pressurization requirement.",
+      "geometry_symmetry": "not top-bottom symmetric; not rotationally indifferent",
+      "top_end": "top transfer end",
+      "bottom_end": "bottom feed end",
+      "bottom_feed_geometry": "asymmetric internal funnel",
+      "bottom_opening": "single offset feed opening",
+      "top_opening": "single corresponding offset transfer opening",
+      "closure_type": "mechanically actuated flaps or covers on both openings",
+      "stacking_model": "orientation-keyed vertical stack with aligned offset openings",
+      "feed_assist_model": "Phase-dependent pellet conditioning and discharge; see operational_modes. No mandatory continuous rotation or whole-cassette pressurization."
+    },
+    "semantic_locks": {
+      "baseline_propellant_unit": "hard-coated FSP pellet or granule",
+      "fuel_and_oxidizer_relationship": "same unit; variants must declare otherwise",
+      "not_loose_dust_storage": true,
+      "dust_creation_rule": "No storage of loose fine propellant dust in baseline; any size reduction is performed just in time. Required processing degree remains subject to validation.",
+      "cassette_role": "For the fuel-storage cassette: storage, logistics, metadata carrier and engine feed input. General-purpose industrial cassettes have separately qualified cargo roles and interfaces.",
+      "misstack_detection": "asymmetric geometry should make misstacking visually obvious",
+      "top_bottom_openings": "Inherited offset directional openings with controllable closures; rack integration and service interface remain to be verified."
+    },
+    "validation_priority": [
+      "passive cassette storage",
+      "robotic handling",
+      "orientation-keyed stacking",
+      "Phase-dependent pellet conditioning, availability at startup and discharge reliability",
+      "grinder/feed integration",
+      "combustion interface",
+      "depot-scale simulation"
+    ],
+    "reference_dimensions": {
+      "status": "chosen_working_reference; dimensions and tolerance to be qualified by prototypes",
+      "regular_hexagon_side_m": 0.99,
+      "external_height_m": 1.99,
+      "nominal_cell_side_m": 1.0,
+      "nominal_vertical_pitch_m": 2.0,
+      "vertical_clearance_mm": 10,
+      "nominal_flat_to_flat_total_clearance_mm": 17.320508075688775,
+      "external_volume_m3": 5.0673,
+      "material_volume_fraction_assumed": 0.54,
+      "illustrative_capacity_t": 4.6518,
+      "empty_mass_kg_working_reference": 250,
+      "previous_empty_mass_kg_superseded": 350,
+      "full_mass_t_illustrative": 4.9018,
+      "caution": "Clearances are geometric allowances only; structural members, coatings, connections, thermal expansion, manufacturing tolerances, deformation and robotic insertion require validation. Packing is not validated in microgravity.",
+      "capacity_definition": {
+        "volumetric_estimate": "External geometric volume × usable internal fraction × packing fraction × pellet material density; illustrative only.",
+        "maximum_mechanically_permitted_payload_t": null,
+        "qualified_usable_capacity_t_by_fuel_family": null,
+        "rule": "Usable loaded mass depends on qualified fuel properties, mechanical limits, residuals, actual packing and feed availability; common pellet geometry does not establish common capacity."
+      },
+      "nominal_cell_geometry_status": "Inherited 1.0 m nominal cell and 17.32 mm flat-to-flat allowance are historical planning geometry, not current CAD fit. See /vehicle_design/legacy_geometry/current_cad_geometry for 1.02 m clear and separate centerline reference. The collar and rail flanges may reduce the usable insertion opening; no verified fit.",
+      "historical_earlier_empty_mass_kg_superseded": 400,
+      "mass_reference_status": "Concept-originator-selected 250 kg working mass assumption for the reusable reference cassette, not a measured mass or qualified design. Prototype 200 kg and lower-mass exploratory scenarios are distinct.",
+      "applicability": "Inherited 250 kg directional fuel cassette reference for legacy FSP-CASSETTE planning and arithmetic only. The enlarged-matrix study and cylindrical alternative have distinct unqualified dimensions; no approved values replaced.",
+      "packing_fraction_assumed_ref": {
+        "logical_document_id": "FSP_Master_Architecture",
+        "section_pointer": "/domain_modules/storage_variant_architecture/common_basis/volumetric_comparison_assumptions/packing_fraction_assumed"
+      },
+      "usable_internal_fraction_assumed_ref": {
+        "logical_document_id": "FSP_Master_Architecture",
+        "section_pointer": "/domain_modules/storage_variant_architecture/common_basis/volumetric_comparison_assumptions/usable_internal_fraction_assumed"
+      },
+      "pellet_material_density_t_m3_assumed_ref": {
+        "logical_document_id": "FSP_Master_Architecture",
+        "section_pointer": "/domain_modules/storage_variant_architecture/common_basis/volumetric_comparison_assumptions/pellet_material_density_t_m3_assumed"
+      }
+    },
+    "construction_and_service": {
+      "status": "preferred working proposal; not validated",
+      "load_path": "Investigate lightweight positioning and retention equipment instead of independently load-bearing shelves. Primary and cumulative tower loads require qualified paths through the propulsion module structure and, where specifically qualified, cassette structural frames; do not credit unqualified shell or ordinary cargo strength. Retention equipment and load paths are not validated.",
+      "material_options": [
+        "Formed thin metal panels, local reinforcement and ductile damage tolerance inspired by terrestrial jerrycans, drums and IBCs",
+        "Earth-manufactured lightweight composite/metal hybrid for first mission",
+        "Locally manufacturable metal designs for later industrial production; same qualified interface"
+      ],
+      "requirements": [
+        "Contain contents during ordinary handling damage where feasible; protect closures and handling interfaces",
+        "Inspect, quarantine, safely empty and retire damaged units before structural failure; recycle where practicable",
+        "Use slow, controlled robotic handling; assess inertial loads, acceleration, landing loads and abrasion",
+        "Separate long-lived fleet design from first-mission lightweight cassette option",
+        "No assumption that damaged containment is always recoverable",
+        "Limited-life Earth-manufactured cassettes for the first lunar mission must still meet the full mission-specific containment, handling, aging, feed and landing load requirements. No assumption of lower safety margins."
+      ],
+      "interface_conflict": "Reconcile the directional stack feed, closure isolation, cassette structural load paths, repositioning and handling clearance with the revised positioning/retention concept. No validated interface or load path; no live cassette moves during critical burns.",
+      "manufacturing_policy": "Prototype and test before freezing tolerances; no pressure-vessel requirement in baseline; evaluate material compatibility, particulate retention and service environment.",
+      "material_preference": "Steel remains the preferred reusable cassette material. 250 kg is the user-selected working reference; alloy, geometry and local reinforcement require detailed design and testing. Sub-200 kg remains exploratory, not credited.",
+      "mass_optimization_reference": {
+        "source": "Development Log FSP-DL-0061 and FSP-DL-0062 (v1.5.7)",
+        "reference_mass_kg": 250,
+        "status": "Selected planning mass; conceptual stressed-skin and localized reinforcement candidate only. Component calculations and prototype qualification remain open.",
+        "further_study_ref": "/storage_variant"
+      }
+    },
+    "digital_identity": {
+      "status": "preferred architecture principle",
+      "fields": [
+        "Unique cassette identity and persistent passive identification",
+        "Propellant family, batch, producer, production location and date",
+        "Measured batch properties and quantity; impurities and qualification evidence",
+        "Approved compatibility and operating envelope",
+        "Storage history, condition, inspection and retirement status",
+        "Traceability, authenticity and version of records",
+        "Measured pellet dimensions and dust content at batch level",
+        "Qualified ignition and combustion profile, exhaust properties and evidence of compatibility with intended engine operating envelope",
+        "Production facility and line; raw material batch provenance"
+      ],
+      "policy": "Do not accept unqualified fuel based solely on a label; maintain batch-to-component wear traceability. Common physical standard does not imply universal chemical or motor compatibility."
+    },
+    "physical_pellet_interface": {
+      "authority": "active_core.propellant_platform",
+      "status": "proposed standard; all quantitative tolerances open",
+      "validation": [
+        "Geometry and dimensional distribution",
+        "Handling durability and dust generation",
+        "Repeatable feed and processing after storage",
+        "Material compatibility and traceable batch qualification"
+      ]
+    },
+    "operational_modes": {
+      "dormancy_and_unpowered_cruise": "Rotation is primarily intended to stabilize stored pellets and limit uncontrolled movement during dormancy and unpowered transport.",
+      "powered_flight": "During engine operation, acceleration is intended to become the primary mechanism assisting pellet movement toward the outlet. Acceleration alone may prove insufficient for reliable discharge.",
+      "engine_start_and_low_acceleration": "Reliable pellet availability before and during the transition to powered flight remains a validation question. Pneumatic assistance is a candidate supporting function.",
+      "cassette_discharge_direction": "Retain the intended top-to-bottom discharge through the cassette arrangement, in the spacecraft reference frame.",
+      "status": "Concept-originator clarified operational intent; performance unverified; not fixed flight procedure.",
+      "source": "FSP_Handover_Pneumatic_Assistance_2026-12-06.json",
+      "boundary": "Rotation may assist conditioning when appropriate, not required in all dormant states or normal powered flight. Orientation keying is distinct from spacecraft spin. No demonstrated reliable acceleration-only feeding.",
+      "applicability": "Inherited cassette conditioning and discharge hypothesis. Qualify silo-specific behavior independently; do not automatically transfer directional cassette assumptions to bulk storage."
+    },
+    "scope": "Canonical inherited directional fuel cassette definition and shared industrial cassette interoperability principles. Propellant cassette is one spacecraft storage implementation, not mandatory for every FSP vehicle."
+  },
+  "vehicle_design": {
+    "status": "Inherited directional cassette geometry; separate enlarged matrix study to be developed.",
+    "legacy_geometry": {
+      "matrix_cell_count": 217,
+      "nominal_regular_hexagon_side_and_circumradius_m": 1,
+      "summed_nominal_cell_area_m2": 563.78,
+      "outer_outline_intent": "broad straight hexagonal outline; boundary geometry and fit to be verified",
+      "layout": "Central data core and maintenance area within a broad hexagonal cargo lattice; six corner-associated propulsion sections. Preferred candidate layout places complete propulsion modules outside the matrix, freeing top and internal cargo space; earlier integrated layout remains an alternative. Internal, underslung and structurally integrated cargo may be combined subject to qualification.",
+      "corner_reserved_envelope_m": [
+        4,
+        4,
+        8
+      ],
+      "tower_count": 18,
+      "towers_per_corner": 3,
+      "cassette_positions_per_tower": 5,
+      "nominal_tower_height_m": 10,
+      "total_cassette_positions": 150,
+      "nominal_combined_height_m_excluding_protrusions": 18,
+      "capacity_t_illustrative": 418.659,
+      "cassette_empty_mass_total_t": 22.5,
+      "caution": "Five-cell external propulsion module is preferred current candidate; three active towers and two reserve towers per module. Verify clearances, loads, access, interfaces, and temporary configurations. No integrated validated geometry.",
+      "cassette_tower_support": "Preferred study direction is lightweight cassette positioning and retention for controlled rearrangement, rather than independently load-bearing shelves. Provide qualified primary load paths and cumulative tower support via module structure and/or qualified cassette frames. Reserve tower frames, access, retention, and actual loads require reconciliation and separate allocation.",
+      "capacity_note": "Illustrative aggregate volumetric capacity and empty cassette mass apply only to the 90-cassette reference, not all 150 geometric positions. No qualified increase in capacity.",
+      "corner_reserved_envelope_status": "Inherited 4 x 4 x 8 m packaging reference for the integrated corner layout only; not a dimensional requirement for external modules.",
+      "nominal_combined_height_status": "18 m is the inherited illustrative combined height, not a verified limit for any external-module configuration.",
+      "nominal_geometry_status": "Inherited 1.0 m nominal planning grid and 563.78 m² sum are historical arithmetic approximations, not dimensions of the current CAD grid. Current CAD study dimensions are recorded separately below.",
+      "current_cad_geometry": {
+        "status": "User-selected CAD development geometry from handover; not qualified dimensions",
+        "clear_internal_cell_side_m": 1.02,
+        "grid_centerline_side_m": 1.037320508,
+        "cassette_external_side_m_ref": "/fuel_cassette/reference_dimensions/regular_hexagon_side_m",
+        "matrix_height_m_ref": {
+          "logical_document_id": "FSP_Master_Architecture",
+          "section_pointer": "/domain_modules/vehicle_reference/geometry/nominal_matrix_height_m"
+        },
+        "cell_count_ref": "/vehicle_design/legacy_geometry/matrix_cell_count",
+        "bottom_collar_inward_projection_mm_illustrative": 35,
+        "bottom_collar_height_mm_illustrative": 20,
+        "rail_flange_clearance": "unresolved",
+        "boundary": "Clear cell, centerline grid, and usable throat after collar/rails are distinct; no final clearance or insertion path established."
+      },
+      "active_loaded_cassette_positions": 90,
+      "reserve_tower_count": 12,
+      "reserve_towers_per_corner": 2,
+      "reserve_cassette_positions": 60,
+      "total_external_tower_positions": 30,
+      "tower_count_definition": "tower_count and towers_per_corner refer to nominal active feed towers only; total_external_tower_positions includes reserve towers. All positions are illustrative packaging; 90 is nominal installed/loaded reference for the inherited mass model.",
+      "applicability": "Inherited approved v3.3.1 reference geometry and cassette-specific tower counts, retained for traceability and mission arithmetic. Not a dimensional requirement for both proposed variants; compare them using parallel_variant_study_geometry.",
+      "nominal_matrix_height_m_ref": {
+        "logical_document_id": "FSP_Master_Architecture",
+        "section_pointer": "/domain_modules/vehicle_reference/geometry/nominal_matrix_height_m"
+      }
+    },
+    "common_comparison_geometry_ref": {
+      "logical_document_id": "FSP_Master_Architecture",
+      "section_pointer": "/domain_modules/vehicle_reference/geometry/parallel_variant_study_geometry"
+    },
+    "new_variant_geometry": {
+      "status": "Open; no verified CAD or new capacity established."
+    },
+    "propulsion_module": {
+      "status": "Preferred current reference configuration for further development, not a qualified module",
+      "per_module": {
+        "hexagonal_tower_positions": 5,
+        "active_propellant_towers": 3,
+        "empty_reserve_towers": 2,
+        "cassette_positions_per_tower": 5,
+        "nominal_loaded_cassettes": 15,
+        "additional_empty_positions": 10,
+        "main_engines": 1,
+        "independent_feed_modules": 3,
+        "small_pulse_engines_inherited_reference": 2
+      },
+      "spacecraft_counts_ref": "/vehicle_design/legacy_geometry",
+      "design_intent": [
+        "Full-height reserve positions for temporary cassette storage and rearrangement.",
+        "Preserve access through all five upper openings and independent structural support for cassette loads.",
+        "Maintain individual feeder replacement capability and independent module development."
+      ],
+      "boundary": "Safe-phase handling only; reserve positions do not establish qualified fuel capacity or feed accessibility. Reserve support, access and structural mass are unclosed. Pulse motors remain part of architecture but are not integrated in current combined CAD.",
+      "applicability": "Inherited FSP-CASSETTE candidate layout only; no requirement for five external tower positions or two reserve towers in FSP-SILO."
+    },
+    "semantic_locks": {
+      "Cassette not bonded to grinder": "Cassettes are removable serialized propellant inventory, not permanent parts of a grinder.",
+      "External cassette-column service rail": "Provide robotic inspection, transfer, quarantine and rebalance access to external cassette towers; actual paths and robot reach require qualification.",
+      "Quarantine bays": "Suspect cassettes can be held outside active feed paths while remaining readable and mechanically secure.",
+      "No live cassette moves during critical burns": "Cassette relocation is a safe-phase service operation, not real-time combustion control.",
+      "Directional cassette interface authority": "Active cassette module and Core preserve the inherited directional interface from Addendum C, subject to explicit approved revision and qualification. Applies only to compatible fuel cassettes, not to the silo assembly or general industrial containers."
+    }
+  },
+  "mass_budget": {
+    "status": "Revised user-selected planning allocations; engineering mass closure unresolved.",
+    "basis": "90 installed standard cassettes at 250 kg each (22.5 t); retain 70 t dry target. Additional gas and margins are mixed planning allowances, not dry mass.",
+    "provisional_allocations_t": {
+      "motor_packages": 9.0,
+      "four_robot_arms": 4.0,
+      "central_computers_and_electronics": 0.5,
+      "vehicle_power_supply": 0.3,
+      "steel_matrix": 12.0,
+      "robot_rails": 2.0,
+      "normal_service_thermal_system": 0.5,
+      "combined_rcs_and_feed_gas_hardware_and_consumables_unallocated": 6.0,
+      "empty_cassettes": 22.5
+    },
+    "unclosed_allowances_t": {
+      "cassette_positioning_and_retention_equipment": [
+        1.0,
+        2.0
+      ],
+      "maintenance_station": [
+        1.0,
+        3.0
+      ],
+      "additional_distribution_and_sensors": [
+        1.0,
+        2.0
+      ],
+      "docking_and_connection": [
+        1.0,
+        2.0
+      ],
+      "additional_structural_joints_and_bracing": [
+        2.0,
+        4.0
+      ]
+    },
+    "unbudgeted_or_needs_reconciliation": [
+      "Separate RCS and feed/drive gas hardware from consumable mass within the 6 t combined allowance.",
+      "External engine thermal system if required",
+      "Landing gear for lander variant",
+      "Spares, communications, rail vehicles/switches and general contingency; check existing allocation overlap",
+      "Qualify cassette positioning, retention, load paths and interface forces.",
+      "Any incremental local exchangeable gas supply hardware, interfaces and service equipment not already covered by propulsion/RCS allocations; consumables accounted separately.",
+      "Reconcile external module support frames, reversible joints, cross-braces, cassette supports, external rail extensions and any changed power/thermal arrangement; assess overlap with inherited allocations.",
+      "Account for underslung payload interfaces, temporary braces and handling/landing hardware, and any structural credit from qualified payload; no mass savings assumed.",
+      "Additional external reserve tower frames and associated cassette access infrastructure; distinguish from extra installed empty cassette mass.",
+      "Universal underslung attachment collars, locks, payload-specific support and any changes to radial bracing.",
+      "Distributed RCS hardware, local gas bottles, separate gas consumables, revised electronics spares and shielding.",
+      "Incremental thermal conditioning hardware, service rail changes and dual-use spare inventory; check allocation overlap.",
+      "Reconcile each new 8 t allowance with inherited allocations to avoid double counting. Landing gear and reserve tower requirements are variant dependent."
+    ],
+    "accounting_rule": "Fixed dry hardware subtotal 50.8 t excludes combined RCS/feed gas allowance. Fixed mixed subtotal 56.8 t; ranges 62.8–69.8 t before and 70.8–77.8 t after additional provisional allowances including 2 t contingency. These are not closed dry masses, because the 6 t includes consumables and overlap is unresolved. Do not use a mixed budget as dry mass or automatically count its allowances twice. 70 t remains the target, not an achieved mass.",
+    "dry_mass_closure_t": null,
+    "rcs_dry_hardware_t": null,
+    "rcs_consumables_t": null,
+    "feed_gas_hardware_t": null,
+    "feed_gas_consumables_t": null,
+    "additional_planning_allowances_t": {
+      "landing_gear_and_anchoring": 1.5,
+      "incremental_reserve_cassette_tower_structure": 1.0,
+      "incremental_thermal_management": 1.0,
+      "spare_parts_and_wear_components": 1.0,
+      "incremental_communications_and_electronics_shielding": 0.5,
+      "incremental_rail_carriages_and_switches": 0.5,
+      "incremental_attachment_points_and_interfaces": 0.5,
+      "general_mass_contingency": 2.0
+    },
+    "subtotal_allocated_dry_hardware_t_excluding_combined_gas": 50.8,
+    "subtotal_dry_plus_unresolved_combined_gas_t": 56.8,
+    "illustrative_mixed_sum_before_additional_allowances_t": [
+      62.8,
+      69.8
+    ],
+    "additional_planning_allowances_total_t": 8.0,
+    "general_mass_contingency_included_t": 2,
+    "illustrative_mixed_planning_total_including_additional_allowances_t": [
+      70.8,
+      77.8
+    ],
+    "mass_accounting_followup": "Quantify each gas hardware and consumable share, reconcile all overlapping posts, qualify designs and make a variant-specific mass ledger. No change to ideal reference mission dry targets.",
+    "comparison_reference": {
+      "former_standard_empty_cassette_kg": 350,
+      "current_standard_empty_cassette_kg": 250,
+      "gross_saving_90_cassettes_t": 9,
+      "gross_saving_135_cassettes_t": 13.5,
+      "gross_saving_180_cassettes_t": 18,
+      "boundary": "Gross cassette-only mass difference, not a net vehicle dry-mass reduction; revised allocations reinvest it."
+    },
+    "applicability": "Inherited cassette-based 90-cassette case only; comparison of alternative storage systems and new matrix geometry requires separate reconciliation. This complete existing object remains the cassette ledger, with its original allocations and open closure. Do not automatically apply cassette supports, matrix weight or total planning allowances to the silo variant.",
+    "variant_ledger_ref": {
+      "logical_document_id": "FSP_Silo_Vehicle_Architecture",
+      "section_pointer": "/mass_budget"
+    }
+  },
+  "prototype_component_budget": {
+    "status": "illustrative scenario, not a closed engineering budget",
+    "basis": "Previous review plus explicit limited-life prototype concept. Retain service and research functionality; allocations are study assumptions rather than user-approved component specifications.",
+    "cassette_count_minimum_by_capacity": 72,
+    "illustrative_installed_cassettes": 72,
+    "illustrative_empty_mass_kg_each": 200,
+    "illustrative_empty_cassette_mass_t": 14.4,
+    "cassette_capacity_t_each_assumed": 4.6518,
+    "illustrative_total_capacity_t": 334.93,
+    "layout_note": "72 positions could nominally be distributed as four cassettes per tower across 18 towers; verify actual retention, access, balance, usable capacity and isolated-line reserve. 72 is only a mathematical minimum.",
+    "provisional_dry_allocations_t_low_high": {
+      "motor_packages": [
+        9,
+        9
+      ],
+      "empty_limited_life_cassettes": [
+        14.4,
+        14.4
+      ],
+      "primary_matrix": [
+        5,
+        7
+      ],
+      "cassette_racks": [
+        3,
+        5
+      ],
+      "four_robot_arms": [
+        2,
+        2
+      ],
+      "robot_rails": [
+        1.5,
+        2
+      ],
+      "central_computers_and_electronics": [
+        0.5,
+        0.5
+      ],
+      "vehicle_power_supply": [
+        0.3,
+        0.3
+      ],
+      "normal_service_thermal_system": [
+        0.5,
+        0.5
+      ],
+      "maintenance_station": [
+        1,
+        3
+      ],
+      "additional_distribution_and_sensors": [
+        1,
+        2
+      ],
+      "docking_and_connection": [
+        1,
+        2
+      ],
+      "additional_joints_and_bracing": [
+        2,
+        4
+      ]
+    },
+    "partial_subtotal_t_low_high": [
+      41.2,
+      51.7
+    ],
+    "headroom_to_50_t_low_high": [
+      -1.7,
+      8.8
+    ],
+    "not_yet_allocated": [
+      "RCS dry hardware and separately booked RCS gas",
+      "Landing legs, deployment and surface stability hardware",
+      "External engine high-temperature thermal system if needed",
+      "Spares, instrumentation not covered by other allocations, rail vehicles and switches, contingency; check overlapping categories",
+      "Incremental pneumatic/feed gas hardware if selected and not covered by other allocations; separately track gas consumables."
+    ],
+    "accounting": "Keep permanent spacecraft equipment and installed empty cassettes in dry mass. Dedicated industrial payload equipment is in the 50 t payload. Consumables, temporary orbital assembly hardware and launch packaging must be tracked separately.",
+    "closure_note": "This partial budget is not proof that 50 t is achievable; investigate lighter materials or other changes if the integrated total and margin exceed target.",
+    "capacity_margin_t_illustrative": 3.262,
+    "cassette_count_minimum_by_capacity_status": "Arithmetic minimum only, based on unqualified volumetric capacity; final count open.",
+    "reserve_accounting": {
+      "landing_propellant_reserve": "Existing 5 t is an illustrative residual, not qualified reserve.",
+      "unoccupied_volumetric_capacity": "Approximately 3.26 t under the assumed 72-cassette case; not a usable fuel reserve.",
+      "fault_accessible_inventory": "Not determined; evaluate isolated-line availability and service during safe phases. No fault tolerance or landing safety inferred from cassette count.",
+      "final_installed_count": null
+    },
+    "reference_value_ids": {
+      "cassette_capacity_t_each_assumed": "STANDARD_CASSETTE_CAPACITY_T"
+    },
+    "mission_specific_overrides": "72 illustrative installed cassettes and 200 kg each are prototype-only study assumptions, not changes to standard fleet references.",
+    "reconciliation_note": "Separate historical limited-life 72-cassette prototype study at 200 kg per cassette; its 50 t dry-mass target and earlier subsystem allocations are retained as illustrative, not a reconciled application of the updated 90-cassette fleet budget. Reassess prototype-specific robotics, structure, retention, gas, and margins before a mission calculation is adopted."
+  },
+  "storage_variant": {
+    "display_name": "FSP-Cassette",
+    "status": "Peer study variant; inherited directional cassette reference retained. No replacement of current approved storage reference before promotion.",
+    "storage_model": "Removable serialized fuel containers, with qualified distributed storage, independent handling and local feed access.",
+    "reference_cassette_ref": "/fuel_cassette/reference_dimensions",
+    "reference_tower_geometry_ref": "/vehicle_design/legacy_geometry",
+    "reference_propulsion_module_ref": "/vehicle_design/propulsion_module",
+    "mass_ledger_ref": "/mass_budget",
+    "optimization_study": {
+      "status": "Exploratory only; no qualified change to reference mass, shape, count or interfaces.",
+      "optimistic_long_term_empty_cassette_mass_kg": 100,
+      "cylindrical_envelope": {
+        "diameter_m": 2.0,
+        "external_height_m_ref": "/fuel_cassette/reference_dimensions/external_height_m",
+        "ideal_external_volume_m3": 6.252,
+        "illustrative_volumetric_pellet_capacity_t": 5.739,
+        "boundary": "Geometric calculation using inherited illustrative material density, packing and usable fraction; not a verified insertion path or loaded capacity. Optimize count, fill and external module layout for same qualified mission inventory rather than assuming 90 larger containers are mandatory."
+      }
+    },
+    "advantages_to_test": [
+      "Discrete recoverable and replaceable storage units, inventory segmentation and local fault isolation",
+      "Flexible robot-compatible storage and logistics exchange",
+      "A controlled route to common industrial containers"
+    ],
+    "tradeoffs_to_test": [
+      "Repeated container, retention and tower support mass",
+      "Safe-phase cassette reassignment, robot workload and inventory turnaround",
+      "Module access, retention and geometrical fit, qualified reserve accessibility and actual loaded-cassette count"
+    ]
+  },
+  "validation": {
+    "cassette_geometry_lock": {
+      "baseline_cassette": "directional hexagonal cassette",
+      "pressure_model": "Non-pressurized but sealed in storage; controlled openings for discharge. No whole-cassette pressurization requirement.",
+      "not_direction_neutral": true,
+      "defined_top_bottom_orientation": true,
+      "rotational_orientation_required": true,
+      "asymmetric_funnel": true,
+      "offset_bottom_feed_opening": true,
+      "corresponding_offset_top_transfer_opening": true,
+      "flap_verification_required": true,
+      "stack_feed_requires_correct_alignment": true,
+      "misstack_detection": "incorrect stacking should be visually obvious, mechanically rejectable, and software-detectable before feed permission",
+      "applicability": "Inherited directional fuel cassette reference only. Retain the complete orientation and closure rules in FSP-CASSETTE unless explicitly revised and qualified; not a requirement for silo storage or ordinary industrial cargo containers.",
+      "alternative_boundary": "Cylindrical and lighter cassette studies do not replace this reference or waive containment, orientation and interface qualification."
+    },
+    "cassette_first_path": [
+      "C0 passive cassette storage",
+      "C1 mechanical cassette handling",
+      "C2 orientation-keyed stack feed",
+      "C3 phase-dependent pellet conditioning and discharge validation",
+      "C4 grinder/feed integration",
+      "C5 combustion interface",
+      "C6 depot simulation"
+    ],
+    "cassette_first_path_scope": "Applies to the directional cassette study and related industrial handling evidence. Does not require silo variants to adopt cassette-based propellant storage."
+  },
+  "candidate_cad_references": {
+    "main_matrix": {
+      "file": "FSP_Main_Ship_Overview_v0_11_Main_Matrix.step",
+      "layout": "FSP_Main_Ship_Overview_v0_11_layout.json",
+      "geometry_ref": "/vehicle_design/legacy_geometry/current_cad_geometry",
+      "note": "217 cells; rail flange clearance conflict unresolved; collars illustrative."
+    },
+    "propulsion_module": {
+      "file": "FSP_Propulsion_Layout_v0_4_Centered_Feeders.step",
+      "layout": "FSP_Propulsion_Layout_v0_4.json",
+      "note": "Five-cell external module; three visual feeders aligned below outlets; nonfunctional feed connection/internal mechanism."
+    },
+    "feeding_module": {
+      "file": "FSP_Feeding_Module_Placeholder_v0_2.step",
+      "note": "Nonfunctional visual envelope."
+    },
+    "combined_spacecraft": {
+      "file": "FSP_Main_Ship_Overview_v0_12_Combined_Assembly.step",
+      "layout": "FSP_Main_Ship_Overview_v0_12_layout.json",
+      "overall_dimensions_m": [
+        41.927,
+        36.632,
+        24.307
+      ],
+      "main_engines": 6,
+      "feeders": 18,
+      "loaded_propellant_cassettes": 90,
+      "underslung_payload_modules": 1,
+      "note": "Connections schematic; RCS, pulse motors and arms not integrated. Payload extends below nozzle plane; plume and landing clearances unqualified."
+    },
+    "future_bulk_carrier": {
+      "status": "Proposed, not yet modeled",
+      "intent": "Internal bulk cargo using standard cassettes without underslung module.",
+      "boundary": "Geometric cells not qualified mass capacity."
+    }
+  }
+}

@@ -1,0 +1,1092 @@
+{
+  "document_id": "FSP_Industrial_Knowledge_Base_v0_6",
+  "version": "0.6",
+  "date": "2026-12-25",
+  "language": "en",
+  "status": "Approved documentation snapshot v0.6 of industrial competency register; analogies and transfer limits remain non-binding and unqualified.",
+  "purpose": "Map existing industrial knowledge and relevant professional disciplines for independent civil space logistics feasibility assessment.",
+  "integration": {
+    "suggested_master_section": "industrial_knowledge_and_technology_transfer",
+    "master_modified": false,
+    "preserve_all_existing_baselines": true,
+    "relation_to_evidence_library": "Industrial analogies and documented capabilities are not proof of FSP subsystem feasibility. Keep experimental evidence separate.",
+    "review_rule": "Evaluate each analogy for domain differences, source strength and qualification needs before promoting a claim.",
+    "domain_authority": {
+      "logical_document_id": "FSP_Industrial_Knowledge_Base",
+      "scope": "Authoritative home for the approved documentation package’s industrial competency entries and their local sources. Master owns spacecraft architecture, reference values, shared interfaces and review governance. ISRU owns detailed asteroid industrial concepts and its evidence register.",
+      "master_summary_boundary": "Master Candidate R4 retained v0.3 as an immutable reviewed-input snapshot, preserved on promotion to Master v3.2.0. Approved v0.5 contains 26 competence entries and 31 local sources plus eight ISRU-owned references. The approved package manifest selects the current companion versions. Candidate v0.6 adds two storage/packaging competence entries and nine local source records; no change to approved v0.5 until promotion. Master may link the new industry IDs without copying detailed source data.",
+      "cross_reference_policy": "Use stable logical document IDs and evidence or section IDs for reciprocal references. Exact filenames and SHA-256 values below are immutable reviewed-input provenance. Pin final package versions in a separate manifest rather than mutually updating file hashes."
+    },
+    "related_domains": [
+      {
+        "logical_document_id": "FSP_Master_Architecture",
+        "reviewed_input": {
+          "file": "FSP_Master_Architecture_v3_2_0_CANDIDATE_R4.json",
+          "sha256": "b3c8ae5a1a62fddf4c1079e2b537818df0656e953a5875968370a70679fba5a3"
+        },
+        "relationship": "Core architecture, document ownership and governing technology risk assessment; reviewed candidate only."
+      },
+      {
+        "logical_document_id": "FSP_ISRU_Industrial_Architecture",
+        "reviewed_input": {
+          "file": "FSP_ISRU_Industrial_Architecture_v1_3_0_CANDIDATE.json",
+          "sha256": "1f58421fc45de904be5bf130c99685262b063cbab663947e22fb072f7a9a86f5"
+        },
+        "relationship": "ISRU process concepts, cross-domain technology synergies and owner of the ISRU-E evidence register."
+      },
+      {
+        "logical_document_id": "FSP_Master_Architecture",
+        "reviewed_input": {
+          "file": "FSP_Master_Architecture_v3_4_0_CANDIDATE_R1.json",
+          "sha256": "075366421a95ddc31ffa2846fd681c3198ce08286cbcf0ed4d078f287f2c5291"
+        },
+        "section_ref": "/domain_modules/storage_variant_architecture",
+        "relationship": "Peer-variant spacecraft storage definitions in unapproved candidate; evidence transfer remains independent."
+      },
+      {
+        "logical_document_id": "FSP_ISRU_Industrial_Architecture",
+        "section_ref": "/isru_industrial_architecture/chemical_material_storage/finished_propellant_inventory",
+        "relationship": "Proposed domain-owned stationary inventory and polymer-container concepts in companion candidate; logical reference, not approval."
+      }
+    ]
+  },
+  "industries": [
+    {
+      "id": "IND-KNOW-01",
+      "industry": "Coal-fired power generation",
+      "existing_competence": "Industrial handling of solid fuels; wear and operating experience",
+      "potential_fsp_relevance": "FSP industrial reliability and multidisciplinary staffing",
+      "transfer_limit": "Ordinary coal combustion is not equivalent to self-contained propellant combustion.",
+      "source_ids": [
+        "S04",
+        "S01"
+      ],
+      "classification": "industrial analogy; transfer unverified"
+    },
+    {
+      "id": "IND-KNOW-02",
+      "industry": "Coal gasification and process plants",
+      "existing_competence": "Industrial experience with solids and gases in process plants",
+      "potential_fsp_relevance": "Identify process-engineering expertise for independent feasibility review",
+      "transfer_limit": "Industrial gasification does not establish suitability for rocket propulsion or microgravity.",
+      "source_ids": [
+        "S02",
+        "S04"
+      ],
+      "classification": "industrial analogy; transfer unverified"
+    },
+    {
+      "id": "IND-KNOW-03",
+      "industry": "Biomass and wood pellet industry",
+      "existing_competence": "Large-scale pellet commerce, storage, logistics, product standards",
+      "potential_fsp_relevance": "Durable inventory and supply-chain governance",
+      "transfer_limit": "Wood pellets have different chemistry and mechanical properties; terrestrial conditions differ.",
+      "source_ids": [
+        "S03",
+        "S04"
+      ],
+      "classification": "industrial analogy; transfer unverified"
+    },
+    {
+      "id": "IND-KNOW-04",
+      "industry": "Plastics and compounding",
+      "existing_competence": "Granular material handling, repeatable production and industrial equipment",
+      "potential_fsp_relevance": "Material-handling and manufacturing expertise",
+      "transfer_limit": "Plastic granules are not representative energetic materials.",
+      "source_ids": [
+        "S01",
+        "S04"
+      ],
+      "classification": "industrial analogy; transfer unverified"
+    },
+    {
+      "id": "IND-KNOW-05",
+      "industry": "Cement and mineral powder processing",
+      "existing_competence": "Bulk material handling, abrasive wear and dust management",
+      "potential_fsp_relevance": "Industrial maintenance and material-handling knowledge",
+      "transfer_limit": "General analogy; dedicated cement-industry source remains to be added.",
+      "source_ids": [
+        "S01"
+      ],
+      "classification": "industrial analogy; transfer unverified"
+    },
+    {
+      "id": "IND-KNOW-06",
+      "industry": "Chemical process industry and process safety",
+      "existing_competence": "Industrial process management and hazardous material risk assessment",
+      "potential_fsp_relevance": "Independent hazard assessment and reliability culture",
+      "transfer_limit": "Terrestrial combustible-dust rules do not qualify FSP propellant or its machinery.",
+      "source_ids": [
+        "S01",
+        "S04"
+      ],
+      "classification": "industrial analogy; transfer unverified"
+    },
+    {
+      "id": "IND-KNOW-07",
+      "industry": "Pharmaceutical manufacturing",
+      "existing_competence": "Quality management, traceability and continuous manufacturing governance",
+      "potential_fsp_relevance": "Product identity, lot records and quality assurance concepts",
+      "transfer_limit": "Quality methods are analogous, not a qualification standard for FSP.",
+      "source_ids": [
+        "S05",
+        "S06"
+      ],
+      "classification": "industrial analogy; transfer unverified"
+    },
+    {
+      "id": "IND-KNOW-08",
+      "industry": "Industrial gases",
+      "existing_competence": "Gas industry safety expertise and supply logistics",
+      "potential_fsp_relevance": "Consumables management and qualified gas-system expertise",
+      "transfer_limit": "No gas consumption, pressure or system design is established by this analogy.",
+      "source_ids": [
+        "S07"
+      ],
+      "classification": "industrial analogy; transfer unverified"
+    },
+    {
+      "id": "IND-KNOW-09",
+      "industry": "Maritime freight containers and steel fabrication",
+      "existing_competence": "Standardised freight units, safety testing and steel material lifecycle",
+      "potential_fsp_relevance": "Modular cassette logistics and reusable material inventory",
+      "transfer_limit": "Container ratings cannot be transferred to FSP cassettes or launch loads.",
+      "source_ids": [
+        "S08",
+        "S11"
+      ],
+      "classification": "industrial analogy; transfer unverified"
+    },
+    {
+      "id": "IND-KNOW-10",
+      "industry": "Air cargo ULD industry",
+      "existing_competence": "Lightweight cargo units, restraints, interfaces and maintenance",
+      "potential_fsp_relevance": "Cassette mass benchmarking and handling conventions",
+      "transfer_limit": "Airworthiness tests are not spacecraft qualification.",
+      "source_ids": [
+        "S09",
+        "S10"
+      ],
+      "classification": "industrial analogy; transfer unverified"
+    },
+    {
+      "id": "IND-KNOW-11",
+      "industry": "Mining and mineral processing",
+      "existing_competence": "Mining automation, remote equipment and safety research",
+      "potential_fsp_relevance": "Industrial resource operations and maintenance expertise",
+      "transfer_limit": "Asteroid anchoring, resource properties and microgravity are distinct challenges.",
+      "source_ids": [
+        "S12"
+      ],
+      "classification": "industrial analogy; transfer unverified"
+    },
+    {
+      "id": "IND-KNOW-12",
+      "industry": "Industrial robotics and automation",
+      "existing_competence": "Automated work cells and industrial robotic handling",
+      "potential_fsp_relevance": "Modular servicing, inspection and inventory handling concepts",
+      "transfer_limit": "Vacuum, radiation, thermal cycling and autonomous recovery require separate validation.",
+      "source_ids": [
+        "S13",
+        "S14"
+      ],
+      "classification": "industrial analogy; transfer unverified"
+    },
+    {
+      "id": "IND-KNOW-13",
+      "industry": "Spacecraft and avionics industry",
+      "existing_competence": "Spacecraft subsystems, radiation assurance, communications and thermal control",
+      "potential_fsp_relevance": "Spacecraft engineering and electronics reliability",
+      "transfer_limit": "Existing spacecraft capability does not validate FSP integration, scale or lifespan.",
+      "source_ids": [
+        "S15",
+        "S16",
+        "S17"
+      ],
+      "classification": "industrial analogy; transfer unverified"
+    },
+    {
+      "id": "IND-KNOW-14",
+      "industry": "In-situ resource utilisation research",
+      "existing_competence": "Resource prospecting and extraterrestrial extraction R&D",
+      "potential_fsp_relevance": "Independent ISRU development stream and resource qualification",
+      "transfer_limit": "Research is not mature industrial off-Earth production; no local FSP production demonstrated.",
+      "source_ids": [
+        "S18"
+      ],
+      "classification": "industrial analogy; transfer unverified"
+    },
+    {
+      "id": "IND-KNOW-15",
+      "industry": "Industrial asset management",
+      "existing_competence": "Lifecycle risk, expenditure and performance management",
+      "potential_fsp_relevance": "Maintenance history and fleet-wide asset management",
+      "transfer_limit": "Management principles do not establish technical reliability.",
+      "source_ids": [
+        "S19"
+      ],
+      "classification": "industrial analogy; transfer unverified"
+    },
+    {
+      "id": "IND-KNOW-16",
+      "industry": "Steel recycling and remanufacturing",
+      "existing_competence": "Material reuse, remanufacturing and recycling",
+      "potential_fsp_relevance": "Long-term circular industrial architecture",
+      "transfer_limit": "Off-Earth metallurgy, energy and alloy quality require separate development.",
+      "source_ids": [
+        "S11"
+      ],
+      "classification": "industrial analogy; transfer unverified"
+    },
+    {
+      "id": "IND-KNOW-17",
+      "industry": "Solid rocket propellant and solid propulsion industry (civil spaceflight)",
+      "existing_competence": "Industrial-scale production experience, materials characterisation, quality assurance, storage-life assessment, safety governance and qualification of solid propulsion products.",
+      "potential_fsp_relevance": "Established disciplinary knowledge for independent civil-space feasibility review, material ageing assessment and quality assurance; FSP need not assume that all solid-propellant materials expertise must be developed anew.",
+      "transfer_limit": "Conventional solid rocket motor qualification and material ageing studies do not qualify FSP pellets, their handling systems, or the integrated spacecraft. No manufacturing procedure or operating specification is inferred.",
+      "source_ids": [
+        "S20",
+        "S21",
+        "S22"
+      ],
+      "classification": "established industrial capability; FSP transfer unverified"
+    },
+    {
+      "id": "IND-KNOW-18",
+      "industry": "Particle coating and encapsulation",
+      "existing_competence": "Established interdisciplinary expertise in particle coatings and encapsulation across pharmaceutical, food and materials sectors.",
+      "potential_fsp_relevance": "Identify relevant disciplines for independent material feasibility and safety assessment.",
+      "transfer_limit": "Non-energetic applications do not demonstrate suitability for energetic materials or space exposure. No process or material selection is implied.",
+      "source_ids": [
+        "S23"
+      ],
+      "classification": "established industrial capability; FSP transfer unverified"
+    },
+    {
+      "id": "IND-KNOW-19",
+      "industry": "Polymer and barrier materials",
+      "existing_competence": "Packaging and polymer industries have established material characterisation and barrier-property expertise.",
+      "potential_fsp_relevance": "Identify independent expertise for material assessment and qualification governance.",
+      "transfer_limit": "Terrestrial packaging experience does not establish FSP compatibility or space storage performance.",
+      "source_ids": [
+        "S24",
+        "S26"
+      ],
+      "classification": "established industrial capability; FSP transfer unverified"
+    },
+    {
+      "id": "IND-KNOW-20",
+      "industry": "Surface engineering and material ageing",
+      "existing_competence": "Established coating characterisation, surface science and durability expertise.",
+      "potential_fsp_relevance": "Identify relevant disciplines for independent assessment of material durability and ageing.",
+      "transfer_limit": "Existing surface engineering services are not evidence of qualified FSP materials or systems.",
+      "source_ids": [
+        "S25",
+        "S26"
+      ],
+      "classification": "established industrial capability; FSP transfer unverified"
+    },
+    {
+      "id": "IND-KNOW-21",
+      "industry": "Vacuum tribology and cold-welding prevention",
+      "existing_competence": "Established space-mechanism expertise in adhesion, friction, fretting, wear and thermal-vacuum contact testing.",
+      "potential_fsp_relevance": "Assess separable spacecraft structural interfaces, service rails, robotic carriages, cassette restraints and docking connections for long-term releasability.",
+      "transfer_limit": "Cold welding is a contact-interface risk, not an inevitable consequence of exposed metal in vacuum. Material pairs, loads, surface condition and service environment require qualification. No particular treatment is selected.",
+      "source_ids": [
+        "S27",
+        "S28"
+      ],
+      "classification": "established industrial or space-sector capability; FSP transfer unverified"
+    },
+    {
+      "id": "IND-KNOW-22",
+      "industry": "Industrial protective coatings and metal finishing",
+      "existing_competence": "Established surface engineering and protective coating characterisation, including durability assessment.",
+      "potential_fsp_relevance": "Evaluate protective finishes for exposed spacecraft structural metal and specialised contact-surface protection as distinct maintenance categories. Consider inspection, renewal and replaceable wear surfaces as lifecycle options.",
+      "transfer_limit": "Terrestrial paint and protective finishes are not automatically suitable for vacuum, radiation or thermal cycling. Ordinary paint is not assumed to prevent cold welding on loaded or sliding interfaces; electrical bonding and thermal requirements must be preserved.",
+      "source_ids": [
+        "S25",
+        "S27",
+        "S28"
+      ],
+      "classification": "established industrial or space-sector capability; FSP transfer unverified"
+    },
+    {
+      "id": "IND-KNOW-23",
+      "industry": "Lubricant industry and space mechanism lubrication",
+      "existing_competence": "Established tribology and lubrication expertise, including lubricant retention and contamination-control research for spacecraft mechanisms.",
+      "potential_fsp_relevance": "Identify expertise for long-life, serviceable robotic rails, bearings, latches and other non-propulsion mechanical interfaces.",
+      "transfer_limit": "Lubrication performance and replenishment in vacuum require qualification; outgassing, migration, wear debris and environmental compatibility remain open.",
+      "source_ids": [
+        "S28",
+        "S30"
+      ],
+      "classification": "established industrial or space-sector capability; FSP transfer unverified"
+    },
+    {
+      "id": "IND-KNOW-24",
+      "industry": "Automated industrial painting and surface maintenance",
+      "existing_competence": "Commercial robotic coating application and process automation, including coating consistency control.",
+      "potential_fsp_relevance": "Evaluate robotic inspection and renewal of protective surface finishes during long-term spacecraft maintenance; record coating condition and service history and consider replaceable wear surfaces.",
+      "transfer_limit": "Terrestrial robotic painting is not evidence of successful in-space recoating. Surface preparation, material retention, curing, contamination, access and waste handling in vacuum require independent assessment.",
+      "source_ids": [
+        "S29",
+        "S31",
+        "S13"
+      ],
+      "classification": "established industrial or space-sector capability; FSP transfer unverified"
+    },
+    {
+      "id": "IND-KNOW-25",
+      "industry": "Continuous industrial thermal processing and mineral-treatment equipment",
+      "existing_competence": "Terrestrial continuous thermal processing, bulk-material throughput management, equipment upkeep, heat transfer and process monitoring.",
+      "potential_fsp_relevance": "Identify experienced industrial suppliers and specialists for evaluation of the ISRU continuous thermal pretreatment concept, its long-duration reliability and its integration with material logistics.",
+      "transfer_limit": "Terrestrial continuous kilns are a relevant competence analogue, not selected hardware or a demonstrated process in microgravity and vacuum. Material throughput, heat demand, volatile recovery, equipment compatibility and maintenance requirements need independent qualification.",
+      "source_ids": [],
+      "external_source_refs": [
+        {
+          "logical_document_id": "FSP_ISRU_Industrial_Architecture",
+          "source_id": "ISRU-E07"
+        }
+      ],
+      "classification": "documented terrestrial equipment competence; space adaptation unverified"
+    },
+    {
+      "id": "IND-KNOW-26",
+      "industry": "Gas-derived industrial chemicals and solid organic materials",
+      "existing_competence": "Commercial conversion of gas-origin industrial feedstocks into ordinary fuels, waxes and chemical products; associated industrial quality, reliability and safety expertise.",
+      "potential_fsp_relevance": "Identify industrial disciplines capable of evaluating whether recovered space-resource feedstocks could support economically justified chemical and solid-material production.",
+      "transfer_limit": "Commercial terrestrial production of ordinary fuels, hard waxes and ammonia does not demonstrate production of qualified solid CHON FSP pellets, a direct manufacturing route from untreated asteroid gas, or viable off-Earth industrial operation. Product requirements and application-specific qualification remain separate specialist tasks.",
+      "source_ids": [],
+      "external_source_refs": [
+        {
+          "logical_document_id": "FSP_ISRU_Industrial_Architecture",
+          "source_id": "ISRU-E04"
+        },
+        {
+          "logical_document_id": "FSP_ISRU_Industrial_Architecture",
+          "source_id": "ISRU-E05"
+        },
+        {
+          "logical_document_id": "FSP_ISRU_Industrial_Architecture",
+          "source_id": "ISRU-E06"
+        }
+      ],
+      "classification": "documented terrestrial industrial activity; FSP-specific transfer unverified"
+    },
+    {
+      "id": "IND-KNOW-27",
+      "industry": "Bulk-material storage silos, sheet-metal fabrication and storage structural engineering",
+      "existing_competence": "Established manufacturer product families, bulk-material-specific load assessment and industrial storage fabrication. Commercial products demonstrate relevant volumetric and listed mass benchmarks.",
+      "potential_fsp_relevance": "Identify independent industrial specialists for evaluating complete ship storage mass, static and dynamic load paths, attachments, material management, serviceability and independent station silo concepts. Compare structural, handling and transfer hardware together at equal qualified capacity.",
+      "documented_terrestrial_examples": [
+        {
+          "model": "POLnet 350-7",
+          "source_ids": [
+            "S32",
+            "S33",
+            "S40"
+          ],
+          "volume_m3": 73.8,
+          "diameter_m": 3.5,
+          "brochure_listed_silo_mass_kg": 1920,
+          "brochure_calculated_grain_inventory_t": 59.0,
+          "current_standard_feed_limit_kg_m3": 650,
+          "current_feed_inventory_t": 48.0,
+          "historical_manual_masses_kg": [
+            1839,
+            1921
+          ],
+          "boundary": "Do not combine distinct model/market revisions into a new allowable rating. Current feed restrictions preclude inferring suitability from nominal earlier grain figures."
+        },
+        {
+          "model": "MAFA UNIK BIG 70",
+          "source_ids": [
+            "S34"
+          ],
+          "volume_m3": 70.4,
+          "listed_product_mass_kg": 2525,
+          "boundary": "No matching qualified loaded material rating established in checked listing; included equipment and installation boundary differ."
+        },
+        {
+          "model": "BIN KONSILO/4",
+          "source_ids": [
+            "S35"
+          ],
+          "volume_m3": 78.4,
+          "diameter_m": 4.5,
+          "catalog_net_component_mass_kg": 2785,
+          "calculated_inventory_t": 61.2,
+          "calculation_density_kg_m3": 780,
+          "boundary": "Catalog calculated mass and net weight; actual capacity and optional equipment vary."
+        }
+      ],
+      "transfer_limit": "Terrestrial product masses do not demonstrate a flight silo mass, allowable FSP load, safety margin or qualified capacity. Different bulk density, flow characteristics, environment, acceleration, support, service, lifespan and hazard containment must be assessed. No extrapolation of terrestrial design factors to flight loads or unconditional reuse. Source-manufacturer facts are not independent test data.",
+      "source_ids": [
+        "S32",
+        "S33",
+        "S34",
+        "S35",
+        "S40"
+      ],
+      "classification": "documented manufacturer analogues; FSP transfer unverified"
+    },
+    {
+      "id": "IND-KNOW-28",
+      "industry": "Flexible bulk packaging and rigid polymer container fabrication",
+      "existing_competence": "Commercial flexible bulk packaging, material/handling qualification, and polymer material-extrusion fabrication and characterization.",
+      "potential_fsp_relevance": "Assess low-mass storage systems for local compatible solids, protective liners and envelopes, reusable industrial containers and fixtures, quality control, replacement and recycling. Investigate early imported packaging and future locally manufacturable container technologies as distinct studies.",
+      "transfer_limit": "ISO 21898:2024 is limited to non-dangerous goods and does not qualify FSP energetic inventory or space loading. Polymer AM equipment and layer bonding research do not prove local feedstock availability, vacuum material integrity, safe containment, shelf life, production throughput or economic printing of very large vessels; large flexible packaging may need different processes from rigid parts.",
+      "source_ids": [
+        "S36",
+        "S37",
+        "S38",
+        "S39"
+      ],
+      "classification": "documented industrial and research capabilities; FSP/ISRU transfer unverified"
+    }
+  ],
+  "cross_cutting_principles": [
+    "Seek qualified multidisciplinary expertise rather than assuming the space sector must reinvent established industrial practices.",
+    "Distinguish commercially established terrestrial practices, demonstrated space capabilities, research-stage technologies and unvalidated FSP integration.",
+    "Use independent safety and qualification reviews for energetic materials and propulsion.",
+    "Do not infer component mass, operating conditions, performance, gas consumption or safety from an analogy.",
+    "Keep ISRU research separable from initial Earth-supplied spacecraft development.",
+    "Treat protective finishes and wear surfaces as inspectable, potentially renewable lifecycle assets. Distinguish general structural coating from qualified contact-interface protection; robotic in-space renewal remains a research candidate.",
+    "Recognize shared FSP and ISRU industrial technology development and assess overlapping development costs without double counting, while separating application-specific adaptation, safety qualification and integration.",
+    "Apply the Master governing technology risk assessment principle: lack of validation is not evidence of high engineering difficulty, and established terrestrial competence is not proof of successful space adaptation. Challenge unsupported optimism and pessimism with equal evidentiary standards."
+  ],
+  "sources": {
+    "S01": {
+      "organisation": "Coperion",
+      "title": "Our Business",
+      "url": "https://coperion.com/en/about-us/our-business",
+      "support_scope": "Manufacturer description of bulk solids and industrial processing competence.",
+      "review_depth": "public web page or indexed summary; not full technical audit",
+      "accessed": "2026-12-09"
+    },
+    "S02": {
+      "organisation": "US Department of Energy",
+      "title": "Gasification Systems",
+      "url": "https://www.energy.gov/hgeo/gasification-systems",
+      "support_scope": "Public overview of gasification development across feedstock classes.",
+      "review_depth": "public web page or indexed summary; not full technical audit",
+      "accessed": "2026-12-09"
+    },
+    "S03": {
+      "organisation": "IEA Bioenergy",
+      "title": "Global Wood Pellet Industry and Trade Study 2017",
+      "url": "https://www.ieabioenergy.com/blog/publications/global-wood-pellet-industry-and-trade-study-2017/",
+      "support_scope": "Established wood pellet markets, logistics and standardisation.",
+      "review_depth": "public web page or indexed summary; not full technical audit",
+      "accessed": "2026-12-09"
+    },
+    "S04": {
+      "organisation": "OSHA",
+      "title": "Combustible Dust: An Explosion Hazard",
+      "url": "https://www.osha.gov/combustible-dust",
+      "support_scope": "Cross-industry recognition of combustible dust hazards.",
+      "review_depth": "public web page or indexed summary; not full technical audit",
+      "accessed": "2026-12-09"
+    },
+    "S05": {
+      "organisation": "FDA / ICH",
+      "title": "Q13 Continuous Manufacturing of Drug Substances and Drug Products",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q13-continuous-manufacturing-drug-substances-and-drug-products",
+      "support_scope": "Quality and regulatory concepts for continuous pharmaceutical manufacturing.",
+      "review_depth": "public web page or indexed summary; not full technical audit",
+      "accessed": "2026-12-09"
+    },
+    "S06": {
+      "organisation": "FDA / ICH",
+      "title": "Q7A Good Manufacturing Practice Guidance for Active Pharmaceutical Ingredients",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q7a-good-manufacturing-practice-guidance-active-pharmaceutical-ingredients",
+      "support_scope": "Documented quality systems and product identification practices.",
+      "review_depth": "public web page or indexed summary; not full technical audit",
+      "accessed": "2026-12-09"
+    },
+    "S07": {
+      "organisation": "EIGA",
+      "title": "Working Groups",
+      "url": "https://www.eiga.eu/who-we-are/structure/working-groups/",
+      "support_scope": "Industrial gases expertise and safety publications.",
+      "review_depth": "public web page or indexed summary; not full technical audit",
+      "accessed": "2026-12-09"
+    },
+    "S08": {
+      "organisation": "IMO",
+      "title": "International Convention for Safe Containers (CSC)",
+      "url": "https://www.imo.org/en/about/conventions/pages/international-convention-for-safe-containers-%28csc%29.aspx",
+      "support_scope": "Container safety and testing framework.",
+      "review_depth": "public web page or indexed summary; not full technical audit",
+      "accessed": "2026-12-09"
+    },
+    "S09": {
+      "organisation": "IATA",
+      "title": "Unit Load Devices",
+      "url": "https://www.iata.org/ULD",
+      "support_scope": "Standardisation, restraint, inspection and maintenance of aircraft cargo units.",
+      "review_depth": "public web page or indexed summary; not full technical audit",
+      "accessed": "2026-12-09"
+    },
+    "S10": {
+      "organisation": "ISO",
+      "title": "ISO 21100:2025",
+      "url": "https://www.iso.org/standard/87165.html",
+      "support_scope": "Air cargo unit load device performance and test requirements; public scope only.",
+      "review_depth": "public web page or indexed summary; not full technical audit",
+      "accessed": "2026-12-09"
+    },
+    "S11": {
+      "organisation": "World Steel Association",
+      "title": "Circular Economy",
+      "url": "https://worldsteel.org/sustainable-steel/circular-economy/",
+      "support_scope": "Steel reuse, remanufacturing and recycling principles.",
+      "review_depth": "public web page or indexed summary; not full technical audit",
+      "accessed": "2026-12-09"
+    },
+    "S12": {
+      "organisation": "NIOSH / CDC",
+      "title": "Automation and Emerging Technologies Partnership",
+      "url": "https://www.cdc.gov/niosh/mining/partnerships/automation.html",
+      "support_scope": "Mining automation and associated safety research.",
+      "review_depth": "public web page or indexed summary; not full technical audit",
+      "accessed": "2026-12-09"
+    },
+    "S13": {
+      "organisation": "International Federation of Robotics",
+      "title": "Industrial robot case studies",
+      "url": "https://ifr.org/case-studies/industry-robots-case-studies",
+      "support_scope": "Examples of industrial robotic automation.",
+      "review_depth": "public web page or indexed summary; not full technical audit",
+      "accessed": "2026-12-09"
+    },
+    "S14": {
+      "organisation": "NASA",
+      "title": "ISAM",
+      "url": "https://www.nasa.gov/isam/",
+      "support_scope": "In-space servicing, assembly and manufacturing development.",
+      "review_depth": "public web page or indexed summary; not full technical audit",
+      "accessed": "2026-12-09"
+    },
+    "S15": {
+      "organisation": "NASA",
+      "title": "Radiation",
+      "url": "https://www.nasa.gov/reference/jsc-radiation/",
+      "support_scope": "Avionics radiation hardness assurance and test expertise.",
+      "review_depth": "public web page or indexed summary; not full technical audit",
+      "accessed": "2026-12-09"
+    },
+    "S16": {
+      "organisation": "ECSS",
+      "title": "ECSS-Q-ST-60-15C Rev.1 Radiation hardness assurance",
+      "url": "https://ecss.nl/standard/ecss-q-st-60-15c-rev-1-radiation-hardness-assurance-20-march-2025/",
+      "support_scope": "Space radiation assurance standard, public scope.",
+      "review_depth": "public web page or indexed summary; not full technical audit",
+      "accessed": "2026-12-09"
+    },
+    "S17": {
+      "organisation": "NASA",
+      "title": "State-of-the-Art Small Spacecraft Technology",
+      "url": "https://www.nasa.gov/smallsat-institute/sst-soa/",
+      "support_scope": "Spacecraft technology survey; not evidence of FSP-scale performance.",
+      "review_depth": "public web page or indexed summary; not full technical audit",
+      "accessed": "2026-12-09"
+    },
+    "S18": {
+      "organisation": "NASA",
+      "title": "Overview: In-Situ Resource Utilization",
+      "url": "https://www.nasa.gov/overview-in-situ-resource-utilization/",
+      "support_scope": "ISRU research and resource uncertainty.",
+      "review_depth": "public web page or indexed summary; not full technical audit",
+      "accessed": "2026-12-09"
+    },
+    "S19": {
+      "organisation": "ISO",
+      "title": "ISO 55001:2024 Asset management",
+      "url": "https://www.iso.org/standard/83054.html",
+      "support_scope": "Lifecycle asset management requirements; public scope only.",
+      "review_depth": "public web page or indexed summary; not full technical audit",
+      "accessed": "2026-12-09"
+    },
+    "S20": {
+      "organisation": "NASA",
+      "title": "Space Launch System Solid Rocket Booster",
+      "url": "https://www.nasa.gov/reference/space-launch-system-solid-rocket-booster/",
+      "support_scope": "Documented civil spaceflight solid propulsion production and heritage.",
+      "review_depth": "public web page or indexed abstract; not full technical audit",
+      "accessed": "2026-12-09"
+    },
+    "S21": {
+      "organisation": "NASA / NASA Technical Reports Server",
+      "title": "Solid Propulsion Systems, Subsystems, and Components Service Life Extension",
+      "url": "https://ntrs.nasa.gov/citations/20120001765",
+      "support_scope": "Published overview of service-life assessment and qualification experience for civil solid propulsion.",
+      "review_depth": "public web page or indexed abstract; not full technical audit",
+      "accessed": "2026-12-09"
+    },
+    "S22": {
+      "organisation": "NASA / NASA Technical Reports Server",
+      "title": "Space aging of solid rocket materials",
+      "url": "https://ntrs.nasa.gov/citations/19920017842",
+      "support_scope": "Published material ageing study in the LDEF space environment; specific materials and exposure conditions only.",
+      "review_depth": "public web page or indexed abstract; not full technical audit",
+      "accessed": "2026-12-09"
+    },
+    "S23": {
+      "organisation": "Fraunhofer IMM",
+      "title": "Encapsulation of Active Ingredients",
+      "url": "https://www.imm.fraunhofer.de/en/divisions/division-chemistry/encapsulation-of-active-ingredients.html",
+      "support_scope": "General encapsulation expertise in pharmaceutical, food and materials industries.",
+      "review_depth": "public web page or indexed summary; not full technical audit",
+      "accessed": "2026-12-09"
+    },
+    "S24": {
+      "organisation": "Intertek",
+      "title": "Barrier and Permeation Properties of Polymers and Plastics",
+      "url": "https://www.intertek.com/polymers-plastics/barrier-properties/",
+      "support_scope": "General polymer barrier-property measurement and characterisation services.",
+      "review_depth": "public web page or indexed summary; not full technical audit",
+      "accessed": "2026-12-09"
+    },
+    "S25": {
+      "organisation": "National Physical Laboratory (NPL)",
+      "title": "Surface engineering, coatings and tribology testing",
+      "url": "https://www.npl.co.uk/products-services/advanced-materials/surface-engineering-coatings",
+      "support_scope": "Established surface engineering and coating characterisation expertise.",
+      "review_depth": "public web page or indexed summary; not full technical audit",
+      "accessed": "2026-12-09"
+    },
+    "S26": {
+      "organisation": "Intertek",
+      "title": "Testing the Physical Properties of Packaging Materials",
+      "url": "https://www.intertek.com/packaging/testing/physical-and-mechanical-properties/",
+      "support_scope": "General packaging material characterisation and durability assessment.",
+      "review_depth": "public web page or indexed summary; not full technical audit",
+      "accessed": "2026-12-09"
+    },
+    "S27": {
+      "organisation": "ESA",
+      "title": "STM-279: Assessment of Cold Welding Between Separable Contact Surfaces Due to Impact and Fretting Under Vacuum",
+      "url": "https://www.esa.int/it/pubblicazioni/about-us/publications/stm-279-assessment-of-the-cold-welding-between-separable-contact-due-to-impact-and-fretting-under",
+      "support_scope": "Space mechanism cold-welding evidence and contact material assessment; publication landing page.",
+      "review_depth": "public web page or indexed summary; not full technical audit",
+      "accessed": "2026-12-10"
+    },
+    "S28": {
+      "organisation": "ESA",
+      "title": "Science of friction: keeping things moving in space",
+      "url": "https://www.esa.int/Enabling_Support/Space_Engineering_Technology/Science_of_friction_keeping_things_moving_in_space",
+      "support_scope": "Space tribology expertise, thermal vacuum testing, wear and cold welding.",
+      "review_depth": "public web page or indexed summary; not full technical audit",
+      "accessed": "2026-12-10"
+    },
+    "S29": {
+      "organisation": "ABB Robotics",
+      "title": "Paint robots",
+      "url": "https://www.abb.com/global/en/areas/robotics/products/robots/paint-robots",
+      "support_scope": "Commercial terrestrial robotic painting equipment; no demonstration of vacuum application.",
+      "review_depth": "public web page or indexed summary; not full technical audit",
+      "accessed": "2026-12-10"
+    },
+    "S30": {
+      "organisation": "ESA",
+      "title": "Keeping Space Mechanisms Lubricated",
+      "url": "https://www.esa.int/Enabling_Support/Preparing_for_the_Future/Discovery_and_Preparation/Keeping_Space_Mechanisms_Lubricated",
+      "support_scope": "Space mechanism lubricant retention and contamination-control research.",
+      "review_depth": "public web page or indexed summary; not full technical audit",
+      "accessed": "2026-12-10"
+    },
+    "S31": {
+      "organisation": "ABB Robotics",
+      "title": "Painting Software Solutions",
+      "url": "https://www.abb.com/global/en/areas/robotics/products/software/painting-software-solutions",
+      "support_scope": "Industrial automation of painting operations and coating uniformity.",
+      "review_depth": "public web page or indexed summary; not full technical audit",
+      "accessed": "2026-12-10"
+    },
+    "S32": {
+      "organisation": "POLnet",
+      "title": "Feed silos (English product brochure), model 350-7",
+      "url": "https://www.polnet.pl/sites/default/files/POLnet_feed_silos_ENG.pdf#page=5",
+      "support_scope": "Catalog row lists 73.8 m3, 3.5 m diameter, 1,920 kg silo weight, 49.5 t feed and 59.0 t grain figures computed from assumed bulk densities. Not a universally authorized load; see S33 and S40.",
+      "review_depth": "Manufacturer table retrieved and checked; no detailed structural audit.",
+      "accessed": "2026-12-25"
+    },
+    "S33": {
+      "organisation": "POLnet",
+      "title": "Feed silos, 3.5 m series",
+      "url": "https://www.polnet.pl/en/feed-silos/from-14-to-49-t-o35-m",
+      "support_scope": "Current standard feed-series listing for model 350-7: 73.8 m3, 48.0 t feed, maximum feed bulk density 650 kg/m3; supplier may revise parameters. Distinguish from earlier brochure and manual figures.",
+      "review_depth": "Manufacturer product page retrieved and checked; model-specific approval and load cases not independently verified.",
+      "accessed": "2026-12-25"
+    },
+    "S34": {
+      "organisation": "MAFA",
+      "title": "MAFA UNIK BIG 70 (industrial silo)",
+      "url": "https://www.mafa.se/industri/product/mafa-unik-big-70/",
+      "support_scope": "Manufacturer lists 70.4 m3 volume and 2,525 kg product weight. No comparable qualified FSP load rating or complete installation mass inferred.",
+      "review_depth": "Manufacturer product listing retrieved and checked.",
+      "accessed": "2026-12-25"
+    },
+    "S35": {
+      "organisation": "BIN",
+      "title": "KONSIL hopper silo models, manufacturer brochure",
+      "url": "https://en.bin.agro.pl/images/stories/pobierz/Grain%20silos%20hopper%20%28lejowe%29.pdf#page=3",
+      "support_scope": "KONSILO/4 lists 78.4 m3, 4.5 m diameter, 8.1 m height, 2,785 kg net component weight and 61.2 t calculated material mass using 780 kg/m3. Optional equipment and installation differ.",
+      "review_depth": "Manufacturer table and footnotes retrieved and checked.",
+      "accessed": "2026-12-25"
+    },
+    "S36": {
+      "organisation": "ISO",
+      "title": "ISO 21898:2024 — Packaging — Flexible intermediate bulk containers (FIBCs) for non-dangerous goods",
+      "url": "https://www.iso.org/standard/83014.html",
+      "support_scope": "Public standard abstract identifies design, materials, testing and marking scope for FIBCs containing non-dangerous solid materials and lifted from above; not approval for energetic materials, vacuum or space use.",
+      "review_depth": "Public scope only; full standard not reviewed.",
+      "accessed": "2026-12-25"
+    },
+    "S37": {
+      "organisation": "Flexible Intermediate Bulk Container Association (FIBCA)",
+      "title": "FIBC Handling Guidelines",
+      "url": "https://fibca.com/portfolio-items/fibc-handling-guidelines/",
+      "support_scope": "Industry handling-guidance program for ordinary bulk bags and supplier-specific use conditions. Evidence of established sector expertise, not qualification for FSP.",
+      "review_depth": "Association public page retrieved; full handling guide not audited.",
+      "accessed": "2026-12-25"
+    },
+    "S38": {
+      "organisation": "NIST",
+      "title": "Material Extrusion",
+      "url": "https://www.nist.gov/additive-manufacturing/material-extrusion",
+      "support_scope": "Documents layer-by-layer material extrusion in personal/commercial printers and polymer measurement research. Does not establish asteroid polymer supply, large vessel production or containment rating.",
+      "review_depth": "Institutional research overview retrieved and checked.",
+      "accessed": "2026-12-25"
+    },
+    "S39": {
+      "organisation": "NIST / Additive Manufacturing journal",
+      "title": "Mechanical strength of welding zones produced by polymer extrusion additive manufacturing",
+      "url": "https://www.nist.gov/publications/mechanical-strength-welding-zones-produced-polymer-extrusion-additive-manufacturing",
+      "year": 2017,
+      "support_scope": "Published ABS extrusion study identifies interlayer weld strength and process-dependent mechanical behavior as a qualification issue; does not establish properties of a proposed FSP polymer or printed container.",
+      "review_depth": "Publication abstract retrieved; no full experimental reproduction or material qualification.",
+      "accessed": "2026-12-25"
+    },
+    "S40": {
+      "organisation": "POLnet",
+      "title": "Technical documentation and operation manual, rev. 2016-08-03",
+      "url": "https://www.polnet.pl/sites/default/files/manual_for_polnet_silos_rev.2016-08-03_0.pdf#page=20",
+      "support_scope": "Historical model 350-7 lists 73.8 m3, 1,839/1,921 kg weights for differing loading configurations, and 59.04 t at assumed grain density. The manual discusses design standards and distinct material and environmental constraints; S33 explicitly limits current standard feed version.",
+      "review_depth": "Manufacturer manual scoped model table, purpose and design standards checked; no actual design calculation or failure margin independently obtained.",
+      "accessed": "2026-12-25"
+    }
+  },
+  "limitations": [
+    "This is an initial competency map, not an exhaustive literature review or supplier selection.",
+    "Dedicated cement/mineral-processing references should be added in a later revision.",
+    "No claim of supplier interest, partnership or product qualification.",
+    "No engineering specifications or changes to FSP master architecture are made.",
+    "The ISRU-linked mineral thermal-treatment precedent partially extends the existing competence coverage; a dedicated cement-industry source remains to be added. No additional independent source audit was undertaken for v0.4."
+  ],
+  "revision_history": [
+    {
+      "version": "0.2",
+      "date": "2026-12-09",
+      "change": "Added civil solid rocket propellant and propulsion industry as IND-KNOW-17, with three public references. Existing entries and master architecture unchanged."
+    },
+    {
+      "version": "0.3",
+      "date": "2026-12-09",
+      "change": "Added IND-KNOW-18 through IND-KNOW-20 and four public references, focusing on general materials expertise and independent assessment. Existing entries and master architecture unchanged."
+    },
+    {
+      "version": "0.4",
+      "date": "2026-12-10",
+      "change": "Added IND-KNOW-21 through IND-KNOW-24 and five references on vacuum tribology, cold welding, protective coatings, lubrication and robotic surface maintenance. Existing entries and sources preserved; Master unchanged."
+    },
+    {
+      "version": "0.4",
+      "date": "2026-12-16",
+      "change": "Added IND-KNOW-21 and IND-KNOW-22 plus logical cross-domain competency and evidence links, incorporating consistency-review finding CD-05 and related CD-06 ownership clarification. All 20 prior entries and 26 local source records preserved; no source definitions duplicated from ISRU and no Master or ISRU edits.",
+      "branch": "v0.4 Candidate (2026-12-16); IDs recorded here refer to that branch before v0.5 reconciliation."
+    },
+    {
+      "version": "0.5",
+      "date": "2026-12-16",
+      "change": "Merged the two v0.4 branches without loss of industry entries, local sources, cross-domain links, limitations or earlier revision history. Retained IND-KNOW-01 through IND-KNOW-24 from the earlier v0.4. Reassigned the two newer branch-specific entries from IND-KNOW-21 and IND-KNOW-22 to IND-KNOW-25 and IND-KNOW-26 respectively; updated all affected current cross-references. All S01–S31 local sources preserved; ISRU E01–E08 remain external references. Master and ISRU unchanged."
+    },
+    {
+      "version": "0.5",
+      "date": "2026-12-16",
+      "change": "Explicit concept-originator package approval; promotion metadata only. All industry entries, source records and transfer limitations preserved."
+    },
+    {
+      "version": "0.6",
+      "date": "2026-12-25",
+      "change": "Candidate R1: append IND-KNOW-27 and IND-KNOW-28 plus S32–S40. Reconcile supplier catalog revision restrictions, packaging standard scope and additive-manufacturing qualification limits. Preserve all 26 prior competence records, 31 local source entries and ISRU-owned evidence. Add logical links to both candidate storage domains; no promotion or existing-file change."
+    }
+  ],
+  "cross_domain_competency_links": {
+    "status": "Candidate expanded mapping; inherited reviewed links retained, new storage competence links pending approval.",
+    "source_ownership": {
+      "local_source_ids": "S01–S31 retained exactly; candidate S32–S40 are owned by this register. Existing external ISRU-E entries remain in ISRU.",
+      "external_source_ids": "ISRU-E01–ISRU-E08 are owned by the ISRU source evidence register. Their detailed source definitions are not duplicated here.",
+      "external_registry": {
+        "logical_document_id": "FSP_ISRU_Industrial_Architecture",
+        "section_pointer": "/isru_industrial_architecture/source_evidence_register"
+      }
+    },
+    "links": [
+      {
+        "related_industry_ids": [
+          "IND-KNOW-05",
+          "IND-KNOW-11",
+          "IND-KNOW-25"
+        ],
+        "isru_scope": "Continuous thermal pretreatment, bulk raw-material throughput and residual-material handling",
+        "external_source_refs": [
+          {
+            "logical_document_id": "FSP_ISRU_Industrial_Architecture",
+            "source_id": "ISRU-E07"
+          }
+        ],
+        "boundary": "Relevant mineral-treatment equipment expertise; does not establish space application or throughput. A dedicated cement-sector source remains open."
+      },
+      {
+        "related_industry_ids": [
+          "IND-KNOW-06",
+          "IND-KNOW-08",
+          "IND-KNOW-26"
+        ],
+        "isru_scope": "Industrial chemical feedstock and intermediate-material logistics; gas-derived material precedents",
+        "external_source_refs": [
+          {
+            "logical_document_id": "FSP_ISRU_Industrial_Architecture",
+            "source_id": "ISRU-E04"
+          },
+          {
+            "logical_document_id": "FSP_ISRU_Industrial_Architecture",
+            "source_id": "ISRU-E05"
+          },
+          {
+            "logical_document_id": "FSP_ISRU_Industrial_Architecture",
+            "source_id": "ISRU-E06"
+          }
+        ],
+        "boundary": "Existing industrial capabilities are distinct from qualification of an energetic material or integrated FSP process."
+      },
+      {
+        "related_industry_ids": [
+          "IND-KNOW-14",
+          "IND-KNOW-11"
+        ],
+        "isru_scope": "Laboratory resource characterization and related space-resource feasibility research",
+        "external_source_refs": [
+          {
+            "logical_document_id": "FSP_ISRU_Industrial_Architecture",
+            "source_id": "ISRU-E01"
+          },
+          {
+            "logical_document_id": "FSP_ISRU_Industrial_Architecture",
+            "source_id": "ISRU-E02"
+          },
+          {
+            "logical_document_id": "FSP_ISRU_Industrial_Architecture",
+            "source_id": "ISRU-E03"
+          },
+          {
+            "logical_document_id": "FSP_ISRU_Industrial_Architecture",
+            "source_id": "ISRU-E08"
+          }
+        ],
+        "boundary": "Thermal liberation of CHON-bearing species across separate laboratory experiments is distinct from industrial yields; composition studies and feasibility analyses are distinct evidence types."
+      },
+      {
+        "related_industry_ids": [
+          "IND-KNOW-11",
+          "IND-KNOW-12",
+          "IND-KNOW-13",
+          "IND-KNOW-15",
+          "IND-KNOW-20"
+        ],
+        "isru_scope": "Autonomous maintenance, wear monitoring, vibration isolation and vacuum-compatible equipment development",
+        "isru_section_ref": "/isru_industrial_architecture/fsp_isru_cross_domain_technology_synergies",
+        "boundary": "Shared engineering functions and supplier competence may enable knowledge transfer; no identical equipment, common qualification or quantified savings assumed."
+      },
+      {
+        "related_industry_ids": [
+          "IND-KNOW-21",
+          "IND-KNOW-22",
+          "IND-KNOW-23",
+          "IND-KNOW-24"
+        ],
+        "isru_scope": "Non-propulsion separable mechanical interfaces, material durability, wear monitoring and robotic surface maintenance across the spacecraft and industrial ecosystem",
+        "isru_section_ref": "/isru_industrial_architecture/fsp_isru_cross_domain_technology_synergies",
+        "boundary": "Relevant industrial and space-mechanism capability; do not infer qualified material treatments, coating compatibility, maintenance methods or in-space service life from a competence analogy."
+      },
+      {
+        "related_industry_ids": [
+          "IND-KNOW-27",
+          "IND-KNOW-28",
+          "IND-KNOW-04",
+          "IND-KNOW-09",
+          "IND-KNOW-19"
+        ],
+        "isru_scope": "Stationary pellet buffers, protected bulk and rigid container storage, material compatibility and replenishment infrastructure. Shared general-purpose logistics containers remain relevant to both ship variants.",
+        "isru_section_ref": "/isru_industrial_architecture/chemical_material_storage/finished_propellant_inventory",
+        "master_section_ref": "/domain_modules/storage_variant_architecture",
+        "boundary": "Industrial knowhow is a starting point for transfer; no shared component certification, qualified local production, proven vehicle capacity or demonstrated FSP suitability."
+      }
+    ]
+  },
+  "revision_provenance": {
+    "merge_inputs": [
+      {
+        "file": "FSP_Industrial_Knowledge_Base_v0_4.json",
+        "sha256": "b307d9c0365e74ec3c8f439d8f7406bf208daae376ced60f57e1cc56d482a8ef",
+        "role": "Earlier v0.4 branch; authoritative IDs within the merge for IND-KNOW-01–24 and S01–S31; source records retained unchanged."
+      },
+      {
+        "file": "FSP_Industrial_Knowledge_Base_v0_4_CANDIDATE.json",
+        "sha256": "261fddc7cf76e1d11cc78eeda822592f1d6525a3ebdef79c565ea9fde1f84edc",
+        "role": "Later v0.4 candidate branch; two additional competencies, ISRU links, governance clarifications and source ownership mapping."
+      },
+      {
+        "file": "FSP_Industrial_Knowledge_Base_v0_3.json",
+        "sha256": "3808ef4488dcc5b0c1c68b7f2f0cd1e7807bbee8e2d49fcd5bfb287381a2f570",
+        "role": "Common ancestor v0.3; compared first 20 entries and 26 local sources."
+      }
+    ],
+    "prior_candidate_provenance": {
+      "parent_file": "FSP_Industrial_Knowledge_Base_v0_3.json",
+      "parent_sha256": "3808ef4488dcc5b0c1c68b7f2f0cd1e7807bbee8e2d49fcd5bfb287381a2f570",
+      "review_basis": {
+        "file": "FSP_Cross_Domain_Consistency_Review_2026-12-16.json",
+        "sha256": "f4dce308405373cb0dfb2ce228804b91cca5643c4405cc72ea5208c04f2718eb",
+        "finding_ids": [
+          "CD-05",
+          "CD-06"
+        ]
+      },
+      "scope": "Candidate documentary integration only. No supplier selection, new technical requirements, process qualification, external source re-audit or package promotion."
+    },
+    "reviewed_companions": [
+      {
+        "file": "FSP_Master_Architecture_v3_2_0_CANDIDATE_R4.json",
+        "sha256": "b3c8ae5a1a62fddf4c1079e2b537818df0656e953a5875968370a70679fba5a3",
+        "logical_document_id": "FSP_Master_Architecture"
+      },
+      {
+        "file": "FSP_ISRU_Industrial_Architecture_v1_3_0_CANDIDATE.json",
+        "sha256": "1f58421fc45de904be5bf130c99685262b063cbab663947e22fb072f7a9a86f5",
+        "logical_document_id": "FSP_ISRU_Industrial_Architecture"
+      }
+    ],
+    "id_reconciliation": [
+      {
+        "branch": "FSP_Industrial_Knowledge_Base_v0_4_CANDIDATE.json",
+        "old_id": "IND-KNOW-21",
+        "new_id": "IND-KNOW-25",
+        "industry": "Continuous industrial thermal processing and mineral-treatment equipment"
+      },
+      {
+        "branch": "FSP_Industrial_Knowledge_Base_v0_4_CANDIDATE.json",
+        "old_id": "IND-KNOW-22",
+        "new_id": "IND-KNOW-26",
+        "industry": "Gas-derived industrial chemicals and solid organic materials"
+      }
+    ],
+    "scope": "Documentary reconciliation of two same-version branches. No new source audit, technical qualification, supplier selection or Master/ISRU modification. Final release manifest and explicit approval remain pending.",
+    "promotion": {
+      "source_candidate": {
+        "file": "FSP_Industrial_Knowledge_Base_v0_5_CANDIDATE.json",
+        "sha256": "610eb38dc5331fbca2800d00ea5319ddfa8d7fde5fbd2322889e10cef6b85c0c"
+      },
+      "candidate_manifest": {
+        "file": "FSP_JSON_Package_Manifest_v3_2_0_CANDIDATE.json",
+        "sha256": "deb4e9361236757fadff3e7c69e6f6d82e4202e3ce813d7f17fbc5cfcdc58217"
+      },
+      "scope": "Approved competence documentation only; no independent new source audit or qualification."
+    },
+    "candidate_extension": {
+      "parent_file": "FSP_Industrial_Knowledge_Base_v0_5.json",
+      "parent_sha256": "d89db10a9cfa797f53675b3618337b9557238ead2f03d10d2f75433b4a9e447c",
+      "reviewed_master_R1": {
+        "file": "FSP_Master_Architecture_v3_4_0_CANDIDATE_R1.json",
+        "sha256": "075366421a95ddc31ffa2846fd681c3198ce08286cbcf0ed4d078f287f2c5291"
+      },
+      "reviewed_working_log": {
+        "file": "FSP_Development_Log_v1_6_10.json",
+        "sha256": "49821c1b08b3d6f66bc099ab9ad5a67dd0c8db14ef99ca50c09f232fa83ba99a",
+        "entries": [
+          "FSP-DL-0079",
+          "FSP-DL-0080"
+        ]
+      },
+      "scope": "Append storage and packaging sources only. Prior merge and approval history preserved as historical. No full source audit or engineering qualification."
+    }
+  },
+  "merge_checks": {
+    "status": "Passed scoped editorial checks; not engineering validation.",
+    "shared_entries_verified": 20,
+    "shared_sources_verified": 26,
+    "merged_industry_count": 26,
+    "local_source_count": 31,
+    "external_isru_source_count": 8,
+    "original_branch_ids_preserved": true,
+    "later_branch_id_conflicts_resolved": true,
+    "previous_source_files_unchanged": true,
+    "master_changed": false,
+    "isru_changed": false,
+    "remaining_action": "Package selection completed by approved version manifest; future updates retain logical domain IDs and immutable historical snapshot hashes."
+  },
+  "approval": {
+    "status": "approved",
+    "date": "2026-12-25",
+    "approved_by": "Øystein Glømmi",
+    "authorization": "Explicit concept-originator approval in project conversation: “Godkjent”.",
+    "scope": "Approval of the coordinated conceptual documentation baseline and independent variant document ownership only. No engineering qualification, validated mass closure, flight readiness, mission authorization, selected storage-variant winner, commercial or legal endorsement, or automatic adoption of unrelated research.",
+    "source_candidate": {
+      "file": "FSP_Industrial_Knowledge_Base_v0_6_CANDIDATE_R1.json",
+      "sha256": "07795607d5ab334447182726ada040bc7c6ef9a3baa8136da6f914c2a3a7e61c",
+      "size_bytes": 59424,
+      "library_file_id": "libfile_fde3_f-16f86e5cff908191bfa794a660de64c0_3412496c49588191aff3a917ba3b8e29"
+    },
+    "approved_package_candidate_manifest": {
+      "file": "FSP_JSON_Package_Manifest_v3_4_0_CANDIDATE.json",
+      "sha256": "1743fd51103b0e1619aa6e5314f23388457a2cbe97d8393c3ac992c43e863553",
+      "size_bytes": 20159,
+      "library_file_id": "libfile_fde3_f-caf941bce7c88191867b76425c850944_3412496c49588191aff3a917ba3b8e29"
+    },
+    "previous_candidate_approval": {
+      "status": "pending",
+      "date": null,
+      "approved_by": null,
+      "authorization": "Candidate preparation following originator request to continue the companion review; no promotion authorization.",
+      "scope": "New terrestrial analogues and reciprocal competency links only; no engineering validation.",
+      "previous_approval": {
+        "status": "approved",
+        "date": "2026-12-16",
+        "approved_by": "Øystein Glømmi",
+        "authorization": "Explicit concept-originator approval of the reviewed candidate documentation package in the project conversation: “Godkjent”.",
+        "scope": "Conceptual documentation baseline only; no engineering validation, mass closure, mission authorization, commercial or legal endorsement.",
+        "source_candidate": {
+          "file": "FSP_Industrial_Knowledge_Base_v0_5_CANDIDATE.json",
+          "sha256": "610eb38dc5331fbca2800d00ea5319ddfa8d7fde5fbd2322889e10cef6b85c0c"
+        },
+        "approved_package_candidate_manifest": {
+          "file": "FSP_JSON_Package_Manifest_v3_2_0_CANDIDATE.json",
+          "sha256": "deb4e9361236757fadff3e7c69e6f6d82e4202e3ce813d7f17fbc5cfcdc58217"
+        }
+      }
+    },
+    "interpretation": "Candidate and research labels in technical sections describe the maturity of the underlying concepts, or historical reviewed inputs. Package approval does not convert a study, provisional value, or open question into a validated requirement."
+  },
+  "candidate_extension_checks": {
+    "status": "Scoped append-only source/competency and cross-reference review; pending promotion.",
+    "old_industry_records_preserved": 26,
+    "old_local_sources_preserved": 31,
+    "new_industries": 2,
+    "new_local_sources": 9,
+    "external_ISRU_evidence_records_changed": false,
+    "technical_validation": false
+  }
+}
