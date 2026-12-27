@@ -1,0 +1,250 @@
+{
+  "document_id": "FSP_JSON_Package_Manifest_v3_5_1",
+  "date": "2026-12-27",
+  "language": "en",
+  "package_version": "3.5.1",
+  "status": "approved_conceptual_documentation_baseline",
+  "approval": {
+    "promotion_approved": true,
+    "date": "2026-12-27",
+    "approved_by": "Øystein Glømmi",
+    "authorization": "Explicit concept-originator approval in project conversation on 2026-12-27: “Ok godkjent”.",
+    "scope": "Approved conceptual documentation package v3.5.1, optional-idea routing and variant-specific gas-accounting scope correction. No engineering validation, mission authorization, new mass allocation, qualified design or automatic adoption of earlier research.",
+    "engineering_validation": false,
+    "current_authoritative_master": "FSP_Master_Architecture_v3_5_1.json",
+    "approved_master_sha256": "f8a2abd8d3a72f65b911fcdfb9ba72cdbb364318ca336d8a20fb867506fe296a",
+    "source_candidate_manifest": {
+      "file": "FSP_JSON_Package_Manifest_v3_5_1_CANDIDATE.json",
+      "sha256": "712b7593ebc5ef44064a0902df10ba22349b08c6e6cfd63c85b172fa498dc41b",
+      "size_bytes": 14649,
+      "library_file_id": "libfile_fde3_f-4ba3e2fb896c819199320f2222306aec_3412496c49588191aff3a917ba3b8e29"
+    },
+    "candidate_documentary_review": {
+      "file": "FSP_JSON_Package_v3_5_1_Candidate_Documentary_Review.json",
+      "sha256": "0e28b3eacf263372ce593c50dd68af1c9b67c62dde9053ef43adec03df57f880",
+      "size_bytes": 14697,
+      "library_file_id": "libfile_fde3_f-fc244ac0f6c48191bf7bf877f9bbbe2c_3412496c49588191aff3a917ba3b8e29"
+    },
+    "final_documentary_review": {
+      "file": "FSP_JSON_Package_v3_5_1_Final_Documentary_Review.json",
+      "sha256": "6eb66ce3d8f22152b89b2343a2a7ed067693f8b89b7d67c74b715e6a8630d42f",
+      "size_bytes": 6795,
+      "library_file_id": "libfile_fde3_f-1c08980d56008191abc5796b09d1bde5_3412496c49588191aff3a917ba3b8e29"
+    },
+    "prior_approved_manifest": {
+      "file": "FSP_JSON_Package_Manifest_v3_5_0.json",
+      "sha256": "5f431204d380f17efb34f59fd86d08329f473432342cea520cc1edb9f63deecc",
+      "size_bytes": 18351,
+      "library_file_id": "libfile_fde3_f-06c68a0b16c8819199c8215a62e7eb00_3412496c49588191aff3a917ba3b8e29"
+    }
+  },
+  "core_documents": [
+    {
+      "logical_document_id": "FSP_Master_Architecture",
+      "filename": "FSP_Master_Architecture_v3_5_1.json",
+      "sha256": "f8a2abd8d3a72f65b911fcdfb9ba72cdbb364318ca336d8a20fb867506fe296a",
+      "size_bytes": 178393,
+      "library_file_id": "libfile_fde3_f-1b6e09a17e04819180c16451829185e8_3412496c49588191aff3a917ba3b8e29",
+      "version": "3.5.1",
+      "selection_status": "approved conceptual documentation snapshot",
+      "role": "Shared core, industrial application scope, common reference governance and priority, interfaces and document index."
+    },
+    {
+      "logical_document_id": "FSP_Cassette_Vehicle_Architecture",
+      "filename": "FSP_Cassette_Vehicle_Architecture_v0_2_APPROVED.json",
+      "sha256": "817187a5cc45de0c7890723f77463f2e08903011aa57f0d8540afcc0139494fe",
+      "size_bytes": 42222,
+      "library_file_id": "libfile_fde3_f-506b5be18e148191a5d2e26022d56414_3412496c49588191aff3a917ba3b8e29",
+      "version": "0.2",
+      "selection_status": "approved conceptual documentation snapshot",
+      "role": "Active alternative cassette vehicle; independent design and unclosed mass ledger."
+    },
+    {
+      "logical_document_id": "FSP_Silo_Vehicle_Architecture",
+      "filename": "FSP_Silo_Vehicle_Architecture_v0_5.json",
+      "sha256": "0cee8198a98fb8de89370f1fc408708825651a0ca345daf30bf013dc35eaf0e3",
+      "size_bytes": 69827,
+      "library_file_id": "libfile_fde3_f-f09997f2d9f88191b3f6552f925c409a_3412496c49588191aff3a917ba3b8e29",
+      "version": "0.5",
+      "selection_status": "approved selection of unchanged v3.5.0 snapshot",
+      "role": "Primary development direction, independent silo v0.5 working revision; no engineering qualification."
+    },
+    {
+      "logical_document_id": "FSP_ISRU_Industrial_Architecture",
+      "filename": "FSP_ISRU_Industrial_Architecture_v1_4_2.json",
+      "sha256": "63c0dea6753d83719de9bedee4349af907bf51ffa9bef9a558fe3c10ecd965e3",
+      "size_bytes": 89579,
+      "library_file_id": "libfile_fde3_f-b61111105664819182e188d9225d2084_3412496c49588191aff3a917ba3b8e29",
+      "version": "1.4.2",
+      "selection_status": "approved conceptual documentation snapshot",
+      "role": "Stationary industrial architecture, inventory scope and local packaging research."
+    },
+    {
+      "logical_document_id": "FSP_Industrial_Knowledge_Base",
+      "filename": "FSP_Industrial_Knowledge_Base_v0_6.json",
+      "sha256": "649a586ab0ac50a7f389a1c3d0405f1121f06a677e56541b91d60f7345d1f98f",
+      "size_bytes": 60932,
+      "library_file_id": "libfile_fde3_f-edaf11b2778481919d0ad9191aa649de_3412496c49588191aff3a917ba3b8e29",
+      "version": "0.6",
+      "selection_status": "approved selection of unchanged v3.5.0 snapshot",
+      "role": "Industrial competence and evidence register; unchanged."
+    },
+    {
+      "logical_document_id": "FSP_Development_Log",
+      "filename": "FSP_Development_Log_v1_6_21.json",
+      "sha256": "fd0b8590f2601741c2eabab35fe6c9384e991a5717cbaec1efce857d17bae3e9",
+      "size_bytes": 353399,
+      "library_file_id": "libfile_fde3_f-e72adfc4221c81918afea6cf59980bb1_3412496c49588191aff3a917ba3b8e29",
+      "version": "1.6.21",
+      "selection_status": "approved conceptual documentation snapshot",
+      "role": "Frozen append-only non-authoritative development and approval-event history. Inclusion does not adopt historical proposals."
+    },
+    {
+      "logical_document_id": "FSP_Space_Economy_Perspectives",
+      "filename": "FSP_Space_Economy_Perspectives_v1_6.json",
+      "sha256": "9081795d586356f34ef24d3b2615d3325791c8984708bf6d3d9f1bbd3daaba25",
+      "size_bytes": 96552,
+      "library_file_id": "libfile_fde3_f-5f972c50b7ac8191b53dfb40fe4f290a_3412496c49588191aff3a917ba3b8e29",
+      "version": "1.6",
+      "selection_status": "approved selection of unchanged v3.5.0 snapshot",
+      "role": "Independent non-binding economic perspectives and moved commercial context."
+    },
+    {
+      "logical_document_id": "FSP_Architecture_Archive",
+      "filename": "FSP_Architecture_Archive_v1_1.json",
+      "sha256": "15906d7f34310ff5dc0ecb48064dac4920f6c5b381960305404d5b31d84d8fa0",
+      "size_bytes": 144239,
+      "library_file_id": "libfile_fde3_f-1852b89fd2bc8191a7f24e05dc2e772a_3412496c49588191aff3a917ba3b8e29",
+      "version": "1.1",
+      "selection_status": "approved selection of unchanged v3.5.0 snapshot",
+      "role": "Dormant concepts, old studies and source-era history; non-normative."
+    }
+  ],
+  "package_resolution_policy": {
+    "rule": "Resolve logical document IDs to the exact eight approved selected files by filename, SHA-256 and byte length, then use RFC 6901 JSON Pointer. Prior candidates and old approved versions remain historical provenance.",
+    "independent_versioning": "Variant-specific working revisions may proceed independently, but do not silently supersede the frozen approved snapshots. Master review is required when shared references, requirements or interfaces change. Select and approve any subsequent release explicitly.",
+    "authority": {
+      "shared_core": "FSP_Master_Architecture",
+      "cassette_vehicle": "FSP_Cassette_Vehicle_Architecture",
+      "silo_vehicle": "FSP_Silo_Vehicle_Architecture",
+      "stationary_industrial_storage": "FSP_ISRU_Industrial_Architecture",
+      "industrial_evidence": "FSP_Industrial_Knowledge_Base",
+      "context_non_authoritative": [
+        "FSP_Development_Log",
+        "FSP_Space_Economy_Perspectives"
+      ],
+      "archive": "FSP_Architecture_Archive (non-normative historical material)",
+      "independent_orientation": "FSP_00_Purpose_Manifest (interpretive only; separate)",
+      "optional_ideas": "FSP_Idea_Bank (non-authoritative; separate; exclude from default assessment)"
+    },
+    "historical_input_boundary": "Earlier peer-variant, research, candidate and approval language in preserved files describes source-era context and underlying maturity. Current selection resolves through this approved Master and manifest. Development Log v1.6.21 records approval but is non-authoritative.",
+    "no_cyclic_hashes": "This manifest pins all eight approved files. Master pins selected companions; log names approved Master and manifest without hashes. Independent orientation and Idea Bank do not pin this manifest hash.",
+    "decision_boundary": "Approved conceptual documentation organization and variant gas-accounting scope correction only; no new numerical values, engineering validation, technical requirement, selected material, mission authorization or performance claim."
+  },
+  "documentary_review": {
+    "status": "Coordinated documentary candidate review and approved promotion-only review passed. No engineering validation.",
+    "source_candidate_review": {
+      "file": "FSP_JSON_Package_v3_5_1_Candidate_Documentary_Review.json",
+      "sha256": "0e28b3eacf263372ce593c50dd68af1c9b67c62dde9053ef43adec03df57f880",
+      "size_bytes": 14697,
+      "library_file_id": "libfile_fde3_f-fc244ac0f6c48191bf7bf877f9bbbe2c_3412496c49588191aff3a917ba3b8e29"
+    },
+    "final_review": {
+      "file": "FSP_JSON_Package_v3_5_1_Final_Documentary_Review.json",
+      "sha256": "6eb66ce3d8f22152b89b2343a2a7ed067693f8b89b7d67c74b715e6a8630d42f",
+      "size_bytes": 6795,
+      "library_file_id": "libfile_fde3_f-1c08980d56008191abc5796b09d1bde5_3412496c49588191aff3a917ba3b8e29"
+    },
+    "checks": {
+      "candidate_selected_documents": 8,
+      "approved_selected_documents": 8,
+      "unchanged_snapshot_count": 4,
+      "unchanged_snapshot_ids": [
+        "FSP_Architecture_Archive",
+        "FSP_Industrial_Knowledge_Base",
+        "FSP_Silo_Vehicle_Architecture",
+        "FSP_Space_Economy_Perspectives"
+      ],
+      "source_v3_5_0_hashes_verified": 8,
+      "typed_pointer_instances_checked": 111,
+      "local_pointer_instances_checked": 53,
+      "embedded_local_pointer_instances_checked": 1,
+      "unresolved_in_checked_scope": 0,
+      "active_reference_values_exactly_preserved": {
+        "STANDARD_DRY_T": 70,
+        "PROTOTYPE_DRY_T": 50,
+        "REFERENCE_PAYLOAD_T": 50,
+        "STANDARD_PELLETS_T": 400,
+        "FSP_ISP_S": 220,
+        "STANDARD_EMPTY_CASSETTE_KG": 250,
+        "STANDARD_TOWER_COUNT": 18,
+        "STANDARD_CASSETTE_CAPACITY_T": 4.6518,
+        "STANDARD_CASSETTE_COUNT": 90
+      },
+      "all_technical_content_preserved_from_approved_candidate": true,
+      "master_open_review_items_preserved": 26,
+      "relocation_idea_ids_verified": 13,
+      "idea_bank_entries_preserved": 23,
+      "previous_log_entries_preserved": 90,
+      "approval_log_entry": "FSP-DL-0091"
+    },
+    "limitations": [
+      "Documentary and JSON pointer validation only; no CAD, literature, flight trajectory, propulsion chemistry, safety qualification, complete mass or economics verification.",
+      "Historical log/archive source pointers are not resolved against current architecture; immutability and relevant migration provenance were checked separately. Explicit provenance paths are not treated as current references. Untyped prose outside recognized embedded local JSON pointers is not automatically audited.",
+      "This report checks promoted document content and pointers, not final archive bytes. The final manifest and ZIP are verified after construction. Purpose Manifest and Idea Bank remain independent and not in the eight-member package."
+    ]
+  },
+  "open_engineering_domains": [
+    "Approve whether core processing language is relaxed or remains inherited until experimental results.",
+    "Reconcile rack extraction and directional stack feed geometry without silently dropping Addendum C constraints.",
+    "Review unclosed structural, RCS, engine thermal and landing mass allocations; 50 t demonstrator and 70 t fleet are targets, not proven.",
+    "Confirm mission-specific assumptions, stage Isp and dry fraction, trajectory, finite-burn effects and reserve; no flight safety claim.",
+    "Review missing part 3 handoff against original discussion before declaring coverage exhaustive.",
+    "Confirm commercial and future modules remain hypotheses and do not silently alter earlier rights or governance.",
+    "Close the prototype dry-mass model, including RCS hardware, landing gear, thermal scope, spares and reserve; qualify actual cassette count and lightweight material.",
+    "Verify each reference configuration against actual trajectories and qualified performance; stable IDs do not imply feasibility.",
+    "Technical interfaces, actual capacity, gas demand, fault-accessible inventory and mission reserve remain open.",
+    "Reassess mass closure after external propulsion and revised structural layout.",
+    "Validate payload-integrated and underslung configurations, torsional stiffness, temporary states, plume clearance, robot access and landing geometry.",
+    "Reconcile detailed cassette/support and feeder packaging only after integrated CAD and engineering checks.",
+    "Reconcile 1.0 m nominal historical cell model, 1.02 m clear CAD cell, centerline and lower collar/rail fit; verify insertion and extraction.",
+    "Verify five-cell module access, 150 geometric positions versus 90 nominal loaded positions; reserve frames and any additional cassette support mass.",
+    "Qualify distributed RCS, dual-use inventory accounting, passive recovery and external attachment/landing clearances.",
+    "Review the single adaptive payload table against actual trajectory, structural and mass budgets; no route or rating inferred.",
+    "Confirm inclusion and scope of inherited LDEF evidence and industrial knowledge summary; no independent source audit in R2.",
+    "Close reference and prototype mass budgets separately; split gas consumables and resolve overlaps.",
+    "Validate new cassette working mass and revised tower load paths / positioning.",
+    "Review HBM independent and stacked candidate variants separately; do not promote illustrative CAD or Isp as validated performance.",
+    "Review open collaboration and IP boundaries before public release.",
+    "Reconcile independent variant full empty/dry mass at equal qualified usable inventory and payload; neither ledger is closed.",
+    "Review enlarged matrix, independent vehicle geometry and updated integrated CAD; current comparison is not CAD qualification.",
+    "Review silo load paths, shared-inventory fault access, refill and service interfaces, and independent storage and pellet availability qualification.",
+    "Assess local bulk storage, liners, industrial cassette interchange and polymer container qualification within ISRU."
+  ],
+  "additional_open_domains": [
+    "Independent validation of silo separate-material inventory and stationary storage compatibility remains open; no system qualification or mass closure.",
+    "Review source-era open questions in Master and vehicle/ISRU documents; no completed engineering gates inferred from candidate preparation."
+  ],
+  "next_actions": [
+    "Continue FSP-SILO primary development and FSP-CASSETTE active alternative within their independent review scopes.",
+    "Continue integrated silo layout, mass budget and qualification work; do not treat the 6 t cassette allowance as a silo allocation.",
+    "Maintain independent Idea Bank, Purpose Manifest, Development Log and CAD references; require explicit approval of future package changes."
+  ],
+  "independent_context_companions": [
+    {
+      "file": "FSP_00_Purpose_Manifest_v1_2.json",
+      "sha256": "b31869090224d18f0b92fc7c41ee73ef2ea1a5018eebbc8a46ca21347222fea6",
+      "size_bytes": 18854,
+      "library_file_id": "libfile_fde3_f-1ecf68489d94819195b77ba66fc8976a_3412496c49588191aff3a917ba3b8e29",
+      "role": "Independent read-first orientation for v3.5.1; not authoritative package member."
+    },
+    {
+      "file": "FSP_Idea_Bank_v1_6.json",
+      "sha256": "3f7834ad46fd260c1c053d27a7d59f75b87bcc6c496e03b8707cadf3cc2177df",
+      "size_bytes": 71640,
+      "library_file_id": "libfile_fde3_f-448c3382c40481919428fc11e9efd3ba_3412496c49588191aff3a917ba3b8e29",
+      "role": "Independent deferred idea register; explicitly excluded from default assessment and approved package archive. Consult only when relevant."
+    }
+  ],
+  "archive_contents": "Exactly eight approved selected documents plus this manifest. Review and independent companions are separate, referenced but not included."
+}

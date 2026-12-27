@@ -1,0 +1,220 @@
+{
+  "document_id": "FSP_00_Purpose_Manifest",
+  "version": "1.2",
+  "date": "2026-12-27",
+  "language": "en",
+  "concept_originator": "Øystein Glømmi",
+  "status": "Independent read-first orientation companion updated to reflect the approved v3.5.1 documentation package; no technical design change.",
+  "read_first": "Read this before evaluating the detailed FSP documents. It explains the problem the project is trying to solve, rather than prescribing a favorable conclusion. Assess the relevant current architecture; do not treat optional Idea Bank entries as design requirements, capabilities or dependencies.",
+  "assessment_scope_and_idea_bank": {
+    "baseline_assessment": "For a general, fresh or independent assessment, evaluate the current approved conceptual architecture and relevant active studies on their stated scope. Treat unqualified reference assumptions as assumptions. Do not use the Idea Bank as part of the default assessment merely because it was supplied in the same document set.",
+    "idea_bank": {
+      "logical_document_id": "FSP_Idea_Bank",
+      "role": "Optional, non-authoritative idea bank for deferred concepts and candidate alternatives. Not a recommendation list, development backlog, list of required technologies or evidence of current capability.",
+      "current_working_snapshot": "FSP_Idea_Bank_v1_6.json",
+      "snapshot_version": "1.6",
+      "snapshot_sha256": "3f7834ad46fd260c1c053d27a7d59f75b87bcc6c496e03b8707cadf3cc2177df",
+      "selection": "Use the latest originator-supplied version only when relevant, not as a frozen package member."
+    },
+    "consult_only_when": [
+      "The originator explicitly requests an idea, alternative, or comparison.",
+      "A specific design problem or new evidence matches the revisit conditions of a stored idea; identify the idea and consider it separately from the baseline.",
+      "An explicitly scoped architecture review includes deferred options."
+    ],
+    "activation": "Only the originator can authorize advancing an idea into an active study. Adoption into the reference architecture requires the normal owning-document review and explicit approval. Registration of an idea cannot change an existing approved architecture or active study.",
+    "independent_criticism": "The Idea Bank exclusion does not exclude independent criticism, externally supported evidence, genuine risks, feasibility analysis or comparison with credible alternatives. Do not move real technical problems into the Idea Bank merely because possible solutions are parked. A reviewer may identify a weakness without consulting the Idea Bank and may consider relevant external solutions independently.",
+    "migration_boundary": "Approved v3.5.1 completed the specified documentary separation of thirteen optional concepts into the independent Idea Bank. All genuine technical risks, qualification needs, current vehicle branches and industrial functions remain in scope. Historical documents and remaining non-binding future context do not create new requirements."
+  },
+  "purpose": {
+    "one_sentence": "FSP is an open conceptual industrial architecture intended to enable the establishment and progressive expansion of asteroid-based industry by combining dependable in-space logistics, potentially locally producible and storable propellant, modular industrial equipment, and robotically maintainable spacecraft.",
+    "central_question": "How can an initially Earth-supplied industrial presence develop into an increasingly self-sustaining network of extraction, processing, manufacturing, storage, maintenance and transport nodes beyond Earth?",
+    "role_of_the_spacecraft": "A spacecraft is both a transport asset and a potential industrial asset. It can deliver machinery, serve as a mobile workshop, support subsequent industrial operations, or remain at its destination as useful infrastructure where justified.",
+    "project_maturity": "A concept and research agenda designed to coordinate specialized engineering contributions. It is not a flight-qualified spacecraft, a finished propulsion system, a demonstrated propellant factory, or a complete business case."
+  },
+  "mission_scope": {
+    "primary": [
+      "Deliver industrial equipment and essential imports to suitably selected asteroids or other small bodies.",
+      "Establish local resource recovery, storage, servicing and progressively more capable production.",
+      "Transport equipment, feedstocks and finished products between industrial nodes."
+    ],
+    "secondary": [
+      "Lunar industrial logistics where mission-specific analyses support it.",
+      "Potential logistics infrastructure in the Mars system and elsewhere as the industrial network expands."
+    ],
+    "not_the_primary_objective": [
+      "Replace rockets that launch from Earth's surface.",
+      "Develop a single spacecraft for every leg of every mission.",
+      "Transport people to planetary surfaces or optimize passenger travel times.",
+      "Compete on maximum specific impulse or minimum initial launch mass alone.",
+      "Prove that one propellant technology must outperform all alternatives."
+    ],
+    "transport_boundary": "A mission may use conventional or alternative propulsion for Earth launch, orbital departure, capture or specialized landing legs. FSP propulsion need not accomplish every maneuver. Account for the mass, energy, cost and availability of those external stages; do not assume their work is free."
+  },
+  "industrial_development_logic": {
+    "early_phase": "Initial missions depend on Earth for vehicles, machinery, power infrastructure, consumables, spares and propellant where needed. Select destinations using both resource evidence and actual transport opportunities. Early installations may collect and store raw resources before local propellant production is established.",
+    "expansion_phase": "Add processing, production, storage, transport and maintenance capability in stages, as evidence and industrial capacity permit. Replenishment from local resources is a development objective, not a prerequisite that is assumed to be available on the first flight.",
+    "long_term_phase": "A network of industrial nodes may trade resources and specialized products, progressively reduce Earth-supplied mass, and support more capable spacecraft and infrastructure. Different locations need not manufacture every component.",
+    "one_way_delivery": "A one-way industrial establishment mission may be economically useful if the landed vehicle is employed as infrastructure. Reuse is preferred where justified, not an unconditional requirement that every initial vehicle return to Earth.",
+    "critical_dependency": "The economics and independence of the mature network depend on demonstrating suitable feedstocks, safe qualified production, energy supply, storage, transportation and repair. Do not use future local production to erase present-day deployment costs."
+  },
+  "design_philosophy": {
+    "objective": "Optimize delivered industrial capability and whole-lifecycle logistics subject to mission feasibility and safety, rather than optimizing an isolated engine or mass figure.",
+    "priorities": [
+      "Reliability, safe fault containment, repairability and predictable maintenance.",
+      "Long-duration storage and practical transfer of inventory between production sites, depots and spacecraft.",
+      "Robust and locally manufacturable solutions where qualified; prefer comparatively simple mechanisms when their lifecycle advantages outweigh performance penalties.",
+      "Standardized external interfaces, modular hardware and distributed industrial modules; suppliers may choose different internal designs.",
+      "Exploit low gravity, available time and flexible mission windows where useful, without assuming that inertia, loads, energy demand or orbital mechanics disappear.",
+      "Allow improved propulsion, lighter structures and alternative technologies as they mature. A deliberately conservative input is a study assumption, not a permanent limit."
+    ],
+    "propulsion_context": "The distinctive FSP research direction uses structured solid propellant inventory as a logistics and storage concept. Its possible advantages must be assessed alongside the challenges of material compatibility, safe handling, reliable propulsion, feed control, lifetime and local industrial production. No specific energetic formulation or production process is established by this manifest."
+  },
+  "current_architecture_context": {
+    "as_of": "Approved Master v3.5.1, dated 2026-12-27.",
+    "FSP_SILO": "Primary research direction: a bulk-silo spacecraft, with physically separate solid fuel and oxidizer inventory categories. Candidate implementation and complete mass ledger remain open.",
+    "FSP_CASSETTE": "Active alternative vehicle architecture; industrial cassettes may also retain value for materials handling and logistics even if bulk storage becomes the preferred flight configuration.",
+    "M_FSP": "Dormant research branch. Do not treat speculative future applications as current engineering requirements.",
+    "contextual_reference_case": {
+      "nominal_propellant_t": 400,
+      "vehicle_dry_mass_target_t": 70,
+      "reference_payload_t": 50,
+      "reference_isp_s": 220,
+      "interpretation": "These are reference study inputs, not validated achieved masses, operating performance, mission limits or requirements for every FSP configuration. 220 s is deliberately modest in the study context; it is not a demonstrated minimum, guaranteed value, target, or technological ceiling. Complete mass and performance validation are open."
+    }
+  },
+  "evaluation_guidance": {
+    "independent_review": "A critical assessment is welcome. Identify genuine physical, engineering, safety, industrial and economic weaknesses, including potentially fatal dependencies. Do not adjust findings merely to favor the concept.",
+    "comparison_boundary": [
+      "Compare systems undertaking equivalent missions with equivalent useful payload, safety, reserves and operational constraints.",
+      "Use complete system accounting: vehicles, propellant, external transport stages, equipment, power and thermal systems, storage, losses, servicing, spares, downtime, deployment and replacement.",
+      "Separate first establishment missions from mature recurring transport; distinguish imported inputs from genuinely available local inventory.",
+      "Compare against credible alternatives including chemical liquid propulsion, electric propulsion and hybrid architectures where relevant. A higher Isp is an advantage, but alone does not determine the complete industrial outcome.",
+      "Distinguish established industrial analogues, laboratory evidence and verified hardware from speculative space adaptations and unqualified concepts."
+    ],
+    "common_misinterpretations": [
+      {
+        "misreading": "FSP is trying to replace Earth launch systems or outperform a particular launch vehicle.",
+        "clarification": "FSP primarily addresses logistics and industrial establishment after Earth launch, using suitable external transport when beneficial."
+      },
+      {
+        "misreading": "A low reference Isp disproves FSP.",
+        "clarification": "Calculate mission-specific feasibility and test sensitivity to Isp; assess the full transport and industrial system. Insufficient delta-v for a specified mission is a valid finding, but not automatically a failure of every application."
+      },
+      {
+        "misreading": "The first installation must already support a fully closed industrial ecosystem.",
+        "clarification": "Deployment is progressive. Identify what must be imported at each phase and what capabilities must be demonstrated before expansion."
+      },
+      {
+        "misreading": "A ship must return to Earth, or it is wasted.",
+        "clarification": "Assess its remaining transport value and infrastructure value separately, accounting for their costs and limitations."
+      },
+      {
+        "misreading": "A historical mass allowance, CAD model or industrial analogy is a verified design.",
+        "clarification": "Treat study values as study values, concept geometry as concept geometry, and tested evidence within its actual scope."
+      },
+      {
+        "misreading": "FSP must be assessed as one fixed vehicle or one specific mission.",
+        "clarification": "The architecture includes distinct vehicle alternatives, adaptable payloads and a phased industrial network. Evaluate the relevant configuration and mission without assuming speculative variants are approved."
+      },
+      {
+        "misreading": "Every optional idea included among the FSP files is a recommended part of the current design or an additional technology that FSP must develop.",
+        "clarification": "The Idea Bank records potential ideas for later reconsideration, not current requirements. Review the current architecture and relevant active studies; examine optional ideas separately when relevant. Genuine risks and independent criticism remain in scope."
+      }
+    ],
+    "recommended_review_questions": [
+      "What specific industrial capability or mission is being evaluated, and what are the success criteria?",
+      "What does the current engineering and resource evidence actually support, and which claims require validation?",
+      "What assumptions dominate mass, delta-v, throughput, energy, reliability and cost?",
+      "What are the highest-consequence failure modes and the smallest useful demonstrations that could reduce uncertainty?",
+      "Which alternative architecture would perform better at the same complete mission and lifecycle boundary, and why?"
+    ],
+    "missing_context": "If only this manifest is supplied, do not infer detailed subsystem specifications or claim to have reviewed the full project. Ask for the relevant current architecture files when the answer depends on them."
+  },
+  "documentation": {
+    "role": "Read-first interpretive companion. This is not the JSON package manifest used for checksums, release selection or governance; it does not supersede the Master.",
+    "reading_order": [
+      {
+        "document": "FSP_00_Purpose_Manifest_v1_2.json",
+        "role": "Mission purpose, scope and evaluation framing."
+      },
+      {
+        "document": "FSP_Master_Architecture_v3_5_1.json",
+        "role": "Authoritative conceptual baseline and cross-domain definitions as of the date above."
+      },
+      {
+        "document": "FSP_JSON_Package_Manifest_v3_5_1.json",
+        "role": "Exact release and document version selection."
+      },
+      {
+        "document": "FSP_Silo_Vehicle_Architecture_v0_5.json",
+        "role": "Selected silo research direction and open vehicle studies."
+      },
+      {
+        "document": "FSP_ISRU_Industrial_Architecture_v1_4_2.json",
+        "role": "Industrial ecosystem and local resource utilization."
+      },
+      {
+        "document": "FSP_Development_Log_v1_6_21.json",
+        "role": "Frozen approval-event and development history snapshot selected in v3.5.1; consult only as relevant history, not default design authority."
+      }
+    ],
+    "authority_rule": "If newer approved documents are supplied, respect their version and stated scope. Distinguish approved conceptual definitions, provisional budgets, research proposals, historical decisions and demonstrated engineering evidence. Never silently promote a log proposal into the baseline. An Idea Bank entry is not an amendment to any approved or active owning document. Distinguish optional proposals from actual unresolved engineering risks.",
+    "update_policy": "Revise this orientation document only when purpose, scope, evaluation framing or relevant references change. Keep technical details in their owning documents.",
+    "source_basis": [
+      "FSP_Master_Architecture_v3_5_0.json: purpose, mission scope and performance philosophy",
+      "FSP_Silo_Vehicle_Architecture_v0_5.json: mission purpose and study status",
+      "Project discussion through 2026-12-27: industrial objectives, lifecycle reasoning, mission division and demand for a read-first AI orientation",
+      "FSP_Idea_Bank_v1_5.json: relevance-gated optional idea registry, including the 2026-12-27 registration pass.",
+      "Approved v3.5.1 package and FSP_Idea_Bank_v1_6.json: completed documentary relocation and reference alignment."
+    ],
+    "conditional_document_roles": [
+      {
+        "logical_document_id": "FSP_Cassette_Vehicle_Architecture",
+        "role": "Active alternative; consult for cassette-specific evaluation or comparison."
+      },
+      {
+        "logical_document_id": "FSP_Industrial_Knowledge_Base",
+        "role": "Relevant industrial competence and technology evidence, within its stated transfer limits."
+      },
+      {
+        "logical_document_id": "FSP_Space_Economy_Perspectives",
+        "role": "Non-binding economic and long-term industrial hypotheses; consult for the relevant economic question."
+      },
+      {
+        "logical_document_id": "FSP_Architecture_Archive",
+        "role": "Historical and dormant architecture context; no authority over current design."
+      },
+      {
+        "logical_document_id": "FSP_CAD_and_Layout_References",
+        "role": "Illustrative CAD and layout registry; not an engineering specification."
+      },
+      {
+        "logical_document_id": "FSP_Idea_Bank",
+        "role": "Deferred ideas only; outside normal reading order and default assessment. Use when a relevant issue warrants it or explicitly requested."
+      }
+    ]
+  },
+  "revision_provenance": {
+    "parent_file": "FSP_00_Purpose_Manifest_v1_1.json",
+    "parent_sha256": "b0e93f2f278f4ff66c3ca57f8cec8e2158142edb3b5621ecc59c884e6b4969df",
+    "parent_library_file_id": "libfile_fde3_f-e80876d35c288191853ec328ced1227f_3412496c49588191aff3a917ba3b8e29",
+    "change_scope": "Administrative alignment with v3.5.1 approved package and completed Idea Bank relocation. Purpose and evaluation framing unchanged."
+  },
+  "change_history": [
+    {
+      "version": "1.0",
+      "date": "2026-12-27",
+      "description": "Original independent purpose and assessment orientation."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-27",
+      "description": "Added explicit default Idea Bank exclusion, relevance and activation rules, preservation of independent criticism, and conditional document roles. No technical content, active study or approved package changed."
+    },
+    {
+      "version": "1.2",
+      "date": "2026-12-27",
+      "description": "Updated references to approved Master v3.5.1, selected ISRU and Development Log, and independent Idea Bank v1.6; migration completed. No change to mission purpose, design philosophy or numerical assumptions."
+    }
+  ]
+}
