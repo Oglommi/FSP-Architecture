@@ -1,0 +1,1643 @@
+{
+  "metadata": {
+    "document_id": "FSP_Idea_Bank",
+    "version": "1.9",
+    "date": "2026-12-28",
+    "language": "en",
+    "concept_originator": "Øystein Glømmi",
+    "status": "Independent optional idea register v1.9; originator authorized updating hydrogen findings and registering FSP-SUG-0025 and FSP-SUG-0026. Compatible with approved v3.5.2; not a core package member. No idea activated.",
+    "purpose": "Preserve optional ideas, unselected alternatives and findings for possible future use. This is not a list of recommendations, required improvements, active design tasks, dependencies or current capabilities.",
+    "current_reference": "FSP_Master_Architecture_v3_5_2.json",
+    "scope": "Add methane matrix and cooperative module-handling ideas as parked FSP-SUG-0025 and FSP-SUG-0026; append engine heritage and dormancy findings to FSP-SUG-0024. Previous twenty-three entries unchanged; all earlier statuses preserved.",
+    "revision_provenance": {
+      "parent_file": "FSP_Idea_Bank_v1_8.json",
+      "parent_sha256": "b9ff4eff0bfef1b356aa1df5ee4e506a1f854eebbbce104901796cde58870a81",
+      "authorization": "Concept-originator request on 2026-12-28: “Ok vi oppdaterer idebanken.”",
+      "scope": "Independent Idea Bank update only; no package promotion or engineering validation."
+    },
+    "title": "FSP Idea Bank — deferred and optional ideas",
+    "previous_document_id": "FSP_Suggestions",
+    "last_updated": "2026-12-28"
+  },
+  "reader_guidance": {
+    "role": "Optional idea bank, not a specification, recommendation list, development backlog or evaluation checklist.",
+    "default_use": "For a general or fresh assessment of FSP, use the purpose manifest, current approved architecture and relevant active study documents. Do not consult or incorporate idea-bank entries merely because this file is included in the documentation supplied to you.",
+    "when_relevant": "Consult an individual idea only for an explicitly requested alternative or a specific question matching its revisit conditions. Identify it as optional and separate from the selected architecture.",
+    "authority": "An entry cannot amend an approved reference, establish a requirement, close a risk or imply demonstrated system performance. Any adopted change belongs in its authoritative architecture document through the normal approval process.",
+    "criticism": "Evaluate actual risks and shortcomings of the selected design independently. Excluding the idea bank does not exclude genuine risks, relevant evidence or critical engineering assessment.",
+    "continuity": "Legacy FSP-SUG identifiers and existing JSON entry keys are intentionally retained to preserve traceability and compatibility."
+  },
+  "review_policy": {
+    "default": "Assess the current approved conceptual architecture and relevant active studies without consulting or incorporating idea-bank entries as a default. Inclusion of this file in a document set is not authorization to evaluate its entries as part of FSP.",
+    "when_to_consult": [
+      "The originator explicitly requests a suggestion, alternative or comparison.",
+      "A specific problem, new evidence or design decision matches an entry's revisit conditions.",
+      "A scheduled or requested architecture review specifically considers deferred alternatives."
+    ],
+    "how_to_consult": "Identify the relevant suggestion by ID. Explain why it is relevant, distinguish it from the active reference, and compare it on equivalent system boundaries. Do not assume its advantages or implementation are demonstrated.",
+    "not_a_restriction_on_criticism": "The exclusion is about unselected proposals, not about evidence, risks or independent criticism. Reviewers may identify genuine weaknesses of the current architecture even if a related suggestion is parked here.",
+    "activation": "Only the concept originator can authorize advancing a suggestion into an active study or candidate architecture. Relevance alone does not change its status. Incorporate technical changes only through the owning document and normal approval procedure.",
+    "document_relationships": {
+      "purpose_manifest": "FSP_00_Purpose_Manifest (latest originator-approved version) explains project intent.",
+      "master": "Defines the approved common conceptual architecture.",
+      "development_log": "Records development decisions, research progress, technical discussions and governance history. The idea bank may point to it; it does not replace or silently remove earlier entries.",
+      "architecture_archive": "Retains historically developed dormant or retired architectures and superseded reference material. The Idea Bank instead holds potential future alternatives not selected for active development.",
+      "package_manifest": "Controls exact frozen release contents. This Idea Bank remains outside the approved v3.5.2 package."
+    },
+    "status_definitions": {
+      "parked": "Preserved for reconsideration; do not include in a baseline assessment.",
+      "available_for_review": "An optional idea may be examined when a specific related problem arises; still not active, required or approved.",
+      "activated_for_study": "Explicitly authorized for a scoped study; not automatically an adopted design.",
+      "incorporated": "Checked and recorded in an identified owning architecture revision following applicable approval.",
+      "closed": "Withdrawn, rejected, or superseded, retained only for traceability."
+    },
+    "update_rules": [
+      "Assign a stable unique ID to each suggestion and record its origin, scope, purpose, uncertainty and revisit conditions.",
+      "Keep new ideas parked by default unless the originator explicitly selects another status.",
+      "Do not duplicate detailed technical specifications from the authoritative documents. Keep references to any separate study.",
+      "Record status transitions and their authorization. Keep earlier suggestions and version snapshots for traceability.",
+      "A new idea needs only the fields in new_entry_template. Add detail when the idea becomes relevant.",
+      "Record what has been learned in findings_so_far, including negative results. Label rough estimates and state their assumptions.",
+      "Keep closed ideas with the reason for closing, so they can be reopened if the assumptions change."
+    ],
+    "document_roles_in_short": {
+      "master": "What is FSP now?",
+      "development_log": "What happened, and why?",
+      "architecture_archive": "What did we move away from?",
+      "idea_bank": "What ideas might be worth revisiting in the future?"
+    },
+    "risk_routing": "Do not park genuine risks or weaknesses here. Record the problem in the Master or Development Log through the normal procedure; record only possible solutions here. Example: possible nitrogen scarcity is a risk; CO2 as a substitute is a suggestion."
+  },
+  "baseline_guardrail": {
+    "reference_as_of": "2026-12-27",
+    "selected_vehicle": "FSP-SILO v0.5",
+    "reference_storage_topology": "Six corner groups, each with two separately contained solid inventory categories; twelve vessels in total.",
+    "originator_decision": "Keep the twelve-vessel reference for now. Too many material-dependent factors remain unknown to specialize the storage topology further.",
+    "continued_study": "Retain bulk bag refill as part of the existing study direction; preserve individually unfinalized vessel sizes. No replacement liner, increased cell count, new capacity, material selection, or changed allocation is adopted through this register.",
+    "mass_boundary": "The existing provisional 12 t aggregate silo-pair allocation remains unchanged; full system mass remains open."
+  },
+  "new_entry_template": {
+    "id": "FSP-SUG-XXXX",
+    "date_added": "YYYY-MM-DD",
+    "title": "",
+    "domain": "",
+    "status": "parked",
+    "origin": {
+      "source": ""
+    },
+    "summary": "One or two sentences.",
+    "potential_value": [],
+    "revisit_when": [],
+    "findings_so_far": [],
+    "activation_record": null
+  },
+  "suggestions": [
+    {
+      "id": "FSP-SUG-0001",
+      "date_added": "2026-12-27",
+      "title": "Replaceable single-cell flexible liner storage",
+      "domain": "FSP-SILO",
+      "status": "parked",
+      "origin": {
+        "source": "Originator-supplied FSP-SILO-LINER-STUDY v0.1 JSON, 2026-12-27; discussion and explicit choice to retain twelve vessels for now.",
+        "source_concept_id": "FSP-SILO-LINER-STUDY"
+      },
+      "summary": "Investigate smaller individually isolatable, robot-serviceable flexible inventory liners occupying standard matrix cells instead of the two large vessels in each corner group. Preserve the ability to top up, and replace a liner only when justified.",
+      "configuration_study_references": {
+        "preferred_positions_per_corner": 6,
+        "preferred_total_positions": 36,
+        "compact_positions_per_corner": 4,
+        "compact_total_positions": 24,
+        "status": "Historical proposal values only; neither layout selected. The original study used hypothetical material properties and an example mass split, not a selected propellant."
+      },
+      "potential_value": [
+        "Smaller independently recoverable inventory units",
+        "Improved flexibility when vessel allocation or usable volume requirements change",
+        "Possible reduction in permanent container mass"
+      ],
+      "unresolved_tradeoffs": [
+        "Complete hardware count and mass",
+        "Usable volume, insertion clearance and robotic service access",
+        "Containment, material compatibility, wear, retention and failure isolation",
+        "Matrix load transfer and any added structural hardware"
+      ],
+      "revisit_when": [
+        "Material properties and inventory requirements are better established.",
+        "A comparison identifies a substantive redundancy, serviceability or allocation limitation in the twelve-vessel architecture.",
+        "The originator requests a complete storage-topology trade study."
+      ],
+      "findings_so_far": [],
+      "boundary": "No new layout or mass target adopted; do not attribute these unverified benefits to the current twelve-vessel reference.",
+      "activation_record": null
+    },
+    {
+      "id": "FSP-SUG-0002",
+      "date_added": "2026-12-27",
+      "title": "Replaceable internal liner in the existing large silos",
+      "domain": "FSP-SILO",
+      "status": "available_for_review",
+      "origin": {
+        "source": "Originator favored the replaceable internal sock principle while retaining bag-based replenishment; discussion on 2026-12-27."
+      },
+      "summary": "Study a replaceable internal material-contact liner within a permanent large silo, without changing the selected number of vessels. Treat routine replenishment from separate transport bags and periodic maintenance replacement of the internal liner as distinct functions.",
+      "potential_value": [
+        "Serviceable material-contact surface",
+        "Possible simpler inspection and replacement after wear or contamination",
+        "Retention of bulk replenishment and existing corner-module topology"
+      ],
+      "unresolved_tradeoffs": [
+        "Compatibility with separately stored materials",
+        "Mechanical retention, wear, contamination control, and recoverability",
+        "Complete installed mass, accessibility and replacement burden"
+      ],
+      "revisit_when": [
+        "The storage material and environmental requirements are sufficiently known.",
+        "A silo lifetime or maintenance study shows a potential benefit from replaceable internal surfaces.",
+        "The originator requests further internal storage studies."
+      ],
+      "findings_so_far": [],
+      "boundary": "This specific liner solution is not selected or qualified. Existing bulk-refill study direction remains unchanged. No material choice, operating procedure or construction detail prescribed.",
+      "activation_record": null
+    },
+    {
+      "id": "FSP-SUG-0003",
+      "date_added": "2026-12-27",
+      "title": "Alternative vessel-size or allocation flexibility",
+      "domain": "FSP-SILO",
+      "status": "parked",
+      "origin": {
+        "source": "Discussion of varying fuel/oxidizer inventory requirements and the risk of locking permanent silo sizes to one unknown material ratio."
+      },
+      "summary": "In a later storage architecture trade, compare different vessel-size allocations or more modular storage configurations for qualified material combinations. Avoid designing the reference for a single speculative inventory ratio.",
+      "potential_value": [
+        "Adaptable volume allocation across mission requirements",
+        "Potential compatibility with different locally available, qualified material systems"
+      ],
+      "unresolved_tradeoffs": [
+        "Volume requirements depend on actual bulk densities, allowable handling and usable fill rather than mass ratio alone",
+        "Additional interfaces and segregation requirements",
+        "Possible penalties in complete mass, serviceability and reliability"
+      ],
+      "revisit_when": [
+        "Qualified material and inventory requirements establish a significant capacity mismatch.",
+        "A specific mission requires a different storage allocation.",
+        "The originator authorizes comparison with the current topology."
+      ],
+      "findings_so_far": [],
+      "boundary": "No fixed size ratio, material combination, number of vessels or operational setting adopted. Individual vessel dimensions remain open in the current study.",
+      "activation_record": null
+    },
+    {
+      "id": "FSP-SUG-0004",
+      "date_added": "2026-12-27",
+      "title": "Water-vapor reaction control as an alternative under nitrogen scarcity",
+      "domain": "Spacecraft RCS and ISRU logistics",
+      "status": "parked",
+      "origin": {
+        "source": "Originator proposal in conversation on 2026-12-27: consider steam or water-vapor RCS if nitrogen becomes a critical scarce industrial resource."
+      },
+      "summary": "Evaluate a separate water-based electrothermal reaction-control system for qualified spacecraft applications where recovered water is available and nitrogen is scarce or strategically more valuable. Water is the working fluid, not a chemical fuel mixture. Store and handle water in an appropriate phase and generate vapor for propulsion; no specific architecture or operating conditions selected.",
+      "potential_value": [
+        "Reduce demand for nitrogen used by attitude control and small translation maneuvers.",
+        "Potentially use locally recovered water rather than importing dedicated RCS consumables.",
+        "Provide potential resource flexibility for different industrial sites and reuse suitable waste heat if available and qualified."
+      ],
+      "external_evidence": [
+        {
+          "source": "NASA, CubeSats Dance: One Water-Powered NASA Spacecraft Commands Another in Orbit (2019-08-02)",
+          "url": "https://www.nasa.gov/image-article/cubesats-dance-one-water-powered-nasa-spacecraft-commands-another-orbit/",
+          "finding": "NASA demonstrated a coordinated orbital maneuver using spacecraft that converted water into steam.",
+          "boundary": "Small-spacecraft demonstration; not qualification for the FSP vehicle."
+        },
+        {
+          "source": "Moriai et al., A water resistojet propulsion system on a 6U CubeSat EQUULEUS: Demonstration of reaction control in deep space, Acta Astronautica (2025)",
+          "doi": "10.1016/j.actaastro.2024.11.037",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0094576524006921",
+          "finding": "Demonstrated effective reaction-control operation and angular-momentum management using a water-fueled resistojet in deep space. Estimated in-orbit specific impulse of the reaction-control thrusters was about 78 s.",
+          "boundary": "Evidence for the technology principle at CubeSat scale; no heavy-spacecraft response, reliability or scaling conclusion."
+        },
+        {
+          "source": "On-orbit Performance Evaluation of AQUARIUS: a Water Resistojet Propulsion System during Initial Flight Operation of a 6U CubeSat EQUULEUS (2024)",
+          "doi": "10.2322/tjsass.67.274",
+          "url": "https://www.jstage.jst.go.jp/article/tjsass/67/5/67_T-23-55/_article/-char/en",
+          "finding": "Reported flight-specific impulse of 91 s in the measured transfer operations; the thermal design made use of heat from the surrounding spacecraft. Time-averaged thrust was about 6 mN at under 14 W.",
+          "boundary": "Flight benchmark, not a sizing or performance assumption adopted for FSP RCS."
+        }
+      ],
+      "unresolved_tradeoffs": [
+        "Whole-system mass, energy and thermal demand; vapor generation and startup response versus cold-gas alternatives.",
+        "Water purity, phase management, freeze/thaw behavior, durability and low-gravity liquid handling.",
+        "Required impulse, maneuver response, duty cycle, lifetime, backup capability and scalability for the FSP matrix spacecraft.",
+        "Water-vapor plume deposition or condensation on cold surfaces, sensors, rails, and materials.",
+        "Opportunity cost of water consumption relative to alternative local industrial uses.",
+        "Plume and frost constraints near asteroids, depots and robots; assess cold-gas-only proximity operations.",
+        "Standby heat loss and warm-up time; hot-vapor operation may be unsuitable for on-demand attitude control."
+      ],
+      "revisit_when": [
+        "Nitrogen import or production constraints materially affect attitude-control logistics.",
+        "A target site provides an evidence-supported water resource and the supply chain favors water-based working fluid.",
+        "An authorized RCS trade study compares water-based, nitrogen and other credible alternatives at equivalent mission boundaries."
+      ],
+      "findings_so_far": [
+        {
+          "finding": "Specific impulse depends strongly on vapor temperature. Small flight units measured about 78-91 s; about 180 s is an unconfirmed estimate for steam near 800 C.",
+          "consequence": "Treat 78-91 s as small-scale measurements and 180 s as a target to be confirmed.",
+          "basis": "Cited flight papers for the measured values; the 180 s value is a rough estimate."
+        },
+        {
+          "finding": "Heating water from room temperature to steam at 800 C takes about 4.1 MJ/kg (1.15 kWh/kg). For 1 m/s on an assumed 520 t fully loaded ship: about 295 kg water and 340 kWh, versus about 760 kg cold nitrogen at an assumed 70 s. Continuous 100 N needs about 230 kW.",
+          "consequence": "Electrical demand is the main weakness. The discussed 96 kWh usable battery capacity covers only small corrections.",
+          "basis": "Rough concept-level arithmetic, 2026-12-27; before losses, not verified by a specialist and not a sizing basis."
+        },
+        {
+          "finding": "Thermal radiation rises with the fourth power of absolute temperature: about 75 kW/m2 for an ideal black surface at 800 C. Multilayer shielding can reduce this greatly, but supports, feed lines and the open nozzle remain heat paths.",
+          "consequence": "Keep water cool in an insulated tank and heat it only in a small shielded heater. Do not store steam at 800 C. Insulation does not remove the energy needed to make vapor.",
+          "basis": "Rough concept-level arithmetic, 2026-12-27; before losses, not verified by a specialist and not a sizing basis."
+        },
+        {
+          "finding": "Overall assessment to date: more credible for planned, longer maneuvers with ample power than for fast on-demand attitude control.",
+          "consequence": "Remain parked.",
+          "basis": "Discussion judgment, 2026-12-27; not a trade-study result."
+        }
+      ],
+      "boundary": "Independent deferred RCS alternative only. Nitrogen cold gas is the current study assumption (FSP-DL-0077, status proposed); the Master leaves RCS gas selection open. This entry changes neither, does not imply water can substitute for any separate feed or pressurization gas, and does not change the current propulsion, storage or mass budgets. No design, component rating, cycle condition or mission readiness claimed. Qualified specialist assessment remains necessary.",
+      "activation_record": null
+    },
+    {
+      "id": "FSP-SUG-0005",
+      "date_added": "2026-12-27",
+      "title": "Carbon dioxide reaction control, mild or heated",
+      "domain": "Spacecraft RCS and ISRU logistics",
+      "status": "parked",
+      "origin": {
+        "source": "Originator proposal and discussion on 2026-12-27: investigate heated CO2 RCS as an alternative where nitrogen is scarce, using the previously discussed six independent corner modules. Extended the same day to include mildly warmed, nearly cold CO2."
+      },
+      "summary": "Evaluate CO2 as a non-combusting working fluid for reaction control, particularly when locally recovered CO2 is available as an industrial resource or byproduct. Consider two variants: mildly warmed, nearly cold CO2 gas, and strongly heated electrothermal CO2. Compare with the nitrogen study assumption and the deferred water-vapor alternative FSP-SUG-0004.",
+      "configuration_study": {
+        "proposed_module_count": 6,
+        "placement": "One independent, robot-replaceable study module at each spacecraft corner.",
+        "module_concept": "Local CO2 storage, gas conditioning and electrical heating, valves and reaction-control thrusters. Shared spacecraft electrical power and control interfaces; avoid ship-wide working-fluid plumbing.",
+        "commonality": "Investigate common mounting, service, power and control interfaces for nitrogen and CO2 modules. Bottles, valves and conditioning hardware may differ; do not assume identical internal hardware.",
+        "status": "The six-module arrangement is an existing study direction and is not parked by this entry. Only the use of CO2 is the suggestion here.",
+        "existing_references": [
+          "FSP_Master_Architecture: distributed_rcs (preferred study direction, sizing open)",
+          "FSP-DL-0077: six RCS modules (proposed)"
+        ]
+      },
+      "potential_value": [
+        "Reduce nitrogen demand for attitude control where nitrogen is scarce or has higher-value industrial uses.",
+        "Potentially use locally recovered CO2 rather than imported RCS consumables.",
+        "CO2 sublimation requires less energy per unit mass than water-ice sublimation under comparable phase-change accounting, but complete heating and storage energy demand must be assessed separately.",
+        "Independent corner modules may simplify service, containment and isolation, while avoiding distributed working-fluid lines."
+      ],
+      "external_evidence": [
+        {
+          "source": "Morren, Whalen and Sovey, Performance and endurance tests of a laboratory model multipropellant resistojet, Journal of Propulsion and Power (1990), NASA NTRS 19900034165",
+          "url": "https://ntrs.nasa.gov/citations/19900034165",
+          "finding": "A laboratory multipropellant resistojet underwent a 2,000-hour endurance test and 2,400 thermal cycles using CO2 as propellant.",
+          "boundary": "Ground endurance evidence for the resistojet principle; does not demonstrate flight readiness, FSP-scale thrust or suitability of the proposed module."
+        },
+        {
+          "source": "NASA, Preliminary performance characterizations of an engineering model multipropellant resistojet for space station application (1987), NASA NTRS 19870014388",
+          "url": "https://ntrs.nasa.gov/citations/19870014388",
+          "finding": "Engineering-model performance was characterized on multiple working fluids including carbon dioxide, water vapor and nitrogen. Reported specific impulse ranged from 93 to 385 s and thrust from 109 to 355 mN across all fluids and settings.",
+          "boundary": "Supports investigating propellant flexibility; does not establish common storage hardware or performance at FSP scale."
+        },
+        {
+          "source": "NIST Chemistry WebBook, Carbon dioxide, phase-change data",
+          "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C124389&Mask=24",
+          "finding": "Published CO2 phase-change thermodynamic data provide a basis for later comparisons of storage and conditioning energy.",
+          "boundary": "Material-property reference, not a complete RCS system analysis."
+        }
+      ],
+      "unresolved_tradeoffs": [
+        "CO2 storage phase, pressure containment, thermal control during dormancy, long-term inventory retention and reliable wake-up.",
+        "CO2 has a higher molecular mass than water or nitrogen, which generally penalizes ideal exhaust velocity at equal gas temperature; assess actual system impulse and propellant consumption.",
+        "Complete installed mass, electrical and thermal demand, response time, duty cycle, redundancy and spacecraft control authority.",
+        "Phase changes, freezing or blockage during expansion, plume effects and material compatibility.",
+        "Local CO2 availability, purification cost and competing industrial demand; do not assume that all asteroids provide an economical CO2 supply.",
+        "Compare six independent modules with centralized alternatives, including shared power and control failure modes.",
+        "Compare mild and heated variants separately; storage pressure varies with temperature, and insufficient warming may form dry ice in valves or nozzles.",
+        "Whether a small gas buffer can provide fast response without continuous heating."
+      ],
+      "revisit_when": [
+        "Nitrogen availability or import costs become a material constraint on RCS logistics.",
+        "A target site provides recoverable CO2 or a credible CO2-bearing industrial byproduct.",
+        "An authorized RCS trade study compares nitrogen, water vapor, and mild and heated CO2 at equivalent mission and system boundaries."
+      ],
+      "findings_so_far": [
+        {
+          "finding": "For 1 m/s on an assumed 520 t fully loaded ship, mild CO2 at an assumed 60 s needs about 880 kg and 50-75 kWh, versus about 760 kg cold nitrogen with near-zero heating.",
+          "consequence": "Mild CO2 is the leading substitute to examine if nitrogen is scarce: somewhat more gas, but far less electrical demand than 800 C steam.",
+          "basis": "Rough concept-level arithmetic, 2026-12-27; before losses, not verified by a specialist and not a sizing basis. Assumes stored liquid CO2 and 0.2-0.3 MJ/kg conditioning energy."
+        },
+        {
+          "finding": "At an assumed 0.24 wt% nitrogen (Bennu samples) and 50 % recovery, 1 t of nitrogen requires about 830 t of rock.",
+          "consequence": "High if mined only for RCS, but nitrogen may be a byproduct of propellant feedstock processing. A nitrogen-based oxidizer would dominate nitrogen demand over RCS.",
+          "basis": "Rough concept-level arithmetic, 2026-12-27; before losses, not verified by a specialist and not a sizing basis. Sample composition does not represent every asteroid."
+        },
+        {
+          "finding": "RCS gas demand can also be reduced by momentum devices for attitude control and by the separate pulse motors for larger maneuvers.",
+          "consequence": "Establish demand before selecting a working fluid.",
+          "basis": "Discussion judgment, 2026-12-27; not a trade-study result."
+        }
+      ],
+      "boundary": "Deferred RCS alternative only. Nitrogen cold gas is the current study assumption (FSP-DL-0077, status proposed); the Master leaves RCS gas selection open. This entry changes neither. No extension to main propulsion, feed gas or pressurization functions is assumed. No component sizing, performance target, mass allocation or operating settings adopted.",
+      "activation_record": null,
+      "previous_title": "Heated carbon dioxide reaction control and locally replaceable RCS modules"
+    },
+    {
+      "id": "FSP-SUG-0006",
+      "date_added": "2026-12-27",
+      "title": "Free-moving service robots",
+      "domain": "Robotics and maintenance",
+      "status": "parked",
+      "origin": {
+        "source": "Document review and originator-authorized initial update of the Idea Bank, 2026-12-27; registration only.",
+        "references": [
+          {
+            "file": "FSP_Master_Architecture_v3_5_0.json",
+            "section_pointer": "/domain_modules/future_development/options/0",
+            "scope": "Free-moving robots only; signaling recorded separately."
+          }
+        ]
+      },
+      "summary": "Investigate free-moving or independently mobile service robots for locations that are difficult to reach with the reference rail-mounted arms.",
+      "potential_value": [
+        "Access beyond fixed service paths",
+        "Potential additional service capability"
+      ],
+      "revisit_when": [
+        "A demonstrated access limitation cannot be met economically by current arms and tools."
+      ],
+      "findings_so_far": [],
+      "boundary": "Current rail and maintenance-station architecture remains active; no free-moving robot is required or qualified.",
+      "source_disposition": {
+        "registration": "Registered and documentary relocation approved in v3.5.1; original source bytes remain historical and unchanged.",
+        "proposed_cleanup_priority": "high",
+        "next_step": "No active development implied. Consult only if revisit criteria are met or the originator requests it.",
+        "approved_destination_context": {
+          "file": "FSP_Master_Architecture_v3_5_1.json",
+          "sha256": "f8a2abd8d3a72f65b911fcdfb9ba72cdbb364318ca336d8a20fb867506fe296a",
+          "size_bytes": 178393
+        }
+      },
+      "activation_record": null
+    },
+    {
+      "id": "FSP-SUG-0007",
+      "date_added": "2026-12-27",
+      "title": "Structure-borne low-rate backup communication",
+      "domain": "Robotics and communications",
+      "status": "parked",
+      "origin": {
+        "source": "Document review and originator-authorized initial update of the Idea Bank, 2026-12-27; registration only.",
+        "references": [
+          {
+            "file": "FSP_Master_Architecture_v3_5_0.json",
+            "section_pointer": "/domain_modules/future_development/options/0",
+            "scope": "Independent low-rate signaling only."
+          },
+          {
+            "file": "FSP_Master_Architecture_v3_5_0.json",
+            "section_pointer": "/domain_modules/robotics_and_maintenance/independent_communication"
+          }
+        ]
+      },
+      "summary": "Investigate a low-bandwidth independent communications path through conductive structure, rails or structure-borne acoustic signals.",
+      "potential_value": [
+        "Potential communications diversity"
+      ],
+      "revisit_when": [
+        "An interface or electromagnetic compatibility trade identifies a need for an independent backup path."
+      ],
+      "findings_so_far": [],
+      "boundary": "Reliable independent communication and verified fault recovery remain active system concerns; no safety-critical dependence on unqualified signaling.",
+      "source_disposition": {
+        "registration": "Registered and documentary relocation approved in v3.5.1; original source bytes remain historical and unchanged.",
+        "proposed_cleanup_priority": "high",
+        "next_step": "No active development implied. Consult only if revisit criteria are met or the originator requests it.",
+        "approved_destination_context": {
+          "file": "FSP_Master_Architecture_v3_5_1.json",
+          "sha256": "f8a2abd8d3a72f65b911fcdfb9ba72cdbb364318ca336d8a20fb867506fe296a",
+          "size_bytes": 178393
+        }
+      },
+      "activation_record": null
+    },
+    {
+      "id": "FSP-SUG-0008",
+      "date_added": "2026-12-27",
+      "title": "Exhaust recovery at mature lunar terminals",
+      "domain": "Industrial infrastructure",
+      "status": "parked",
+      "origin": {
+        "source": "Document review and originator-authorized initial update of the Idea Bank, 2026-12-27; registration only.",
+        "references": [
+          {
+            "file": "FSP_Master_Architecture_v3_5_0.json",
+            "section_pointer": "/domain_modules/future_development/options/1"
+          }
+        ]
+      },
+      "summary": "Investigate whether exhaust recovery at a mature lunar terminal can offer useful resource, economic or contamination-control benefits.",
+      "potential_value": [
+        "Potential resource recovery",
+        "Possible environmental benefit"
+      ],
+      "revisit_when": [
+        "A mature terminal has sufficient activity and a site-specific comparison justifies recovery."
+      ],
+      "findings_so_far": [],
+      "boundary": "No exhaust-recovery installation is required for initial missions; retain environmental and contamination-control responsibilities.",
+      "source_disposition": {
+        "registration": "Registered and documentary relocation approved in v3.5.1; original source bytes remain historical and unchanged.",
+        "proposed_cleanup_priority": "high",
+        "next_step": "No active development implied. Consult only if revisit criteria are met or the originator requests it.",
+        "approved_destination_context": {
+          "file": "FSP_Master_Architecture_v3_5_1.json",
+          "sha256": "f8a2abd8d3a72f65b911fcdfb9ba72cdbb364318ca336d8a20fb867506fe296a",
+          "size_bytes": 178393
+        }
+      },
+      "activation_record": null
+    },
+    {
+      "id": "FSP-SUG-0009",
+      "date_added": "2026-12-27",
+      "title": "Hybrid chemical and electric spacecraft propulsion",
+      "domain": "Future propulsion",
+      "status": "parked",
+      "origin": {
+        "source": "Document review and originator-authorized initial update of the Idea Bank, 2026-12-27; registration only.",
+        "references": [
+          {
+            "file": "FSP_Master_Architecture_v3_5_0.json",
+            "section_pointer": "/domain_modules/future_development/options/6"
+          }
+        ]
+      },
+      "summary": "Consider a later spacecraft variant combining chemical and electric propulsion with independently qualified modular propulsion sections.",
+      "potential_value": [
+        "Potential flexibility for low-thrust or distant missions"
+      ],
+      "revisit_when": [
+        "Qualified power, heat rejection, propulsion and mission analyses make a hybrid variant useful."
+      ],
+      "findings_so_far": [],
+      "boundary": "No change to the reference propulsion architecture or Isp; no specific split or equipment selected.",
+      "source_disposition": {
+        "registration": "Registered and documentary relocation approved in v3.5.1; original source bytes remain historical and unchanged.",
+        "proposed_cleanup_priority": "high",
+        "next_step": "No active development implied. Consult only if revisit criteria are met or the originator requests it.",
+        "approved_destination_context": {
+          "file": "FSP_Master_Architecture_v3_5_1.json",
+          "sha256": "f8a2abd8d3a72f65b911fcdfb9ba72cdbb364318ca336d8a20fb867506fe296a",
+          "size_bytes": 178393
+        }
+      },
+      "activation_record": null
+    },
+    {
+      "id": "FSP-SUG-0010",
+      "date_added": "2026-12-27",
+      "title": "Storable liquid propulsion as secondary spacecraft fallback",
+      "domain": "Alternative propulsion",
+      "status": "parked",
+      "origin": {
+        "source": "Document review and originator-authorized initial update of the Idea Bank, 2026-12-27; registration only.",
+        "references": [
+          {
+            "file": "FSP_Master_Architecture_v3_5_0.json",
+            "section_pointer": "/domain_modules/future_development/secondary_storable_liquid_fallback_reference"
+          },
+          {
+            "file": "FSP_Development_Log_v1_6_19.json",
+            "section_pointer": "/entries/59/alternative_propulsion_architecture",
+            "log_entry_id": "FSP-DL-0060"
+          }
+        ]
+      },
+      "summary": "Preserve an optional path to reuse the modular spacecraft concept with independently qualified storable liquid propulsion if pellet propulsion proves unsuitable for a specific application or infeasible.",
+      "potential_value": [
+        "Preserve useful modular logistics principles if primary propulsion research fails"
+      ],
+      "revisit_when": [
+        "Evidence materially undermines pellet propulsion feasibility or economics, or the originator authorizes an alternative study."
+      ],
+      "findings_so_far": [],
+      "boundary": "Not an active parallel program or a replacement of the FSP baseline; not the HBM external departure candidate, which remains a separate active study.",
+      "source_disposition": {
+        "registration": "Registered and documentary relocation approved in v3.5.1; original source bytes remain historical and unchanged.",
+        "proposed_cleanup_priority": "high",
+        "next_step": "No active development implied. Consult only if revisit criteria are met or the originator requests it.",
+        "approved_destination_context": {
+          "file": "FSP_Master_Architecture_v3_5_1.json",
+          "sha256": "f8a2abd8d3a72f65b911fcdfb9ba72cdbb364318ca336d8a20fb867506fe296a",
+          "size_bytes": 178393
+        }
+      },
+      "activation_record": null
+    },
+    {
+      "id": "FSP-SUG-0011",
+      "date_added": "2026-12-27",
+      "title": "Very large freight vessels and dedicated feeder-node concept",
+      "domain": "Future freight network",
+      "status": "parked",
+      "origin": {
+        "source": "Document review and originator-authorized initial update of the Idea Bank, 2026-12-27; registration only.",
+        "references": [
+          {
+            "file": "FSP_Master_Architecture_v3_5_0.json",
+            "section_pointer": "/domain_modules/future_development/options/2"
+          },
+          {
+            "file": "FSP_Master_Architecture_v3_5_0.json",
+            "section_pointer": "/domain_modules/future_development/options/10",
+            "scope": "Only the optional very-large-vessel and feeder-node concept; retain general vehicle-size assessment and planetary safety."
+          }
+        ]
+      },
+      "summary": "Investigate very large in-space freight vehicles operating away from LEO, using smaller feeder craft and possible orbital logistics hubs.",
+      "potential_value": [
+        "Potential specialization of long-haul and local transportation"
+      ],
+      "revisit_when": [
+        "Industrial volumes and a route-specific fleet trade support large vessels and feeder operations."
+      ],
+      "findings_so_far": [],
+      "boundary": "Do not assume large vessels improve mass-specific propulsion economics; retain planetary safety, tracking and equivalent mission comparisons. Broader economic perspectives remain in SEP.",
+      "source_disposition": {
+        "registration": "Registered and documentary relocation approved in v3.5.1; original source bytes remain historical and unchanged.",
+        "proposed_cleanup_priority": "high",
+        "next_step": "No active development implied. Consult only if revisit criteria are met or the originator requests it.",
+        "approved_destination_context": {
+          "file": "FSP_Master_Architecture_v3_5_1.json",
+          "sha256": "f8a2abd8d3a72f65b911fcdfb9ba72cdbb364318ca336d8a20fb867506fe296a",
+          "size_bytes": 178393
+        }
+      },
+      "activation_record": null
+    },
+    {
+      "id": "FSP-SUG-0012",
+      "date_added": "2026-12-27",
+      "title": "Individual structural digital twins",
+      "domain": "Robotics and structural service",
+      "status": "parked",
+      "origin": {
+        "source": "Document review and originator-authorized initial update of the Idea Bank, 2026-12-27; registration only.",
+        "references": [
+          {
+            "file": "FSP_Master_Architecture_v3_5_0.json",
+            "section_pointer": "/domain_modules/robotics_and_maintenance/assembly_and_structural_service/digital_twin"
+          },
+          {
+            "file": "FSP_Development_Log_v1_6_19.json",
+            "section_pointer": "/entries/9/proposal",
+            "log_entry_id": "FSP-DL-0010"
+          }
+        ]
+      },
+      "summary": "Investigate a configuration-controlled as-built model for each ship combining inspection, load history, damage and repair data.",
+      "potential_value": [
+        "Support fleet learning and engineering assessment of repairs"
+      ],
+      "revisit_when": [
+        "Inspection and maintenance needs justify a separate structural-model capability."
+      ],
+      "findings_so_far": [],
+      "boundary": "Component identity, maintenance records and validated load-path assessment remain active requirements and studies; a digital twin is not a substitute for them.",
+      "source_disposition": {
+        "registration": "Registered and documentary relocation approved in v3.5.1; original source bytes remain historical and unchanged.",
+        "proposed_cleanup_priority": "medium",
+        "next_step": "No active development implied. Consult only if revisit criteria are met or the originator requests it.",
+        "approved_destination_context": {
+          "file": "FSP_Master_Architecture_v3_5_1.json",
+          "sha256": "f8a2abd8d3a72f65b911fcdfb9ba72cdbb364318ca336d8a20fb867506fe296a",
+          "size_bytes": 178393
+        }
+      },
+      "activation_record": null
+    },
+    {
+      "id": "FSP-SUG-0013",
+      "date_added": "2026-12-27",
+      "title": "Flexible gas-buffer containers for stationary ISRU",
+      "domain": "ISRU storage",
+      "status": "parked",
+      "origin": {
+        "source": "Document review and originator-authorized initial update of the Idea Bank, 2026-12-27; registration only.",
+        "references": [
+          {
+            "file": "FSP_ISRU_Industrial_Architecture_v1_4_1.json",
+            "section_pointer": "/isru_industrial_architecture/chemical_material_storage/temporary_gas_storage"
+          }
+        ]
+      },
+      "summary": "Consider independent flexible low-pressure gas containers as an optional temporary process buffer where safely justified.",
+      "potential_value": [
+        "Potentially reduce unnecessary compression or refrigeration burden"
+      ],
+      "revisit_when": [
+        "Process flow and required buffer inventory are known, and comparison with conventional storage is warranted.",
+        "Actual process requires a quantified temporary gas inventory; compare buffer duration, peak flow, separation and storage options against sealed ice and conventional storage."
+      ],
+      "findings_so_far": [
+        {
+          "date": "2026-12-27",
+          "source": "FSP-DL-0092, originator/external AI discussion and illustrative arithmetic review",
+          "status": "Unvalidated analytical context; no actual container or material selected.",
+          "findings": [
+            "Strategic hydrogen-bearing stock may be stored as qualified, sealed ice; size gaseous buffer to process flow and required buffer duration.",
+            "Lower pressure increases required gas volume. For the ideal spherical tension-only example, membrane mass does not decrease with pressure at fixed gas mass and temperature. The arithmetic omits practical container mass, permeability, minimum thickness, puncture protection, anchoring and interfaces.",
+            "Compare gas buffer with conventional qualified storage and ice-based supply at the same process service boundary. Consider actual sectioning, isolation, losses, inspection, repair, thermal behavior, gas-release interaction and total mass."
+          ],
+          "arithmetic_ref": {
+            "development_log_entry_id": "FSP-DL-0092",
+            "section": "illustrative_estimates/hydrogen_balloon"
+          }
+        }
+      ],
+      "boundary": "Temporary process buffering and safe containment remain active ISRU functions; no membrane, gas, rating or handling design selected.",
+      "source_disposition": {
+        "registration": "Registered and documentary relocation approved in v3.5.1; original source bytes remain historical and unchanged.",
+        "proposed_cleanup_priority": "high",
+        "next_step": "No active development implied. Consult only if revisit criteria are met or the originator requests it.",
+        "approved_destination_context": {
+          "file": "FSP_ISRU_Industrial_Architecture_v1_4_2.json",
+          "sha256": "63c0dea6753d83719de9bedee4349af907bf51ffa9bef9a558fe3c10ecd965e3",
+          "size_bytes": 89579,
+          "library_file_id": "libfile_fde3_f-b61111105664819182e188d9225d2084_3412496c49588191aff3a917ba3b8e29"
+        }
+      },
+      "activation_record": null
+    },
+    {
+      "id": "FSP-SUG-0014",
+      "date_added": "2026-12-27",
+      "title": "Free-flying independent industrial processing modules",
+      "domain": "ISRU modules",
+      "status": "parked",
+      "origin": {
+        "source": "Document review and originator-authorized initial update of the Idea Bank, 2026-12-27; registration only.",
+        "references": [
+          {
+            "file": "FSP_ISRU_Industrial_Architecture_v1_4_1.json",
+            "section_pointer": "/isru_industrial_architecture/distributed_industrial_modules/possible_operating_locations",
+            "scope": "Free-flying location only."
+          },
+          {
+            "file": "FSP_ISRU_Industrial_Architecture_v1_4_1.json",
+            "section_pointer": "/isru_industrial_architecture/distributed_industrial_modules/free_flying_processing_candidates"
+          },
+          {
+            "file": "FSP_ISRU_Industrial_Architecture_v1_4_1.json",
+            "section_pointer": "/isru_industrial_architecture/distributed_industrial_modules/free_flying_limitations"
+          }
+        ]
+      },
+      "summary": "Investigate free-flying processing modules as an optional alternative to surface-based or isolated anchored equipment.",
+      "potential_value": [
+        "Potential physical separation of disturbance-generating machinery"
+      ],
+      "revisit_when": [
+        "A specific process has a compelling isolation or site-access advantage and a whole-system trade is justified."
+      ],
+      "findings_so_far": [],
+      "boundary": "Vibration isolation, reaction forces, positioning, power and material transport remain real engineering issues; no free-flight industrial architecture selected.",
+      "source_disposition": {
+        "registration": "Registered and documentary relocation approved in v3.5.1; original source bytes remain historical and unchanged.",
+        "proposed_cleanup_priority": "high",
+        "next_step": "No active development implied. Consult only if revisit criteria are met or the originator requests it.",
+        "approved_destination_context": {
+          "file": "FSP_ISRU_Industrial_Architecture_v1_4_2.json",
+          "sha256": "63c0dea6753d83719de9bedee4349af907bf51ffa9bef9a558fe3c10ecd965e3",
+          "size_bytes": 89579,
+          "library_file_id": "libfile_fde3_f-b61111105664819182e188d9225d2084_3412496c49588191aff3a917ba3b8e29"
+        }
+      },
+      "activation_record": null
+    },
+    {
+      "id": "FSP-SUG-0015",
+      "date_added": "2026-12-27",
+      "title": "Raw material or slag for temporary industrial heat storage",
+      "domain": "ISRU thermal management",
+      "status": "parked",
+      "origin": {
+        "source": "Document review and originator-authorized initial update of the Idea Bank, 2026-12-27; registration only.",
+        "references": [
+          {
+            "file": "FSP_ISRU_Industrial_Architecture_v1_4_1.json",
+            "section_pointer": "/isru_industrial_architecture/thermal_management/candidate_functions/4"
+          }
+        ]
+      },
+      "summary": "Investigate use of locally available raw material or slag as a temporary thermal buffer.",
+      "potential_value": [
+        "Potential reuse of locally available material to decouple process heat schedules"
+      ],
+      "revisit_when": [
+        "Measured material properties and process energy balances indicate a useful thermal-storage opportunity."
+      ],
+      "findings_so_far": [],
+      "boundary": "Ultimate heat rejection, thermal accounting and temperature compatibility remain active; no useful storage capacity assumed.",
+      "source_disposition": {
+        "registration": "Registered and documentary relocation approved in v3.5.1; original source bytes remain historical and unchanged.",
+        "proposed_cleanup_priority": "medium",
+        "next_step": "No active development implied. Consult only if revisit criteria are met or the originator requests it.",
+        "approved_destination_context": {
+          "file": "FSP_ISRU_Industrial_Architecture_v1_4_2.json",
+          "sha256": "63c0dea6753d83719de9bedee4349af907bf51ffa9bef9a558fe3c10ecd965e3",
+          "size_bytes": 89579,
+          "library_file_id": "libfile_fde3_f-b61111105664819182e188d9225d2084_3412496c49588191aff3a917ba3b8e29"
+        }
+      },
+      "activation_record": null
+    },
+    {
+      "id": "FSP-SUG-0016",
+      "date_added": "2026-12-27",
+      "title": "Continuous enclosed thermal pretreatment of asteroid material",
+      "domain": "ISRU volatile extraction",
+      "status": "parked",
+      "origin": {
+        "source": "Document review and originator-authorized initial update of the Idea Bank, 2026-12-27; registration only.",
+        "references": [
+          {
+            "file": "FSP_ISRU_Industrial_Architecture_v1_4_1.json",
+            "section_pointer": "/isru_industrial_architecture/volatile_extraction/continuous_thermal_pretreatment"
+          },
+          {
+            "file": "FSP_Development_Log_v1_6_19.json",
+            "section_pointer": "/entries/49/proposal",
+            "log_entry_id": "FSP-DL-0050"
+          }
+        ]
+      },
+      "summary": "Consider a continuous industrial-oven-like thermal pretreatment system as an optional implementation of volatile recovery before residual material compaction.",
+      "potential_value": [
+        "Potential continuous throughput and reduced intermediate handling"
+      ],
+      "revisit_when": [
+        "Representative feedstock tests and process capacity justify comparing continuous with batch methods."
+      ],
+      "findings_so_far": [],
+      "boundary": "The preferred early volatile-recovery process, containment, recovery evidence and energy requirements remain in ISRU; no selected oven, throughput or equipment design.",
+      "source_disposition": {
+        "registration": "Registered and documentary relocation approved in v3.5.1; original source bytes remain historical and unchanged.",
+        "proposed_cleanup_priority": "medium",
+        "next_step": "No active development implied. Consult only if revisit criteria are met or the originator requests it.",
+        "approved_destination_context": {
+          "file": "FSP_ISRU_Industrial_Architecture_v1_4_2.json",
+          "sha256": "63c0dea6753d83719de9bedee4349af907bf51ffa9bef9a558fe3c10ecd965e3",
+          "size_bytes": 89579,
+          "library_file_id": "libfile_fde3_f-b61111105664819182e188d9225d2084_3412496c49588191aff3a917ba3b8e29"
+        }
+      },
+      "activation_record": null
+    },
+    {
+      "id": "FSP-SUG-0017",
+      "date_added": "2026-12-27",
+      "title": "Cylindrical lightweight cassette in a hexagonal matrix",
+      "domain": "FSP-CASSETTE",
+      "status": "parked",
+      "origin": {
+        "source": "Document review and originator-authorized initial update of the Idea Bank, 2026-12-27; registration only.",
+        "references": [
+          {
+            "file": "FSP_Cassette_Vehicle_Architecture_v0_1_APPROVED.json",
+            "section_pointer": "/storage_variant/optimization_study/cylindrical_envelope"
+          },
+          {
+            "file": "FSP_Development_Log_v1_6_19.json",
+            "section_pointer": "/entries/78/geometry_and_alternative_architectures/cylindrical_cassette_in_hexagonal_cell",
+            "log_entry_id": "FSP-DL-0079"
+          }
+        ]
+      },
+      "summary": "Compare a round transport container inside the hexagonal support system with the inherited directional hexagonal cassette.",
+      "potential_value": [
+        "Potential shell or manufacturing advantages"
+      ],
+      "revisit_when": [
+        "A cassette mass or manufacturability study justifies comparing complete qualified containers and rack interfaces."
+      ],
+      "findings_so_far": [
+        {
+          "finding": "For ideal geometry, the largest inscribed circle occupies about 90.7% of a regular hexagon.",
+          "consequence": "Compare usable space, clearance, complete support mass and retention rather than assuming a lighter system.",
+          "basis": "FSP-DL-0079 ideal_geometry; ignores walls, clearances, openings and other real packaging features."
+        }
+      ],
+      "boundary": "No change to the 250 kg directional cassette reference, matrix geometry or usable capacity. Existing single-cell liner ideas are distinct.",
+      "source_disposition": {
+        "registration": "Registered and documentary relocation approved in v3.5.1; original source bytes remain historical and unchanged.",
+        "proposed_cleanup_priority": "medium",
+        "next_step": "No active development implied. Consult only if revisit criteria are met or the originator requests it.",
+        "approved_destination_context": {
+          "file": "FSP_Cassette_Vehicle_Architecture_v0_2_APPROVED.json",
+          "sha256": "817187a5cc45de0c7890723f77463f2e08903011aa57f0d8540afcc0139494fe",
+          "size_bytes": 42222,
+          "library_file_id": "libfile_fde3_f-506b5be18e148191a5d2e26022d56414_3412496c49588191aff3a917ba3b8e29"
+        }
+      },
+      "activation_record": null,
+      "related_ideas": [
+        "FSP-SUG-0001"
+      ]
+    },
+    {
+      "id": "FSP-SUG-0018",
+      "date_added": "2026-12-27",
+      "title": "Alternative spacecraft matrix and support configurations",
+      "domain": "Vehicle architecture",
+      "status": "parked",
+      "origin": {
+        "source": "Document review and originator-authorized initial update of the Idea Bank, 2026-12-27; registration only.",
+        "references": [
+          {
+            "file": "FSP_Development_Log_v1_6_19.json",
+            "section_pointer": "/entries/78/geometry_and_alternative_architectures/other_layouts_for_comparison",
+            "log_entry_id": "FSP-DL-0079"
+          },
+          {
+            "file": "FSP_Development_Log_v1_6_19.json",
+            "section_pointer": "/entries/78/geometry_and_alternative_architectures/retained_functional_priorities",
+            "log_entry_id": "FSP-DL-0079"
+          }
+        ]
+      },
+      "summary": "Keep alternative broad-frame, spine, ring or separated transport-platform configurations available for future functional comparisons.",
+      "potential_value": [
+        "Potential system-level optimization without prescribing one shape"
+      ],
+      "revisit_when": [
+        "A verified matrix limitation or substantially better configuration justifies a trade study."
+      ],
+      "findings_so_far": [],
+      "boundary": "Current hexagonal matrix remains the study reference; preserve its functional objectives including access, load paths, landing footprint and serviceability.",
+      "source_disposition": {
+        "registration": "Registered as a parked idea; source files remain unchanged.",
+        "proposed_cleanup_priority": "medium",
+        "next_step": "Retain the historical Development Log entries intact; use this record as a relevance-gated index to the idea."
+      },
+      "activation_record": null
+    },
+    {
+      "id": "FSP-SUG-0019",
+      "date_added": "2026-12-27",
+      "title": "Larger fixed silos for a 600 t class inventory",
+      "domain": "FSP-SILO",
+      "status": "parked",
+      "origin": {
+        "source": "Document review and originator-authorized initial update of the Idea Bank, 2026-12-27; registration only.",
+        "references": [
+          {
+            "file": "FSP_Development_Log_v1_6_19.json",
+            "section_pointer": "/entries/88/scalability_studies/larger_fixed_silos",
+            "log_entry_id": "FSP-DL-0089"
+          }
+        ]
+      },
+      "summary": "Investigate fixed bulk storage enlarged from the 400 t reference to a 600 t class option if mission logistics justify it.",
+      "potential_value": [
+        "Potential range or useful-payload flexibility"
+      ],
+      "revisit_when": [
+        "A mission-specific inventory trade justifies larger fixed capacity rather than supplementary inventory."
+      ],
+      "findings_so_far": [
+        {
+          "finding": "The prior geometric sensitivity gave about 31% more ideal sheet area for 50% more volume.",
+          "consequence": "Complete vessel, matrix, supports and service envelope must be assessed; do not infer a complete mass increment from shell area.",
+          "basis": "FSP-DL-0089; assumes geometric similarity, equal effective density and usable fraction, and constant illustrative sheet thickness."
+        }
+      ],
+      "boundary": "400 t remains the reference; retain 12-vessel topology and existing provisional mass assumptions. No operating configuration, full mass estimate or higher rated capacity adopted.",
+      "source_disposition": {
+        "registration": "Registered as a parked idea; source files remain unchanged.",
+        "proposed_cleanup_priority": "medium",
+        "next_step": "Retain the historical Development Log entries intact; use this record as a relevance-gated index to the idea."
+      },
+      "activation_record": null,
+      "related_ideas": [
+        "FSP-SUG-0003"
+      ]
+    },
+    {
+      "id": "FSP-SUG-0020",
+      "date_added": "2026-12-27",
+      "title": "Mission-specific supplementary bagged onboard inventory",
+      "domain": "FSP-SILO logistics",
+      "status": "parked",
+      "origin": {
+        "source": "Document review and originator-authorized initial update of the Idea Bank, 2026-12-27; registration only.",
+        "references": [
+          {
+            "file": "FSP_Development_Log_v1_6_19.json",
+            "section_pointer": "/entries/88/scalability_studies/supplementary_bagged_inventory",
+            "log_entry_id": "FSP-DL-0089"
+          }
+        ]
+      },
+      "summary": "Consider additional qualified, separately contained onboard inventory in removable transport bags instead of permanently oversizing the fixed silos for all missions.",
+      "potential_value": [
+        "Potential mission-variable inventory and reduced permanent capacity requirement"
+      ],
+      "revisit_when": [
+        "A mission needs additional inventory and a complete comparison with fixed capacity is justified."
+      ],
+      "findings_so_far": [],
+      "boundary": "Routine bulk bag replenishment remains an active study; the parked idea is additional onboard storage beyond fixed silos. No bag capacity, usable mass ratio or rated system adopted.",
+      "source_disposition": {
+        "registration": "Registered as a parked idea; source files remain unchanged.",
+        "proposed_cleanup_priority": "medium",
+        "next_step": "Retain the historical Development Log entries intact; use this record as a relevance-gated index to the idea."
+      },
+      "activation_record": null,
+      "related_ideas": [
+        "FSP-SUG-0003",
+        "FSP-SUG-0019"
+      ]
+    },
+    {
+      "id": "FSP-SUG-0021",
+      "date_added": "2026-12-27",
+      "title": "Long-term 100 kg cassette mass scenario",
+      "domain": "FSP-CASSETTE",
+      "status": "parked",
+      "origin": {
+        "source": "Document review and originator-authorized initial update of the Idea Bank, 2026-12-27; registration only.",
+        "references": [
+          {
+            "file": "FSP_Cassette_Vehicle_Architecture_v0_1_APPROVED.json",
+            "section_pointer": "/storage_variant/optimization_study/optimistic_long_term_empty_cassette_mass_kg"
+          },
+          {
+            "file": "FSP_Development_Log_v1_6_19.json",
+            "section_pointer": "/entries/78/reference_and_mass_sensitivity",
+            "log_entry_id": "FSP-DL-0079"
+          }
+        ]
+      },
+      "summary": "Preserve the ambitious 100 kg empty cassette scenario for future optimization without modifying the 250 kg working reference.",
+      "potential_value": [
+        "Potential lower installed container mass"
+      ],
+      "revisit_when": [
+        "Structural and handling development demonstrates credible complete-system mass reduction."
+      ],
+      "findings_so_far": [
+        {
+          "finding": "At an unchanged count of 90 cassettes, 100 kg rather than 250 kg gives a 13.5 t gross container-only reduction.",
+          "consequence": "Do not infer a net ship dry-mass reduction until capacity and complete installed hardware are reconciled.",
+          "basis": "FSP-DL-0079 illustrative arithmetic at fixed count."
+        }
+      ],
+      "boundary": "100 kg is not a requirement or qualified target; retain the complete accounting of racks, supports and interfaces.",
+      "source_disposition": {
+        "registration": "Registered and documentary relocation approved in v3.5.1; original source bytes remain historical and unchanged.",
+        "proposed_cleanup_priority": "medium",
+        "next_step": "No active development implied. Consult only if revisit criteria are met or the originator requests it.",
+        "approved_destination_context": {
+          "file": "FSP_Cassette_Vehicle_Architecture_v0_2_APPROVED.json",
+          "sha256": "817187a5cc45de0c7890723f77463f2e08903011aa57f0d8540afcc0139494fe",
+          "size_bytes": 42222,
+          "library_file_id": "libfile_fde3_f-506b5be18e148191a5d2e26022d56414_3412496c49588191aff3a917ba3b8e29"
+        }
+      },
+      "activation_record": null
+    },
+    {
+      "id": "FSP-SUG-0022",
+      "date_added": "2026-12-27",
+      "title": "Portable hexagonal robot workstations",
+      "domain": "Robotics and maintenance",
+      "status": "parked",
+      "origin": {
+        "source": "Document review and originator-authorized initial update of the Idea Bank, 2026-12-27; registration only.",
+        "references": [
+          {
+            "file": "FSP_Development_Log_v1_6_19.json",
+            "section_pointer": "/entries/77/portable_hexagonal_robot_workstation",
+            "log_entry_id": "FSP-DL-0078"
+          }
+        ]
+      },
+      "summary": "Consider removable robot mounting stations compatible with qualified matrix attachment points and common arm interfaces for work beyond fixed rail paths.",
+      "potential_value": [
+        "Potential temporary assembly and repair access"
+      ],
+      "revisit_when": [
+        "Specific access or assembly tasks show a material benefit over permanent rail service."
+      ],
+      "findings_so_far": [],
+      "boundary": "No bracket design, load rating or robot interface selected; retain existing rail-servicing and structural safety studies.",
+      "source_disposition": {
+        "registration": "Registered as a parked idea; source files remain unchanged.",
+        "proposed_cleanup_priority": "medium",
+        "next_step": "Retain the historical Development Log entries intact; use this record as a relevance-gated index to the idea."
+      },
+      "activation_record": null
+    },
+    {
+      "id": "FSP-SUG-0023",
+      "date_added": "2026-12-27",
+      "title": "Replaceable multipurpose battery packs",
+      "domain": "Spacecraft power and industrial service",
+      "status": "parked",
+      "origin": {
+        "source": "Document review and originator-authorized initial update of the Idea Bank, 2026-12-27; registration only.",
+        "references": [
+          {
+            "file": "FSP_Development_Log_v1_6_19.json",
+            "section_pointer": "/entries/77/modular_battery_packs",
+            "log_entry_id": "FSP-DL-0078"
+          }
+        ]
+      },
+      "summary": "Consider interchangeable battery packs for temporary robot workstations, assembly, isolated industrial modules or justified recovery support.",
+      "potential_value": [
+        "Potential equipment commonality and portable power"
+      ],
+      "revisit_when": [
+        "A defined duty cycle, energy reserve policy and electrical architecture justify a common pack trade."
+      ],
+      "findings_so_far": [
+        {
+          "finding": "The log contains a provisional six-pack, 120 kWh nominal / 96 kWh illustrative usable, 1.2 t scenario.",
+          "consequence": "Retain only as a sizing example, not as the baseline; verify duty, degradation, thermal management and system boundaries.",
+          "basis": "FSP-DL-0078 modular_battery_packs; assumes 20 kWh, 200 kg each and 80% usable energy."
+        }
+      ],
+      "boundary": "Independently credible wake-up and recovery remains an active concern; this optional pack arrangement is not an emergency-power architecture or a fixed mass allocation.",
+      "source_disposition": {
+        "registration": "Registered as a parked idea; source files remain unchanged.",
+        "proposed_cleanup_priority": "medium",
+        "next_step": "Retain the historical Development Log entries intact; use this record as a relevance-gated index to the idea."
+      },
+      "activation_record": null,
+      "related_ideas": [
+        "FSP-SUG-0022"
+      ]
+    },
+    {
+      "id": "FSP-SUG-0024",
+      "date_added": "2026-12-28",
+      "title": "Hydrogen/oxygen modular matrix spacecraft with exchangeable cryogenic tanks",
+      "domain": "Alternative spacecraft propulsion and ISRU logistics",
+      "status": "parked",
+      "origin": {
+        "source": "Concept-originator discussion on 2026-12-28; explicit authorization to register this alternative in the Idea Bank only.",
+        "originator_contributions": [
+          "Use a conservative illustrative vacuum Isp of 400 s for a reliability-oriented design target.",
+          "Exchange complete cryogenic tanks; store strategic feedstock as large protected ice blocks at asteroid industrial sites.",
+          "Separate hydrogen and oxygen from locally recovered water, buffer gas temporarily in independent flexible containers if justified, then compress, refrigerate/liquefy and fill removable tanks.",
+          "Retain six corner groups with short local propellant lines, tanks located above their respective motors and permanent cooling systems in the surrounding support structure.",
+          "Ship filled tank modules from Earth to orbital assembly and mount them shortly before departure, avoiding a separate fluid-transfer operation between spacecraft.",
+          "Treat electrical failure during transit as a critical concept-specific vulnerability."
+        ]
+      },
+      "summary": "Consider an optional reusable FSP-family matrix spacecraft with six independently isolatable LOX/LH2 chemical propulsion groups, robot-exchangeable tank modules and stationary ISRU production based on water/ice rather than long-term storage of all finished cryogens. Reuse the matrix structure and robotic service philosophy, not the existing pellet propulsion or storage hardware.",
+      "potential_value": [
+        "Potentially higher mission delta-v per unit propellant mass than the solid-inventory architecture.",
+        "Local tank-to-engine routing reduces cross-ship fluid-line complexity; individual propulsion groups can potentially be isolated.",
+        "Tank-module logistics may avoid inter-spacecraft cryogenic liquid transfer, including donor residuals and the associated settling operations; tank outlet/feed management is still required during flight.",
+        "Replaceable tanks may be inspected, fueled and serviced independently of the vessel; robot-handling principles can be shared with other matrix variants if interfaces and loads are qualified.",
+        "Store most strategic hydrogen-bearing inventory as protected ice/water feedstock; produce finished cryogens near time of use.",
+        "Potential fit for shorter predictable routes with established energy, service and refueling infrastructure; pellet variants may remain preferable for long autonomous storage or missions without industrial support."
+      ],
+      "revisit_when": [
+        "Originator authorizes an alternative propulsion study or a specific route demonstrates a need for higher chemical Isp.",
+        "Comparable mission mass, total system mass, tank and engine qualification, launch logistics, thermal performance and operating cost can be assessed against the approved solid propulsion architecture.",
+        "Sufficient local water, reliable electrical generation, cryogenic processing and heat-rejection capacity are demonstrated or credibly modeled.",
+        "An independently credible passive survival interval and electrical/thermal fault-recovery strategy can be established for the target mission duration."
+      ],
+      "findings_so_far": [
+        {
+          "finding": "Illustrative ideal mission sizing using the classical rocket equation; not a mass budget, qualification result or mission authorization.",
+          "basis": {
+            "dry_mass_t": 70,
+            "payload_t": 50,
+            "delta_v_m_per_s": 4000,
+            "vacuum_Isp_s": 400,
+            "standard_gravity_m_per_s2": 9.80665,
+            "mixture_ratio_LOX_to_LH2_by_mass_assumed": 6,
+            "liquid_density_kg_per_m3": {
+              "LH2": 70.8,
+              "LOX": 1141
+            },
+            "assumed_independent_corner_groups": 6,
+            "tank_fill_fraction_assumed_for_volume_reserve": 0.9,
+            "mass_boundary": "70 t is the assumed total spacecraft dry mass, including all empty tanks, engine assemblies, feed hardware, cooling, electrical power hardware, structure and service robotics. No evidence that this total is achievable for this variant. Payload is additional. No boil-off, operational reserves or maneuver losses."
+          },
+          "formula": "propellant_mass = (dry_mass + payload_mass) * (exp(delta_v / (g0 * Isp)) - 1)",
+          "illustrative_results": {
+            "propellant_mass_t": 212.689,
+            "initial_mass_t": 332.689,
+            "final_mass_t": 120,
+            "LH2_mass_t": 30.384,
+            "LOX_mass_t": 182.305,
+            "LH2_liquid_volume_m3": 429.154,
+            "LOX_liquid_volume_m3": 159.776,
+            "total_liquid_volume_m3": 588.931,
+            "combined_tank_internal_volume_m3_at_90_percent_fill": 654.368,
+            "per_corner_group": {
+              "LH2_mass_t": 5.064,
+              "LOX_mass_t": 30.384,
+              "total_propellant_mass_t": 35.448,
+              "LH2_liquid_volume_m3": 71.526,
+              "LOX_liquid_volume_m3": 26.629,
+              "sphere_equivalent_diameter_m_liquid_volume_only": {
+                "LH2": 5.15,
+                "LOX": 3.705
+              },
+              "sphere_equivalent_internal_diameter_m_at_90_percent_fill": {
+                "LH2": 5.334,
+                "LOX": 3.837
+              }
+            },
+            "approximate_ideal_water_feedstock_t": 273.457,
+            "approximate_ideal_oxygen_generated_t": 243.073,
+            "approximate_ideal_surplus_oxygen_t": 60.768
+          },
+          "consequence": "The twelve illustrative tanks (two per corner) have substantially different mass and volume. These figures do not establish geometric fit, realistic tank external dimensions, achievable Isp, actual dry mass, water recovery efficiency or fill rate. Water balance uses an approximate 1:8 hydrogen-to-oxygen mass ratio and assumes no process losses. Oxygen surplus may have industrial value."
+        },
+        {
+          "finding": "Tank exchange and local routing are the main architectural hypothesis.",
+          "configuration": [
+            "Six local engine/propellant groups, each with a separate removable LH2 tank and LOX tank located above its motor; no nominal long cross-ship propellant distribution lines.",
+            "Permanent, serviceable cryogenic cooling hardware in the support structure around tanks; qualify detachable low-heat-leak thermal/fluid/electrical interfaces.",
+            "Stationary asteroid ice storage, water purification/electrolysis, separate gas buffers only as required by process flow rate, refrigeration/liquefaction and module filling; qualified stationary storage rather than exposed ice in vacuum.",
+            "Earth-supplied filled modules may be lifted as cargo and installed in orbit shortly before departure; tanks must be qualified for launch loads, handling, storage/boil-off and all propellant safety requirements.",
+            "Low local gravity does not remove inertia. Verify arm, rail, mounting, structural reaction loads, stability, center of mass, slosh, rotational operation, staging and safely isolated local failure modes."
+          ],
+          "consequence": "Exchange can eliminate the separate ship-to-ship liquid transfer operation, not all fluid interfaces, chilling, feed management or venting. Common bus or thermal failures can defeat nominal physical separation. Module exchange and a convertible matrix are study hypotheses, not commitments."
+        },
+        {
+          "finding": "Electrical loss during transit is a central concept-specific risk, especially for LH2 storage near 20 K.",
+          "failure_chain": "Loss of active refrigeration can permit thermal ingress, pressure rise, evaporation and eventual propellant depletion or loss of mission capability; time to consequence depends on tank state, passive insulation, thermal environment and pressure margins.",
+          "candidate_mitigations": [
+            "Passive insulation and thermal separation designed around a quantified safe unpowered survival interval before mission-critical losses.",
+            "Physically and functionally isolated local cooling groups with qualified redundant independent power and recovery paths; do not assume independent cooling eliminates common-mode power or control failure.",
+            "Robot-serviceable cooling units/electronics and provision for fault isolation, recovery and independently credible wake-up capability.",
+            "Qualified pressure management and emergency venting assessed for propellant losses, forces/torques, thermal interactions, gas separation and detection; no vent geometry selected."
+          ],
+          "consequence": "A total-power-loss survival time and recoverability requirement must be derived for the intended mission before any acceptance. A lower Isp design target does not by itself guarantee reliability; reliability requires system qualification."
+        },
+        {
+          "finding": "Existing flight-proven LOX/LH2 upper-stage engines reduce the need for a clean-sheet engine concept, but long-duration autonomous reusable operation remains a separate qualification problem.",
+          "date": "2026-12-28",
+          "examples": [
+            {
+              "engine": "RL10 family",
+              "context": "Flight heritage since 1963; manufacturer reports more than 500 flown engines. Expander-cycle turbopump architecture and in-space restart capability provide useful technology references. Historical and modern variants differ in thrust, specific impulse, operating limits and restart qualification."
+            },
+            {
+              "engine": "Vinci",
+              "context": "LOX/LH2 expander-cycle upper-stage engine with extensive ground qualification and restart capability; separate stage-level propellant conditioning/pressurization must remain in scope."
+            }
+          ],
+          "trade": "An expander cycle avoids a separate combustion-driven gas generator, but retains sophisticated turbopumps, thermal conditioning and controls. Pressure-fed systems can simplify engine machinery while imposing significant tank mass penalties at large volume; electric pumps require a qualified high-power supply. A conservative Isp target alone does not establish reliability.",
+          "consequence": "Study expander-cycle heritage first if activated; do not imply selection, procurement readiness, drop-in compatibility, or proven multi-year in-space service."
+        },
+        {
+          "finding": "Two-year dormant storage with hydrogen onboard can consume substantial propellant even at low residual fractional net loss rates. Active zero-boil-off cooling has been demonstrated in terrestrial tests, but this does not demonstrate autonomous two-year spacecraft survival.",
+          "date": "2026-12-28",
+          "illustrative_hydrogen_retention": {
+            "duration_days": 730,
+            "nominal_required_LH2_t": 30.384,
+            "model": "retained mass = starting mass * (1 - assumed daily fractional net vent loss) ** duration_days",
+            "scope": "Constant fractional daily net losses are sensitivity assumptions, not predicted boil-off rates. Ignore tank thermodynamics, transient conditions, oxygen losses, propellant use, changes in tank dry mass or heat leak.",
+            "cases": [
+              {
+                "fractional_daily_net_loss": 0.0001,
+                "retention_fraction": 0.93,
+                "LH2_remaining_t_from_nominal_load": 28.245,
+                "extra_initial_LH2_t_for_nominal_remaining_after_730_days": 2.301
+              },
+              {
+                "fractional_daily_net_loss": 0.0005,
+                "retention_fraction": 0.694,
+                "LH2_remaining_t_from_nominal_load": 21.091,
+                "extra_initial_LH2_t_for_nominal_remaining_after_730_days": 13.389
+              },
+              {
+                "fractional_daily_net_loss": 0.001,
+                "retention_fraction": 0.482,
+                "LH2_remaining_t_from_nominal_load": 14.637,
+                "extra_initial_LH2_t_for_nominal_remaining_after_730_days": 32.688
+              }
+            ]
+          },
+          "potential_operating_modes": [
+            "Transport: active cooling with a mission-specific loss allowance and operational reserves.",
+            "Short-term parking: reduced platform power while preserving required refrigeration and monitoring.",
+            "Long-duration dormancy at industrial sites: park with empty cryogenic tanks if qualified, preserve feedstock as protected ice and refill or exchange modules before use.",
+            "If a long-duration dormant spacecraft must have maneuver capability, study a separate storage-stable backup; do not assume it provides required delta-v, wake-up or recovery without an approved mass and reliability assessment."
+          ],
+          "consequence": "Favor predictable missions with established refueling and service infrastructure; do not present two-year fully fueled dormancy as an established capability. Distinguish evaporated gas retained in a tank from net propellant lost through venting. The pellet architecture remains particularly relevant to autonomous industrial establishment."
+        }
+      ],
+      "related_ideas": [
+        "FSP-SUG-0013",
+        "FSP-SUG-0009",
+        "FSP-SUG-0010",
+        "FSP-SUG-0023",
+        "FSP-SUG-0025",
+        "FSP-SUG-0026"
+      ],
+      "evidence_context": [
+        {
+          "source": "NASA NTRS, Analysis of rocket-powered ejectors for pumping liquid oxygen and liquid hydrogen, Table II (physical properties)",
+          "url": "https://ntrs.nasa.gov/api/citations/19700033105/downloads/19700033105.pdf",
+          "relevance": "Liquid density and approximate normal boiling temperature used for volume calculation; not a validation of the spacecraft concept."
+        },
+        {
+          "source": "U.S. Department of Energy, Liquid Hydrogen Delivery",
+          "url": "https://www.energy.gov/cmei/fuels/liquid-hydrogen-delivery",
+          "relevance": "Liquid hydrogen requires cryogenic cooling and entails substantial liquefaction energy and boil-off considerations; compression alone does not liquefy room-temperature hydrogen."
+        },
+        {
+          "source": "NASA NTRS, Analysis of Oxygen Liquefaction with Transient Flow Rates for ISRU Systems",
+          "url": "https://ntrs.nasa.gov/citations/20210020351",
+          "relevance": "Existing ISRU research considers water electrolysis and oxygen liquefaction, including variable processing and power constraints; not validation of asteroid-scale production."
+        },
+        {
+          "source": "L3Harris / Aerojet Rocketdyne, Celebrating 60 Years – and Counting – of Flight for a Trusted National Workhorse (2023)",
+          "url": "https://www.l3harris.com/newsroom/editorial/2023/11/celebrating-60-years-and-counting-flight-trusted-national-workhorse",
+          "relevance": "RL10 history, expander cycle and restart heritage; not long-duration FSP qualification."
+        },
+        {
+          "source": "ESA, All engines for Ariane 6 complete qualification tests",
+          "url": "https://www.esa.int/Enabling_Support/Space_Transportation/Ariane/All_engines_for_Ariane_6_complete_qualification_tests",
+          "relevance": "Vinci qualification and restart context."
+        },
+        {
+          "source": "NASA NTRS, Liquid Propulsion: Propellant Feed System Design",
+          "url": "https://ntrs.nasa.gov/citations/20100035254",
+          "relevance": "Pressure-fed and pump-fed propulsion trade."
+        },
+        {
+          "source": "NASA NTRS, Zero Boil-Off Methods for Large Scale Liquid Hydrogen Tanks Using Integrated Refrigeration and Storage",
+          "url": "https://ntrs.nasa.gov/citations/20170006481",
+          "relevance": "Terrestrial active cooling tests; does not establish multiyear in-space reliability."
+        }
+      ],
+      "boundary": "Optional cryogenic matrix variant only. Neither the approved FSP-SILO reference, FSP-CASSETTE alternative, HBM departure study nor the existing v3.5.2 package is modified. No engine, tank, material, pressure, thrust, plumbing, power architecture, safety procedure or ISRU facility is selected or qualified.",
+      "activation_record": null
+    },
+    {
+      "id": "FSP-SUG-0025",
+      "date_added": "2026-12-28",
+      "title": "Methane/oxygen modular matrix spacecraft with exchangeable cryogenic tanks",
+      "domain": "Alternative spacecraft propulsion and ISRU logistics",
+      "status": "parked",
+      "origin": {
+        "source": "Concept-originator discussion on 2026-12-28; explicitly requested a methane matrix alternative, conservative 325 s Isp sizing and an Idea Bank update.",
+        "reference": "FSP-SUG-0024 hydrogen/oxygen matrix variant provides the common optional module-exchange hypothesis."
+      },
+      "summary": "Consider a methane/oxygen chemical propulsion variant of the matrix spacecraft with six independent corner groups, removable paired tank modules, local engine feeds, and serviceable refrigeration. Size the illustrative reference mission at 325 s rather than 350 s vacuum Isp to preserve conservative performance margin, not as a qualified motor requirement.",
+      "potential_value": [
+        "Potential intermediate position between pellet storage simplicity and LH2 chemical propulsion performance.",
+        "Substantially smaller aggregate liquid storage volume than the equivalent hydrogen case despite greater propellant mass.",
+        "Methane and oxygen cryogenic temperatures are closer than hydrogen and oxygen temperatures, potentially simplifying thermal support and reducing the refrigeration burden; long-term boil-off and power failure remain concerns.",
+        "Comparable methane and oxygen tank dimensions may facilitate a common family of mounts, robot grips and handling fixtures.",
+        "Local production may be attractive when carbon-bearing feedstock, hydrogen/water, oxygen and reliable processing power are available; the architecture may support established regular transport routes."
+      ],
+      "revisit_when": [
+        "Originator authorizes methane variant evaluation or a mission comparison warrants it.",
+        "Total dry mass, qualified engine performance, thrust and restart life, refrigeration loads, tank size, launch and handling constraints, and residual propellant losses can be evaluated on equivalent mission boundaries.",
+        "Local carbon availability, feedstock purification, power demand, storage and net propellant production are credibly assessed."
+      ],
+      "findings_so_far": [
+        {
+          "finding": "Ideal classical rocket-equation sensitivity comparison; 325 s is the selected conservative sizing assumption for this parked alternative.",
+          "assumptions": {
+            "dry_mass_t": 70,
+            "payload_t": 50,
+            "delta_v_m_per_s": 4000,
+            "g0_m_per_s2": 9.80665,
+            "assumed_LOX_to_CH4_mass_ratio": 3.5,
+            "density_kg_per_m3": {
+              "CH4": 422,
+              "LOX": 1141
+            },
+            "illustrative_corner_groups": 6,
+            "separate_tanks_per_group": 2,
+            "illustrative_fill_fraction": 0.9,
+            "mass_boundary": "70 t includes all dry spacecraft hardware including empty tanks, thermal systems, power, structure, engines, feedlines and robotics; actual achievable dry mass is unverified. No gravity, maneuver, residual or boil-off losses or independent reserve included."
+          },
+          "formula": "propellant_mass = (dry_mass + payload_mass) * (exp(delta_v / (g0 * Isp)) - 1)",
+          "reference_325s": {
+            "Isp_s": 325,
+            "propellant_mass_t": 300.955,
+            "initial_wet_mass_t": 420.955,
+            "CH4_mass_t": 66.879,
+            "LOX_mass_t": 234.076,
+            "CH4_liquid_volume_m3": 158.481,
+            "LOX_liquid_volume_m3": 205.15,
+            "combined_liquid_volume_m3": 363.631,
+            "combined_internal_tank_volume_m3_at_90_percent_fill": 404.035,
+            "per_corner_group": {
+              "CH4_mass_t": 11.146,
+              "LOX_mass_t": 39.013,
+              "total_propellant_mass_t": 50.159,
+              "CH4_liquid_volume_m3": 26.414,
+              "LOX_liquid_volume_m3": 34.192,
+              "CH4_internal_tank_volume_m3_at_90_percent_fill": 29.348,
+              "LOX_internal_tank_volume_m3_at_90_percent_fill": 37.991,
+              "sphere_equivalent_CH4_internal_diameter_m_at_90_percent_fill": 3.827,
+              "sphere_equivalent_LOX_internal_diameter_m_at_90_percent_fill": 4.171
+            }
+          },
+          "comparison_350s": {
+            "Isp_s": 350,
+            "propellant_mass_t": 264.861,
+            "initial_wet_mass_t": 384.861,
+            "CH4_mass_t": 58.858,
+            "LOX_mass_t": 206.003,
+            "CH4_liquid_volume_m3": 139.474,
+            "LOX_liquid_volume_m3": 180.546,
+            "combined_liquid_volume_m3": 320.02,
+            "combined_internal_tank_volume_m3_at_90_percent_fill": 355.577,
+            "per_corner_group": {
+              "CH4_mass_t": 9.81,
+              "LOX_mass_t": 34.334,
+              "total_propellant_mass_t": 44.143,
+              "CH4_liquid_volume_m3": 23.246,
+              "LOX_liquid_volume_m3": 30.091,
+              "CH4_internal_tank_volume_m3_at_90_percent_fill": 25.828,
+              "LOX_internal_tank_volume_m3_at_90_percent_fill": 33.434,
+              "sphere_equivalent_CH4_internal_diameter_m_at_90_percent_fill": 3.667,
+              "sphere_equivalent_LOX_internal_diameter_m_at_90_percent_fill": 3.997
+            }
+          },
+          "performance_margin": {
+            "extra_propellant_loaded_t_325s_vs_350s": 36.094,
+            "ideal_delta_v_m_per_s_if_325s_load_executed_at_350s": 4307.692,
+            "interpretation": "If actual Isp equals 325 s and there are no operational losses, the reference load provides exactly the ideal 4000 m/s. It is a modeling margin against higher expected Isp, not a separate retained propellant reserve; include mission losses and contingencies explicitly. Lower Isp does not prove engine reliability."
+          },
+          "comparison_to_hydrogen_reference": {
+            "idea_id": "FSP-SUG-0024",
+            "Isp_s": 400,
+            "propellant_mass_t": 212.689,
+            "combined_liquid_volume_m3": 588.931,
+            "combined_tank_internal_volume_m3_at_90_percent_fill": 654.368
+          },
+          "consequence": "The approximately 39 t oxygen inventory per module, before empty tank mass, is a major handling case. The internal tank diameters are sphere-equivalent volume examples, not CAD dimensions or structural qualification; mounting, insulation, supports, outlets and connection allowances increase real external dimensions."
+        },
+        {
+          "finding": "Methane and LOX remain cryogenic, but normal boiling temperatures (approximately 111 K and 90 K) are much closer than the hydrogen/oxygen pair (approximately 20 K and 90 K).",
+          "consequence": "Potentially easier refrigeration and storage than LH2 at equivalent service, but no quantified cooling load, unpowered hold time or multi-year dormancy capability is established. Retain passive survival, redundancy, controlled pressure management and serviceability as design questions, not validated solutions."
+        },
+        {
+          "finding": "Reuse the optional tank exchange concept and local engine routing studied in FSP-SUG-0024. In addition to local water-derived feedstock, methane production requires a suitable carbon source, with production yields, chemical processing and energy economics to be assessed.",
+          "consequence": "The actual production and cooling plant cannot be assumed identical to the direct hydrogen/oxygen plant. Preserve the raw-material storage approach wherever justified; compare against pellet-based ISRU on equal resource and energy service boundaries."
+        },
+        {
+          "finding": "Consider cooperative handling by two rail-mounted heavy robot arms and standard hexagonal grip brackets shared with service arms on the central station.",
+          "consequence": "See FSP-SUG-0026. Keep grasping separate from qualified structural tank retention; no assumption of adequate arm capacity or common geometry is made."
+        }
+      ],
+      "evidence_context": [
+        {
+          "source": "NASA NTRS, AIAA conference paper on deep-space technologies, Table 2: Properties of Selected Potential Deep Space Propellants",
+          "url": "https://ntrs.nasa.gov/api/citations/20120006537/downloads/20120006537.pdf",
+          "relevance": "LOX and CH4 liquid densities and approximate normal boiling points used in this illustration; no validation of the craft."
+        }
+      ],
+      "related_ideas": [
+        "FSP-SUG-0024",
+        "FSP-SUG-0026",
+        "FSP-SUG-0013"
+      ],
+      "boundary": "Optional methane matrix concept only; not a current propulsion design, motor selection, qualified tank envelope, coolant design or mission mass budget. No change to approved v3.5.2 architecture, FSP-SILO or HBM work.",
+      "activation_record": null
+    },
+    {
+      "id": "FSP-SUG-0026",
+      "date_added": "2026-12-28",
+      "title": "Cooperative heavy-module handling with shared hexagonal robotic grip interfaces",
+      "domain": "Robotic handling and matrix module interfaces",
+      "status": "parked",
+      "origin": {
+        "source": "Concept-originator discussion on 2026-12-28: use two heavy arms in cooperation for standard cryogenic tank exchange; central service arms remain attached to their service module; consider common hexagonal mounting/grip brackets for both arm types.",
+        "context": "FSP-SUG-0024 and FSP-SUG-0025 exchangeable cryogenic tanks; potentially relevant to other large modules."
+      },
+      "summary": "Explore coordinated tank handling by two large arms on the circular matrix rail network, using a common geometrical family of hexagonal robot grip brackets also accessible to the smaller service arms mounted at the central service station.",
+      "potential_value": [
+        "Potential controlled handling of large or massive removable tanks with one arm supporting and the other controlling orientation; no single-arm handling speed requirement.",
+        "Shared grip geometry can simplify end-effector commonality, component handover and transport to the central service station.",
+        "Common handling principles may extend to cassettes, engine assemblies and industrial modules, without requiring identical structural or load ratings."
+      ],
+      "revisit_when": [
+        "A defined tank/module replacement operation demands heavy cooperative handling or the originator authorizes study.",
+        "Arm and rail geometry, module mass properties, attachment location, handling trajectory, worst-case reaction loads and recovery after loss of one arm are established.",
+        "Grip geometry, capture and release behavior, fault detection, load-class qualification and structural mounts are available for comparison against dedicated handling alternatives."
+      ],
+      "findings_so_far": [
+        {
+          "finding": "Two-robot handling and a shared grip family are separate from the permanent module mounting system.",
+          "concept_sequence": "The two heavy rail-mounted arms would coordinate module movement, stabilization and controlled placement. The smaller service arms remain mounted at the central service module; the large arms can bring components to that station and transfer them via compatible grips. This is a conceptual handling allocation, not a validated operational sequence or an indication that the fixed service arms can reach the corner tanks.",
+          "interface_principles": [
+            "Use common hexagonal interface geometry where feasible, with load-class-specific brackets and end effectors.",
+            "Provide grip accessibility from more than one direction for cooperative handling and fault recovery.",
+            "Separate temporary robotic grasping and capture from the independently qualified permanent structural mount and from specialized cryogenic couplings.",
+            "Assess inertia, arm/rail reaction loads, accuracy, coordination conflicts, liquid slosh, uncertainty in center of mass and fail-safe retention. Low gravity does not remove inertia.",
+            "Investigate independently safe retention of a heavy module after a single arm fault or an equivalent independent safe capture method; not a demonstrated single-arm capacity claim."
+          ],
+          "consequence": "Do not assume two arms can handle every full tank, that the existing brackets already meet the necessary load ratings, or that the service arms should be relocated onto rails. A compatible interface does not alone guarantee cooperative handling, launch qualification or structural safety."
+        }
+      ],
+      "related_ideas": [
+        "FSP-SUG-0024",
+        "FSP-SUG-0025",
+        "FSP-SUG-0022"
+      ],
+      "boundary": "Optional extension of the existing robotic service philosophy to heavy tank exchange; not a new approved arm or bracket specification, change of arm count, service-station placement or master architecture.",
+      "activation_record": null
+    }
+  ],
+  "next_suggestion_id": "FSP-SUG-0027",
+  "change_history": [
+    {
+      "version": "1.0",
+      "date": "2026-12-27",
+      "description": "Created an independent, relevance-gated suggestion register and seeded three related deferred storage ideas. No changes to the approved package, Master, silo working file, Development Log, CAD or public repository."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-27",
+      "description": "Added parked water-vapor RCS alternative FSP-SUG-0004, scoped external flight evidence and revisit conditions. Prior three suggestions and review policy preserved. No change to approved architecture or baseline."
+    },
+    {
+      "version": "1.2",
+      "date": "2026-12-27",
+      "description": "Added parked heated CO2 RCS alternative FSP-SUG-0005 with the proposed six independent corner modules, source-backed ground-test evidence and revisit conditions. Retained the water-vapor alternative, prior entries and review policy unchanged. No baseline or approved package changes."
+    },
+    {
+      "version": "1.3",
+      "date": "2026-12-27",
+      "description": "Clarified the idea-bank role; added risk routing, a short entry template and findings_so_far. Corrected nitrogen from approved reference to study assumption and linked the existing RCS module references. Extended FSP-SUG-0005 to mild CO2. Added energy, heat-loss, plume and frost findings to FSP-SUG-0004. Made the Purpose Manifest reference version-neutral. All IDs and statuses unchanged; no change to baseline or approved package."
+    },
+    {
+      "version": "1.4",
+      "date": "2026-12-27",
+      "description": "Renamed the working register to FSP Idea Bank to reduce ambiguity for new readers and AI conversations. Added explicit reader guidance and reinforced default exclusion from architecture assessments. Preserved all five entries, stable identifiers, entry statuses, technical findings and prior history. Existing JSON entry keys retained for compatibility. No Master, active study, Development Log or approved package changes."
+    },
+    {
+      "version": "1.5",
+      "date": "2026-12-27",
+      "description": "Registered eighteen optional ideas (FSP-SUG-0006 through FSP-SUG-0023) from the cross-document review, with stable IDs, precise source pointers, relevance triggers and scope boundaries. Preserved existing five entries unchanged. No source relocation or approved package revision performed."
+    },
+    {
+      "version": "1.6",
+      "date": "2026-12-27",
+      "description": "Recorded final approved v3.5.1 relocation status and current reference. All 23 technical ideas, findings, IDs and activation states preserved; no new idea or activation."
+    },
+    {
+      "version": "1.7",
+      "date": "2026-12-27",
+      "description": "Added scoped findings to parked FSP-SUG-0013 from FSP-DL-0092. No idea activated, no design or approval change."
+    },
+    {
+      "version": "1.7",
+      "date": "2026-12-27",
+      "description": "Originator approved the independent v1.7 register as a companion to v3.5.2; all 23 ideas and statuses unchanged from candidate. Not a core package member."
+    },
+    {
+      "version": "1.8",
+      "date": "2026-12-28",
+      "description": "Added parked FSP-SUG-0024: LOX/LH2 matrix spacecraft with exchangeable cryogenic tanks, ice-based ISRU and transit power-loss vulnerability. Preserved all previous entries, statuses and historical migration records. No change to the approved v3.5.2 package."
+    },
+    {
+      "version": "1.9",
+      "date": "2026-12-28",
+      "description": "Added parked FSP-SUG-0025 (LOX/CH4 matrix, 325 s conservative sizing) and FSP-SUG-0026 (cooperative heavy-module handling and shared hexagonal grip geometry). Appended findings on LH2 motor heritage, long-dormancy storage and boil-off sensitivity to FSP-SUG-0024. All prior entry statuses and historical migration records retained; no approved package changes."
+    }
+  ],
+  "migration_review": {
+    "date": "2026-12-27",
+    "status": "Registration and approved source-document housekeeping completed for thirteen optional concepts. All twenty-three entries remain non-authoritative; status and technical content unchanged.",
+    "source_snapshot_registry": [
+      {
+        "file": "FSP_Master_Architecture_v3_5_0.json",
+        "sha256": "a9aedf33b6ade15b0e300afa3e5826ad37810b4163f540c3091a8a848425308e",
+        "scope": "approved v3.5.0 package snapshot"
+      },
+      {
+        "file": "FSP_ISRU_Industrial_Architecture_v1_4_1.json",
+        "sha256": "263537e881300f5248f18a299a8d85e4d7ed4dd987dfbfb25e9bb981383a51c0",
+        "scope": "approved v3.5.0 package snapshot"
+      },
+      {
+        "file": "FSP_Cassette_Vehicle_Architecture_v0_1_APPROVED.json",
+        "sha256": "ba9b7893d843f2fe09f81381631a87c89cdb15a2052f89c2340184188610fab3",
+        "scope": "approved v3.5.0 package snapshot"
+      },
+      {
+        "file": "FSP_Development_Log_v1_6_19.json",
+        "sha256": "f8b078f5c25ff37c9c5264cf218d3e66610aa30acc45ecf7af0387bd84f9831d",
+        "scope": "later independent Development Log working revision"
+      }
+    ],
+    "registered_new_count": 18,
+    "registered_ids": [
+      "FSP-SUG-0006",
+      "FSP-SUG-0007",
+      "FSP-SUG-0008",
+      "FSP-SUG-0009",
+      "FSP-SUG-0010",
+      "FSP-SUG-0011",
+      "FSP-SUG-0012",
+      "FSP-SUG-0013",
+      "FSP-SUG-0014",
+      "FSP-SUG-0015",
+      "FSP-SUG-0016",
+      "FSP-SUG-0017",
+      "FSP-SUG-0018",
+      "FSP-SUG-0019",
+      "FSP-SUG-0020",
+      "FSP-SUG-0021",
+      "FSP-SUG-0022",
+      "FSP-SUG-0023"
+    ],
+    "future_candidate_review": "Completed for the approved v3.5.1 scope. Future changes require separate relevance-gated review and approval.",
+    "excluded_from_relocation": [
+      "Current FSP-SILO twelve-vessel study and reference mass assumptions",
+      "FSP-CASSETTE active alternative",
+      "HBM external departure study",
+      "Active robotic service and maintenance architecture",
+      "Bag refill and follower studies",
+      "Articulated extraction-trunk active candidate",
+      "Core ISRU resource, storage, containment and energy needs",
+      "Passive survivability, autonomous recovery, failure containment and planetary safety",
+      "Industrial evidence, Space Economy Perspectives and historical archive"
+    ],
+    "source_boundary": "Original pinned v3.5.0 and later working log sources are immutable historical provenance. Migration was approved in v3.5.1; v3.5.2 is the current conceptual baseline. The Idea Bank does not override it.",
+    "approved_release": "FSP_JSON_Package_Manifest_v3_5_1.json",
+    "approval_record": {
+      "date": "2026-12-27",
+      "approved_by": "Øystein Glømmi",
+      "authorization": "Explicit concept-originator approval in project conversation on 2026-12-27: “Ok godkjent”.",
+      "source_candidate_manifest": {
+        "file": "FSP_JSON_Package_Manifest_v3_5_1_CANDIDATE.json",
+        "sha256": "712b7593ebc5ef44064a0902df10ba22349b08c6e6cfd63c85b172fa498dc41b",
+        "size_bytes": 14649,
+        "library_file_id": "libfile_fde3_f-4ba3e2fb896c819199320f2222306aec_3412496c49588191aff3a917ba3b8e29"
+      },
+      "candidate_documentary_review": {
+        "file": "FSP_JSON_Package_v3_5_1_Candidate_Documentary_Review.json",
+        "sha256": "0e28b3eacf263372ce593c50dd68af1c9b67c62dde9053ef43adec03df57f880",
+        "size_bytes": 14697,
+        "library_file_id": "libfile_fde3_f-fc244ac0f6c48191bf7bf877f9bbbe2c_3412496c49588191aff3a917ba3b8e29"
+      }
+    },
+    "relocated_idea_ids": [
+      "FSP-SUG-0006",
+      "FSP-SUG-0007",
+      "FSP-SUG-0008",
+      "FSP-SUG-0009",
+      "FSP-SUG-0010",
+      "FSP-SUG-0011",
+      "FSP-SUG-0012",
+      "FSP-SUG-0013",
+      "FSP-SUG-0014",
+      "FSP-SUG-0015",
+      "FSP-SUG-0016",
+      "FSP-SUG-0017",
+      "FSP-SUG-0021"
+    ],
+    "approved_document_snapshots": [
+      {
+        "file": "FSP_Master_Architecture_v3_5_1.json",
+        "sha256": "f8a2abd8d3a72f65b911fcdfb9ba72cdbb364318ca336d8a20fb867506fe296a",
+        "size_bytes": 178393
+      },
+      {
+        "file": "FSP_Cassette_Vehicle_Architecture_v0_2_APPROVED.json",
+        "sha256": "817187a5cc45de0c7890723f77463f2e08903011aa57f0d8540afcc0139494fe",
+        "size_bytes": 42222,
+        "library_file_id": "libfile_fde3_f-506b5be18e148191a5d2e26022d56414_3412496c49588191aff3a917ba3b8e29"
+      },
+      {
+        "file": "FSP_ISRU_Industrial_Architecture_v1_4_2.json",
+        "sha256": "63c0dea6753d83719de9bedee4349af907bf51ffa9bef9a558fe3c10ecd965e3",
+        "size_bytes": 89579,
+        "library_file_id": "libfile_fde3_f-b61111105664819182e188d9225d2084_3412496c49588191aff3a917ba3b8e29"
+      }
+    ],
+    "log_only_new_idea_ids": [
+      "FSP-SUG-0018",
+      "FSP-SUG-0019",
+      "FSP-SUG-0020",
+      "FSP-SUG-0022",
+      "FSP-SUG-0023"
+    ]
+  }
+}
