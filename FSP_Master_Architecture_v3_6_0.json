@@ -1,0 +1,2424 @@
+{
+  "document_id": "FSP_Master_Architecture_v3_6_0",
+  "version": "3.6.0",
+  "revision_status": "Approved conceptual documentation baseline v3.6.0 promoted from exact R2 after critical R1 review and R2 documentary corrections.",
+  "date": "2026-12-29",
+  "language": "en",
+  "concept_originator": "Øystein Glømmi",
+  "status": "Approved conceptual documentation baseline v3.6.0, 2026-12-29; no engineering validation or new technical design selection. Three equal-standing propulsion studies; cassette spacecraft archived; source-era study values unchanged.",
+  "purpose": "The primary purpose of FSP is to enable the establishment and progressive expansion of industrial capability on asteroids and other small bodies. Modular robotically serviceable spacecraft are logistics and service assets that may become part of industrial infrastructure. Compare three competing propulsion branches at equivalent complete mission, lifecycle, industrial independence and safety boundaries; no predetermined winner.",
+  "mission_scope": {
+    "primary": "Establishment and progressive expansion of asteroid industrial capability; transport of industrial equipment, resources and inventories between suitable industrial nodes.",
+    "secondary": "Lunar and other small-body industrial applications where independently feasible and useful.",
+    "not_primary": [
+      "Earth surface launch replacement",
+      "General crewed planetary transport",
+      "Maximum engine performance as a standalone objective"
+    ],
+    "transport_asset_role": "A vehicle can contribute to industrial infrastructure through qualified reuse, servicing, conversion or materials recovery. Count flight mass and post-arrival utility separately.",
+    "transport_legs": "Use mission-dependent suitable external transport stages where appropriate; FSP propulsion need not serve every leg.",
+    "performance_philosophy": "Optimize useful industrial delivery, reliable lifetime transport and safe operation; pursue higher achievable specific impulse when it does not compromise reliability, redundancy, maintainability, safety or lifecycle economics. Conservative vacuum Isp design-study assumptions deliberately avoid dependence on peak performance, leaving engineering freedom to prioritize redundant and robust components, fault isolation, generous margins, accessible servicing and less demanding operation where justified. Low Isp is not a design objective, a ceiling, a measured capability, or a guarantee of reliability. Demonstrate any claimed benefit in the complete system. Redundancy has mass, energy and integration costs, and lower Isp increases propellant required at fixed mission delta-v. Do not claim a lower Isp by itself creates redundancy or a closed mass margin; budget actual redundancy, thermal systems, losses, reserves, spares and common-mode protection separately. Welcome improved qualified performance and compare sensitivity at equivalent mission and lifecycle boundaries; never penalize a ship solely for exceeding its reference Isp.",
+    "qualification_boundary": "No specific material formulation, production recipe, engineering readiness, reliability, local production, achieved performance or mission feasibility established.",
+    "propulsion_vehicle_scope": "Three peer propulsion branches on a shared configurable modular industrial spacecraft architecture: FSP-SILO, FSP-METHANE and FSP-HYDROGEN. The FSP name is retained from its pellet origin; solid propulsion is no longer a condition of belonging to the platform. No rename or claim of vehicle interchangeability."
+  },
+  "revision_provenance": {
+    "immediate_parent": {
+      "file": "FSP_Master_Architecture_v3_6_0_CANDIDATE_R2.json",
+      "sha256": "af8b27feda5df54f86b905ab08b44295284d44cc054cef0ee8c486c713fae687",
+      "size_bytes": 174264
+    },
+    "promotion_authorization": {
+      "status": "approved_conceptual_documentation_baseline",
+      "package_promotion": true,
+      "engineering_validation": false,
+      "approved_by": "Øystein Glømmi (concept originator)",
+      "approval_date": "2026-12-29",
+      "originator_authorization": "Ok godkjent",
+      "source_candidate": {
+        "manifest": {
+          "file": "FSP_JSON_Package_Manifest_v3_6_0_CANDIDATE_R2.json",
+          "sha256": "bbdb06401f3cc795252b16c7693cd058f34efc5ab2a7904838ec73a3cf5d2a44",
+          "size_bytes": 12556
+        },
+        "distribution": {
+          "file": "FSP_JSON_Distribution_v3_6_0_CANDIDATE_R2.zip",
+          "sha256": "e7f542e95cfcb9128ed3b179dc3bca68cfb965d976245129b4e48890c9e37a84",
+          "size_bytes": 375689
+        }
+      },
+      "scope": "Promote reviewed R2 as conceptual documentation baseline v3.6.0: three equal-standing vehicle development branches, cassette spacecraft dormant in FSP-ARC-0008, industrial general-purpose cassette logistics retained. Conservative Isp provides engineering latitude for redundancy and reliability; low Isp is not an objective or a guarantee of reliability. No new design, engineering qualification, selected winner, CAD or human-facing document changes."
+    },
+    "scope": "Promotion metadata, authority and exact references only; technical study values and open qualification preserved.",
+    "previous_revision_provenance": {
+      "immediate_parent": {
+        "file": "FSP_Master_Architecture_v3_6_0_CANDIDATE_R1.json",
+        "sha256": "e4b5f6b65e6ab8c36d3ea0c91d84d7778f56a5908fdbbb0f8ccc64d2de003018",
+        "size_bytes": 166169
+      },
+      "review_authorization": "Originator authorized critical R1 review on 2026-12-29 (“Ok kjør på”). R2 is a proposed documentary correction candidate implementing scoped findings for review, not an approved baseline or engineering design decision. The original scope remains the three peer variants, archived cassette spacecraft, conservative Isp philosophy.",
+      "scope": "Three peer studies and proposed cassette spacecraft retirement, R2 corrections following critical review. Reference Isp, nominal payload/propellant inputs and source-era numerical studies unchanged.",
+      "previous_revision_provenance": {
+        "immediate_parent": {
+          "file": "FSP_Master_Architecture_v3_5_2.json",
+          "sha256": "c3e046a66df58020e2d23dd52083782559895ef6a7aca9a51c5efd518619dd3a",
+          "size_bytes": 177146
+        },
+        "parent_approved_package": "FSP_JSON_Package_Manifest_v3_5_2.json",
+        "originator_direction": "2026-12-29 originator requests hydrogen and methane variants advanced from Idea Bank as equal-standing competitors, cassette spacecraft archived, conservative Isp as engineering freedom for redundancy, not desire for low Isp. Authorized preparation: “Ok vi starter prossessen”; authorized coordinated Candidate R1: “Ok neste steg”. Exact package promotion requires separate explicit approval.",
+        "scope": "Three coequal propulsion vehicle studies; cassette spacecraft dormant on promotion; conservative Isp rationale, common platform and domain references reconciled.",
+        "previous_revision_provenance": {
+          "immediate_parent": {
+            "file": "FSP_Master_Architecture_v3_5_1.json",
+            "sha256": "f8a2abd8d3a72f65b911fcdfb9ba72cdbb364318ca336d8a20fb867506fe296a",
+            "size_bytes": 178393,
+            "library_file_id": "libfile_fde3_f-1b6e09a17e04819180c16451829185e8_3412496c49588191aff3a917ba3b8e29"
+          },
+          "frozen_manifest": {
+            "file": "FSP_JSON_Package_Manifest_v3_5_1.json",
+            "sha256": "a3edb83304c6119707b212d97fd04ff9f92504d55e8b4c9659253d0325019359",
+            "size_bytes": 16590
+          },
+          "authorization": "Originator authorized preparing the coordinated revision in conversation on 2026-12-27: “ok kjør på”. Exact package promotion requires separate explicit approval under the existing change-control policy.",
+          "scope": "Document existing FSP industrial propellant-selection rationale and proposed assessment criteria; preserve the active vehicle variants, reference values, mass ledgers, unqualified chemistry and all existing engineering gates. No new selected production method, material, container or hardware.",
+          "source_discussion": "Originator and external AI desk review (FSP-DL-0092), following review of approved package v3.5.1; subsequent assistant arithmetic and limited source checks. The immutable parent retains earlier full provenance and approval.",
+          "promotion": {
+            "status": "approved_conceptual_documentation_baseline",
+            "date": "2026-12-27",
+            "approved_by": "Øystein Glømmi",
+            "authorization": "Explicit concept-originator approval in project conversation: “Ok godkjent”.",
+            "scope": "Approved conceptual documentation package v3.5.2: explicit industrial propellant-selection rationale and assessment framing, including the Earth-supplied HBM versus permanent asteroid industry boundary. Engineering validation, new hardware, chemistry, mass, performance, safety claims and mission authorization are excluded; deferred ideas stay non-authoritative.",
+            "engineering_validation": false,
+            "package_promotion": true,
+            "source_candidate": {
+              "file": "FSP_Master_Architecture_v3_5_2_CANDIDATE_R1.json",
+              "sha256": "f934169e4a9c8ed651734fbd450d05a865372affd3fee7c001a0212448210f24",
+              "size_bytes": 174033,
+              "library_file_id": "libfile_fde3_f-c3321ec92ed08191ba37548a2fb6d7b4_3412496c49588191aff3a917ba3b8e29"
+            },
+            "source_candidate_manifest": {
+              "file": "FSP_JSON_Package_Manifest_v3_5_2_CANDIDATE.json",
+              "sha256": "9d67434ce9a7a10b1fe5c2d25c94eb7e627a05eb904c08587a0066d9a9efcfa8",
+              "size_bytes": 14355,
+              "library_file_id": "libfile_fde3_f-47df9a94635c8191a2b27bbc3954cb73_3412496c49588191aff3a917ba3b8e29"
+            }
+          }
+        }
+      }
+    }
+  },
+  "project_philosophy": {
+    "status": "project intent; approved by concept originator on 2026-11-20; not a technical feasibility claim",
+    "development_intent": "FSP is an open architectural starting point for research and independent development of long-duration in-space logistics enabling asteroid industrial establishment. Individual components can be improved, substituted or rejected through evidence and documented review; the architecture is not a final engineering solution.",
+    "community_invitation": "The concept is offered for independent evaluation, adaptation and improvement. Its value may ultimately lie not in the complete architecture proposed here, but in individual principles that others can develop further.",
+    "architectural_flexibility": "Individual propulsion, propellant, industrial-container and spacecraft implementations may be modified, substituted or rejected as evidence develops; document changes and do not present derivatives as validated solely by association with FSP.",
+    "intellectual_property_boundary": "Open to research, criticism and technical development describes project intent only. It is not an open-source license, public-domain dedication, patent grant or waiver of rights. Any explicit license or intellectual-property permissions require a separate decision.",
+    "governance_note": "Project philosophy guides presentation and collaboration but does not override evidence, safety, validated physics, or approved technical definitions.",
+    "seed_intent": "The purpose is to plant a seed that can grow and develop within the spaceflight community. The concept may be valuable through its individual principles even if its original complete implementation is replaced.",
+    "distributed_development_candidate": {
+      "status": "Approved conceptual collaboration principle; no engineering validation, quantified benefit, open-source license or public release authorization implied.",
+      "objective": "Invite independent engineers, industrial suppliers, universities, researchers, skilled practitioners and individual hobbyists worldwide to propose and improve bounded FSP technologies.",
+      "principles": [
+        "Publish clearly scoped challenges and relevant illustrative models, interface definitions and acceptance criteria where appropriate.",
+        "Standardize qualified external interfaces rather than prescribing every internal technical solution.",
+        "Encourage competing approaches, parallel investigation, evidence sharing and constructive criticism.",
+        "Use documented review, reproducible evidence and professional safety and engineering qualification before accepting any solution for operation.",
+        "No implied open-source license, patent grant, public-domain dedication or mandatory public release; intellectual-property decisions remain separate."
+      ],
+      "examples": [
+        "Industrial container and exchangeable propulsion/tank module interfaces and robotic handling",
+        "Solid-material logistics, wear and contamination control",
+        "Inspection, maintenance and industrial interfaces",
+        "Structural packaging and mission planning"
+      ],
+      "boundary": "Broader participation may improve the solution space and distribute research effort, but neither lower cost nor faster development is guaranteed. No unqualified contributions become design requirements."
+    }
+  },
+  "governance": {
+    "authority_order": [
+      "validated evidence for physical claims",
+      "approved master semantic baseline for definitions and scope",
+      "domain-specific documents within delegated scope",
+      "reference cases and strategic hypotheses",
+      "historical versions"
+    ],
+    "change_control": "Stable IDs; record changes and sources; resolve conflicts explicitly; author approval before promotion. No metric or hypothesis is upgraded to evidence by metadata. Candidate changes must not silently overwrite historical source records; distinguish approved working references from proposed solutions.",
+    "status_taxonomy": {
+      "locked": "definitional architecture rule, not proof of feasibility",
+      "configurable": "implementation-dependent",
+      "hypothetical": "requires evidence",
+      "open": "not resolved",
+      "chosen_working_reference": "Selected for reference-case exploration, not verified design or a universal requirement.",
+      "illustrative_estimate": "Arithmetic or provisional allocation; not an engineering estimate supported by testing.",
+      "future_option": "Non-binding longer-term consideration; not a current requirement.",
+      "peer_study_variant": "Equal architectural standing and independent active study scope on explicit package promotion; not equal maturity, readiness, resource allocation or performance.",
+      "primary_development_variant": "Historical or future explicit priority status; no current peer branch carries it in this candidate. Not an engineering endorsement.",
+      "active_alternative_variant": "Historical or future separately selected active alternative status; the three current proposed branches instead carry peer_study_variant.",
+      "parked_idea": "Optional non-authoritative Idea Bank entry. Not an active design, required development task, or current capability; consult only for a specific relevant question or explicit request.",
+      "archived_vehicle": "Dormant or historical flight-vehicle study retained for traceability and possible explicitly approved reconsideration; no active design authority."
+    },
+    "source_precedence": {
+      "core": "Core v2.1 supersedes Core v2.0 for shared definitions",
+      "C": "Historical directional fuel-cassette source; no flight-cassette mandate in active peer fleet. Preserve applicable general-purpose industrial handling interfaces and qualify cargo compatibility independently.",
+      "B": "Historical vehicle implementation source; original geometry, mass and mechanisms do not define current peer branches. v3.5.2 remains frozen as historical baseline; v3.6.0 is the current approved conceptual baseline.",
+      "D": "reconnaissance mission layer only",
+      "E": "logistics comparison layer only",
+      "business": "business framing, no technical authority",
+      "legacy": "historical only; no automatic reinstatement",
+      "archive": "Historical and dormant concepts only. Source-era values and embedded references resolve against the pinned original; never use archive entries as active requirements."
+    },
+    "mass_accounting": {
+      "status": "common accounting convention for all active reference cases",
+      "dry_mass": "Permanent spacecraft hardware, including selected installed empty solid-storage vessels or cryogenic tanks, tank supports/insulation/thermal and power systems, propulsion/feed/pressurization, RCS, structure, robotics and service hardware; exclude propellant and separately tracked consumables. Assign all carried containers and spares their actual flight role; count once.",
+      "payload": "Transported research, industrial equipment and its dedicated support systems; not permanent vehicle equipment.",
+      "main_propellant": "Total nominal vehicle-specific propellant inventory across independent contained categories; distinguish accessible usable inventory, trapped/residual or discarded inventory, net boil-off/vent loss, separate reserves and other consumables.",
+      "rcs_consumables": "RCS gas or other consumable propellant, separate from dry hardware.",
+      "feed_and_other_consumables": "Carrier, purge, protective or other gas if selected, and other expendable supplies; separate from RCS unless commonality is actually selected and accounted once.",
+      "temporary_and_staging_mass": "Departure stages, their consumables, temporary assembly equipment and launch packaging separately identified. Count every item actually delivered to LEO once.",
+      "boundary": "Reference mission ideal calculations omit unallocated consumables and temporary equipment; they are not full launch manifests. Avoid double counting retained equipment or shared systems.",
+      "industrial_delivery_value": "Post-arrival useful hardware, materials and conventional cargo are an economic outcome, not a new flight mass category. Count every item once; assess actual recoverable fraction, quality and utility after arrival. Payload-integrated structure remains in its declared flight mass category; no double counting.",
+      "dual_use_inventory": "Manifest spare parts once by their assigned flight role; record post-arrival industrial value separately. Distinguish permanent vehicle hardware, carried recovery spares, payload-specific fixtures and consumables; do not credit the same part as both flight payload and spare mass.",
+      "variant_rule": "Use independent complete ledgers at a common mission and useful-output boundary. No cassette-era hardware post, silo allocation, mass target, tank volume or coolant system automatically transfers. Include structure, mounts, service equipment, feeding, power/thermal systems, fault-tolerant hardware, reserve/loss allowances and mission-specific staging/cargo equipment."
+    },
+    "active_reference_registry": {
+      "status": "Candidate shared references and explicit variant-scoped propulsion reference IDs. Cassette-specific reference IDs resolve to archive only.",
+      "pointer_syntax": "RFC 6901 local JSON Pointer string, or object with logical_document_id and section_pointer resolving against the corresponding reviewed variant document.",
+      "references": {
+        "STANDARD_DRY_T": "/domain_modules/vehicle_reference/planning_values/stage_2_dry_mass_tonnes_target",
+        "PROTOTYPE_DRY_T": "/domain_modules/vehicle_reference/planning_values/first_lunar_demonstrator_dry_mass_tonnes_target",
+        "REFERENCE_PAYLOAD_T": "/domain_modules/vehicle_reference/planning_values/payload_tonnes",
+        "SILO_NOMINAL_PELLETS_T": "/domain_modules/vehicle_reference/planning_values/nominal_pellet_load_tonnes",
+        "FSP_SILO_ISP_S": "/domain_modules/vehicle_reference/planning_values/reference_isp_seconds",
+        "FSP_METHANE_ISP_S": "/domain_modules/vehicle_reference/planning_values/cryogenic_reference_isp_vacuum_s/FSP-METHANE",
+        "FSP_HYDROGEN_ISP_S": "/domain_modules/vehicle_reference/planning_values/cryogenic_reference_isp_vacuum_s/FSP-HYDROGEN"
+      },
+      "rule": "70 t fleet dry and 50 t useful payload are illustrative matched-study inputs; 50 t first-demonstrator dry target is an inherited distinct lunar/prototype case, not a shared mandatory dry mass. Silo-only 400 t nominal inventory and 220 s Isp; methane 325 s and hydrogen 400 s conservative studies. Independent actual masses, losses, reserves and mission boundaries required. No low-performance goal or reliability guarantee.",
+      "variant_scope": {
+        "shared_comparison_assumptions": [
+          "STANDARD_DRY_T",
+          "REFERENCE_PAYLOAD_T"
+        ],
+        "FSP-SILO": [
+          "SILO_NOMINAL_PELLETS_T",
+          "FSP_SILO_ISP_S"
+        ],
+        "FSP-METHANE": [
+          "FSP_METHANE_ISP_S"
+        ],
+        "FSP-HYDROGEN": [
+          "FSP_HYDROGEN_ISP_S"
+        ],
+        "legacy_scoped_aliases": {
+          "STANDARD_PELLETS_T": "SILO_NOMINAL_PELLETS_T",
+          "FSP_ISP_S": "FSP_SILO_ISP_S"
+        },
+        "archived_cassette_reference_only": [
+          "STANDARD_EMPTY_CASSETTE_KG",
+          "STANDARD_TOWER_COUNT",
+          "STANDARD_CASSETTE_CAPACITY_T",
+          "STANDARD_CASSETTE_COUNT"
+        ],
+        "storage_architecture_ref": "/domain_modules/storage_variant_architecture",
+        "boundary": "Aliases preserve established pointers for source-era and silo comparison compatibility, not current universal propellant assumptions. Archived cassette arithmetic resolves against source-era snapshot.",
+        "mission_specific_study_refs": [
+          "PROTOTYPE_DRY_T"
+        ],
+        "legacy_scoped_alias_resolution": "Old IDs STANDARD_PELLETS_T and FSP_ISP_S are source-era/silo compatibility aliases only; resolve via the named silo IDs when working with relevant silo comparisons, never a family-wide Isp or propellant input. To reproduce original cassette calculations resolve against the pinned historical source registry."
+      },
+      "resolution_policy": "Resolve active typed logical IDs through candidate manifest and exact selected files; history against pinned source snapshots/archived objects. Do not substitute unrelated versions before explicit promotion.",
+      "historical_reference_registry": {
+        "M_FSP_STAGE_ISP_S": {
+          "logical_document_id": "FSP_Architecture_Archive",
+          "section_pointer": "/entries/0",
+          "archive_id": "FSP-ARC-0001",
+          "status": "historical; excluded from active shared comparisons"
+        },
+        "STANDARD_EMPTY_CASSETTE_KG": {
+          "logical_document_id": "FSP_Architecture_Archive",
+          "section_pointer": "/entries/7/retained_context/cassette_vehicle_snapshot/fuel_cassette/reference_dimensions/empty_mass_kg_working_reference",
+          "archive_id": "FSP-ARC-0008",
+          "status": "historical only; not a live vehicle requirement"
+        },
+        "STANDARD_TOWER_COUNT": {
+          "logical_document_id": "FSP_Architecture_Archive",
+          "section_pointer": "/entries/7/retained_context/cassette_vehicle_snapshot/vehicle_design/legacy_geometry/tower_count",
+          "archive_id": "FSP-ARC-0008",
+          "status": "historical only; not a live vehicle requirement"
+        },
+        "STANDARD_CASSETTE_CAPACITY_T": {
+          "logical_document_id": "FSP_Architecture_Archive",
+          "section_pointer": "/entries/7/retained_context/cassette_vehicle_snapshot/fuel_cassette/reference_dimensions/illustrative_capacity_t",
+          "archive_id": "FSP-ARC-0008",
+          "status": "historical only; not a live vehicle requirement"
+        },
+        "STANDARD_CASSETTE_COUNT": {
+          "logical_document_id": "FSP_Architecture_Archive",
+          "section_pointer": "/entries/7/retained_context/cassette_vehicle_snapshot/vehicle_design/legacy_geometry/active_loaded_cassette_positions",
+          "archive_id": "FSP-ARC-0008",
+          "status": "historical only; not a live vehicle requirement"
+        }
+      }
+    },
+    "technology_risk_assessment_principle": {
+      "status": "governing_review_principle",
+      "core_principle": "Absence of technological validation is not evidence of high engineering difficulty.",
+      "assessment_requirements": [
+        "Distinguish technological maturity from engineering complexity.",
+        "Distinguish documented technical problems from assumed technical problems.",
+        "Recognize relevant experience from established terrestrial industries.",
+        "Do not assume that adaptation to vacuum and microgravity necessarily requires technological breakthroughs.",
+        "Do not assign high or low engineering difficulty without sufficient evidence.",
+        "Compare competing architectures at equivalent system boundaries and under equivalent mission conditions.",
+        "Apply the same evidentiary standards to FSP and competing technologies."
+      ],
+      "industrial_expertise": {
+        "principle": "Existing industrial expertise may substantially reduce development complexity.",
+        "relevant_domains": [
+          "Solid propellant manufacturing",
+          "Bulk material handling",
+          "Industrial pellet production",
+          "Industrial grinding",
+          "Coal gasification",
+          "Pressurized industrial processes",
+          "Industrial robotics"
+        ],
+        "limitation": "Transferable expertise does not constitute validation of the integrated FSP system.",
+        "companion_document_id": "FSP_Industrial_Knowledge_Base"
+      },
+      "current_assessment": {
+        "engineering_difficulty": "Not sufficiently quantified",
+        "integration_risk": "Unresolved",
+        "specialist_review": "Required",
+        "experimental_validation": "Required"
+      },
+      "reviewer_instruction": "Challenge unsupported pessimistic assumptions as rigorously as unsupported optimistic assumptions."
+    },
+    "domain_document_index": {
+      "status": "Approved v3.6.0 domain selections, exact files and hashes pinned by manifest.",
+      "principle": "Master owns shared platform, application scope, interfaces, reference governance and comparison basis. Vehicle documents own variant design; ISRU stationary industrial systems; IKB detailed evidence/competence; SEP contextual economic hypotheses; Development Log working history; Architecture Archive dormant and historical concepts. Idea Bank maintains unselected optional ideas outside the default architecture assessment.",
+      "cross_reference_policy": "Resolve active logical references against exact approved v3.6.0 manifest selections. Archive/source-era links have historical scope. Independent Purpose Manifest, Idea Bank and critical review are not core active owners.",
+      "domains": {
+        "isru_architecture": {
+          "logical_document_id": "FSP_ISRU_Industrial_Architecture",
+          "scope": "Distributed asteroid industry, resource extraction and pretreatment, raw material logistics, chemical intermediates, process machinery, industrial energy, industrial maintenance interfaces and cross-domain evidence.",
+          "master_scope": "Shared spacecraft interfaces, transport and deployment capabilities, interoperability, maintenance support and high-level industrial principles. Shared ship-to-site storage and transfer interfaces only; stationary silo, polymer container and flexible bulk storage implementation details remain ISRU-owned.",
+          "authority_boundary": "ISRU-owned optional technologies do not become FSP spacecraft requirements by reference.",
+          "status": "Approved v3.6.0 selection; conceptual scope only.",
+          "approved_package_selection": {
+            "file": "FSP_ISRU_Industrial_Architecture_v1_4_4.json",
+            "sha256": "e583d38a275cad39edd8fab012e81581dc9451e6b90b07c9c6478453cf12a8aa",
+            "size_bytes": 103542,
+            "version": "1.4.4"
+          }
+        },
+        "industrial_knowledge_base": {
+          "logical_document_id": "FSP_Industrial_Knowledge_Base",
+          "scope": "Industrial competence, documented terrestrial analogues, source records and transfer limitations.",
+          "authority_boundary": "IKB owns detailed industrial definitions, evidence source metadata and transfer limitations. Master contains a concise contextual summary only.",
+          "status": "Approved v3.6.0 selection; conceptual scope only.",
+          "approved_package_selection": {
+            "file": "FSP_Industrial_Knowledge_Base_v0_6_1.json",
+            "sha256": "444452ffac257dc72395746b4abc24605654269954435f88684ff1f8b66280c4",
+            "size_bytes": 62837,
+            "version": "0.6.1"
+          }
+        },
+        "space_economy_perspectives": {
+          "logical_document_id": "FSP_Space_Economy_Perspectives",
+          "scope": "Long-term economic and industrial scenarios; non-binding, not technical authority.",
+          "status": "Approved v3.6.0 selection; conceptual scope only.",
+          "approved_package_selection": {
+            "file": "FSP_Space_Economy_Perspectives_v1_7.json",
+            "sha256": "938a5138ebc16a324ed047ed3e92d306356ba6ab70782f101aee6f976322b9a6",
+            "size_bytes": 97971,
+            "version": "1.7"
+          }
+        },
+        "development_log": {
+          "logical_document_id": "FSP_Development_Log",
+          "scope": "Development history, open alternatives, unresolved engineering tasks and decisions.",
+          "status": "Approved v3.6.0 selection; conceptual scope only.",
+          "approved_package_selection": {
+            "file": "FSP_Development_Log_v1_6_26.json",
+            "version": "1.6.26",
+            "note": "Exact checksum pinned by manifest; avoid circular hash dependence."
+          }
+        },
+        "cad_layouts": {
+          "logical_document_id": "FSP_CAD_and_Layout_References",
+          "scope": "Illustrative geometry, packaging and interface-development references; no qualification by CAD alone.",
+          "version_status": "Illustrative reference only; no revised CAD for any new configuration."
+        },
+        "silo_vehicle_architecture": {
+          "logical_document_id": "FSP_Silo_Vehicle_Architecture",
+          "scope": "Bulk-silo vehicle design, storage geometry, independent mass ledger, service and validation.",
+          "authority_boundary": "Variant-owned design details; shared interfaces and standards remain Master-owned; no automatic adoption of future versions.",
+          "status": "Approved v3.6.0 selection; conceptual scope only.",
+          "approved_package_selection": {
+            "file": "FSP_Silo_Vehicle_Architecture_v0_6.json",
+            "sha256": "26000e329e450ee2a019c3f6d5577294f390213c339af5e43a75326a5f5695da",
+            "size_bytes": 69910,
+            "version": "0.6"
+          }
+        },
+        "architecture_archive": {
+          "logical_document_id": "FSP_Architecture_Archive",
+          "scope": "Dormant/retired concepts, historical reference cases and archival provenance; non-normative.",
+          "status": "Approved v3.6.0 selection; conceptual scope only.",
+          "approved_package_selection": {
+            "file": "FSP_Architecture_Archive_v1_2.json",
+            "sha256": "3043d2f9c0a0e71a977dd820ca663aa855534e7fd0e7dc2e6c1e9af02fb3ea56",
+            "size_bytes": 306241,
+            "version": "1.2"
+          }
+        },
+        "idea_bank": {
+          "logical_document_id": "FSP_Idea_Bank",
+          "scope": "Parked alternatives and optional ideas, including relevant prior findings and source provenance.",
+          "authority_boundary": "Non-authoritative; not a requirement, development backlog, evidence of implementation or approved package member. Do not consult by default; identify individual ideas only when relevant or explicitly requested. Real risks, independent criticism and evidence stay in scope.",
+          "version_status": "Independent FSP_Idea_Bank_v1_11.json; two scoped concepts incorporated in approved peer owners; other ideas remain parked; not core member."
+        },
+        "purpose_manifest": {
+          "logical_document_id": "FSP_00_Purpose_Manifest",
+          "scope": "Read-first project intent, mission scope and review guidance.",
+          "authority_boundary": "Independent interpretive companion; does not supersede the Master or the approved package manifest.",
+          "version_status": "Independent FSP_00_Purpose_Manifest_v1_4.json; approved-baseline read-first orientation; not core member."
+        },
+        "hydrogen_vehicle_architecture": {
+          "logical_document_id": "FSP_Hydrogen_Vehicle_Architecture",
+          "scope": "Independent peer propulsion/storage, tank exchange, local feed, thermal, structural, service and open mass/validation study.",
+          "authority_boundary": "Owner of branch-specific design, not common family rules.",
+          "status": "Approved v3.6.0 selection; conceptual scope only.",
+          "approved_package_selection": {
+            "file": "FSP_Hydrogen_Vehicle_Architecture_v0_1.json",
+            "sha256": "c1eec3a2f917a320431fa5ee8a804504cc826c2496b8502619e761878370de13",
+            "size_bytes": 31222,
+            "version": "0.1"
+          }
+        },
+        "methane_vehicle_architecture": {
+          "logical_document_id": "FSP_Methane_Vehicle_Architecture",
+          "scope": "Independent peer propulsion/storage, tank exchange, local feed, thermal, structural, service and open mass/validation study.",
+          "authority_boundary": "Owner of branch-specific design, not common family rules.",
+          "status": "Approved v3.6.0 selection; conceptual scope only.",
+          "approved_package_selection": {
+            "file": "FSP_Methane_Vehicle_Architecture_v0_1.json",
+            "sha256": "ae6852e8faa3caf2926d8e095c09b9c9ec209e2666081967f9382d6ca8406216",
+            "size_bytes": 24462,
+            "version": "0.1"
+          }
+        },
+        "archived_cassette_vehicle": {
+          "scope": "Historical index only; resolves via archive_ref to the one archive owner; no second active logical document.",
+          "archive_ref": {
+            "logical_document_id": "FSP_Architecture_Archive",
+            "section_pointer": "/entries/7/retained_context/cassette_vehicle_snapshot",
+            "archive_id": "FSP-ARC-0008"
+          }
+        }
+      },
+      "previous_index_source": {
+        "file": "FSP_Master_Architecture_v3_5_2.json",
+        "sha256": "c3e046a66df58020e2d23dd52083782559895ef6a7aca9a51c5efd518619dd3a",
+        "size_bytes": 177146
+      }
+    }
+  },
+  "active_core": {
+    "semantic_locks": {
+      "fsp_project_meaning": "FSP open asteroid-industry logistics architecture; historically originated as fuel-solid-pellet concept, now three competing propulsion implementations sharing modular industrial principles.",
+      "baseline_propellant_unit": "Variant-owned. Hard-coated pellet or granule is particular to the FSP-SILO research branch; cryogenic variants use separately qualified liquid inventory.",
+      "fuel_and_oxidizer_relationship": "Variant-specific independent contained fuel and oxidizer inventory. Silo uses separate solid categories; non-hypergolic behavior is an unqualified study objective. Methane and hydrogen alternatives study separate fuel/oxygen cryogenic tanks. Compatibility, containment and process/vehicle behavior require independent qualification.",
+      "not_free_dust_storage": true,
+      "dust_creation_rule": "For silo only: no storage of loose fine propellant dust in baseline study; any size reduction is just-in-time when chosen and qualified. Required processing degree remains open.",
+      "storage_claim_limit": "For silo only: near-zero loss depends on low-vapor-pressure stable solid feedstocks and validated surface engineering, not pelletization alone. Cryogenic variants independently evaluate thermal ingress, pressure, boil-off/net vent loss and minimum safe unpowered hold interval.",
+      "status_boundary": "Performance ranges are conceptual until validated by test data.",
+      "pellet_rule_scope": "The dust, pelletization and solid-storage conditions below apply only to solid inventory research (FSP-SILO); not fluid propulsion constraints. No solid or cryogenic storage safety/lifetime claim by definition."
+    },
+    "core_architecture": {
+      "primary_environment": "Asteroid industrial establishment and in-space logistics between industrial nodes; lunar or other small-body applications are secondary when feasible.",
+      "not_primary_target": "Earth launch replacement",
+      "storage_model": "Contained traceable inventory with independent compatibility, fault isolation and qualified handling; separate solid vessels for FSP-SILO, separate cryogenic fuel/oxygen tanks and possible exchangeable modules for hydrogen/methane. Industrial cassettes remain compatible general cargo logistics, not mandatory flight propellant containers.",
+      "processing_model": "Variant-specific qualified preparation/feed and handling. Silo pellet processing is one unqualified approach, not a common operating method; cryogenic branches independently assess thermal/feed conditioning. No selected process parameters.",
+      "engine_model": "Independently isolatable, serviceable propulsion groups where qualified. Count/configuration and operating principle are variant-specific.",
+      "preferred_combustion_interface": "Independent local feed and propulsion functions where justified; avoid common-mode failures and qualify safe isolation/restart, servicing and handling for relevant propellant.",
+      "avoid": [
+        "uncontained loose fine propellant dust in the solid branch",
+        "a single common feed, power/thermal or other bottleneck where mission reliability requires fault containment",
+        "treating one vehicle's engine count as a universal FSP rule",
+        "reactive fluorination in space infrastructure",
+        "ClF3-class agents in space infrastructure",
+        "Assuming local resource availability or laboratory combustion establishes industrial propellant manufacturability."
+      ],
+      "storage_variant_architecture_ref": "/domain_modules/storage_variant_architecture"
+    },
+    "redundant_grinder_feed_architecture": {
+      "purpose": "Avoid single-point processing/feed failure where mission reliability requires continued operation. Inherited grinder terminology is a reference approach, not a mandate for a particular qualified technology.",
+      "engine_count": "vehicle-specific; not fixed by core architecture",
+      "grinder_feed_line_count": "vehicle-specific; not fixed by core architecture",
+      "cassette_column_count": "Historical cassette spacecraft reference only; no current vehicle requirement.",
+      "core_requirements": [
+        "line-resolved health monitoring",
+        "isolable solid pellet inlet where practical (silo only)",
+        "isolable carrier-gas feed if used (silo only)",
+        "jam detection and isolation",
+        "controlled derating after feed-line fault",
+        "fault containment without adjacent-line contamination",
+        "vehicle-specific symmetry and thrust-balance rules"
+      ],
+      "vehicle_addenda_role": "define concrete topology, line numbering, service access, symmetry rules, and derating modes",
+      "storage_independence": "Assess common storage failures independently of feeder failures; silo segregation and multiple feeders alone do not establish redundancy.",
+      "scope": "Silo-only inherited grinder/solid feed research approach. Shared redundant propulsion/feed principle above applies independently to all peers."
+    },
+    "propulsion_tracks": {
+      "track_1_organic_chon": {
+        "role": "Silo-branch candidate locally manufacturable solid feedstock research only; no formulation selected.",
+        "propellant_family": "organic CHON solid feedstocks",
+        "indicative_isp_seconds": "200 to 250 conceptual range",
+        "temperature_celsius": "1800 to 2400 conceptual range",
+        "wear_profile": "lower abrasive wear target",
+        "status": "architecture hypothesis",
+        "reference_isp_seconds": 220,
+        "selection_principle": "Prioritize locally manufacturable, stable, low-wear qualified feedstock, lifecycle economics and adequate mission performance over peak Isp.",
+        "reference_value_id": "FSP_SILO_ISP_S"
+      },
+      "track_2_metallized_fsp": {
+        "status": "Dedicated M-FSP development branch dormant; original track retained as historical. No universal prohibition on later independent material research.",
+        "archive_ref": {
+          "logical_document_id": "FSP_Architecture_Archive",
+          "section_pointer": "/entries/0",
+          "archive_id": "FSP-ARC-0001"
+        }
+      },
+      "track_3_methane_oxygen": {
+        "status": "peer_study_variant",
+        "owner_ref": {
+          "logical_document_id": "FSP_Methane_Vehicle_Architecture",
+          "section_pointer": "/propulsion_variant"
+        },
+        "reference_value_id": "FSP_METHANE_ISP_S",
+        "boundary": "Independent cryogenic storage/propulsion and qualification study; not a shared solid-propellant rule."
+      },
+      "track_4_hydrogen_oxygen": {
+        "status": "peer_study_variant",
+        "owner_ref": {
+          "logical_document_id": "FSP_Hydrogen_Vehicle_Architecture",
+          "section_pointer": "/propulsion_variant"
+        },
+        "reference_value_id": "FSP_HYDROGEN_ISP_S",
+        "boundary": "Independent cryogenic storage/propulsion and qualification study; not a shared solid-propellant rule."
+      }
+    },
+    "validation_gates": {
+      "propulsion_path": [
+        "P0 Independently qualified inventory containment, availability, resource and storage/feed evidence",
+        "P1 Vehicle-specific independent propulsion feed, preparation or conditioning, thermal/power and fault-isolation evidence",
+        "P2 Qualified propulsion demonstration, repeat-use/restart, wear or service-life evidence",
+        "P3 Optional mission-specific propulsion or materials research only if independently justified and qualified",
+        "P4 Integrated vacuum/microgravity/autonomous service/flight and mission-specific demonstration after qualification"
+      ],
+      "silo_path_ref": {
+        "logical_document_id": "FSP_Silo_Vehicle_Architecture",
+        "section_pointer": "/validation/silo_path"
+      },
+      "hydrogen_path_ref": {
+        "logical_document_id": "FSP_Hydrogen_Vehicle_Architecture",
+        "section_pointer": "/validation/variant_path"
+      },
+      "methane_path_ref": {
+        "logical_document_id": "FSP_Methane_Vehicle_Architecture",
+        "section_pointer": "/validation/variant_path"
+      },
+      "archived_cassette_path_ref": {
+        "logical_document_id": "FSP_Architecture_Archive",
+        "section_pointer": "/entries/7/retained_context/cassette_vehicle_snapshot/validation/cassette_first_path",
+        "archive_id": "FSP-ARC-0008",
+        "status": "historical only; not a live vehicle requirement"
+      }
+    },
+    "open_engineering_questions": [
+      "thrust not specified",
+      "chamber pressure not specified",
+      "mass flow not specified",
+      "cooling or ablation architecture not specified",
+      "external service rail reliability not validated",
+      "hot-fire data absent",
+      "standard and certification mapping absent",
+      "Practical lifetime of engine and feed modules",
+      "Production feasibility from accessible extraterrestrial feedstocks",
+      "Mission-specific structural and thermal mass closure",
+      "Need, compatibility, total system mass and consumable demand of optional local gas functions remain open.",
+      "Feed-system failure behavior and independent safety provisions require qualification.",
+      "Compare complete storage-system and vehicle mass, availability, reliability and lifecycle logistics at equivalent mission boundaries.",
+      "For all peers, verify actual flight dry mass accounting, usable inventory, reserve, common-mode fault isolation and safe operating lifetime."
+    ],
+    "propellant_platform": {
+      "status": "Silo-only pellet inventory research principles; no shared pellet form requirement. Cryogenic branches follow independent qualified inventory criteria.",
+      "source": "December handoff part 1 P1-01 to P1-04 and project discussion",
+      "physical_standard": "For silo only: seek common nominal pellet dimensions and qualified handling properties across compatible qualified solid fuel families; no dimension or tolerance frozen.",
+      "qualification_boundary": "Existing solid-propellant storage knowledge is a starting point; it does not qualify loose pellets or the complete storage, transport, processing and combustion chain. Common geometry does not imply common chemistry or universal motor compatibility.",
+      "acceptance_policy": "Accept only authenticated, compatible qualified inventory profiles within verified material- and variant-specific limits; no unknown or contaminated batches. No formulation or common compatibility assumed.",
+      "selection_priorities": [
+        "Reliable long-term storage and handling",
+        "Manufacturability from accessible local resources and realistic impurity tolerances",
+        "Low wear, adequate mission performance and lifecycle economics rather than maximum specific impulse alone"
+      ],
+      "lunar_m_fsp": {
+        "status": "Dormant historical supply-chain hypothesis; not an active program requirement.",
+        "archive_ref": {
+          "logical_document_id": "FSP_Architecture_Archive",
+          "section_pointer": "/entries/0",
+          "archive_id": "FSP-ARC-0001"
+        }
+      }
+    },
+    "cassette_geometry_lock_ref": {
+      "logical_document_id": "FSP_Architecture_Archive",
+      "section_pointer": "/entries/7/retained_context/cassette_vehicle_snapshot/validation/cassette_geometry_lock",
+      "archive_id": "FSP-ARC-0008",
+      "status": "historical only; not a live vehicle requirement"
+    },
+    "variant_open_engineering_questions": {
+      "silo_specific": {
+        "owner_ref": {
+          "logical_document_id": "FSP_Silo_Vehicle_Architecture",
+          "section_pointer": "/validation"
+        },
+        "retained_questions": [
+          "grinder power and RPM not specified",
+          "carrier gas not selected",
+          "particle-size distribution not specified",
+          "pellet bridging and residual trapped pellets",
+          "Phase-dependent pellet conditioning, startup availability and discharge behavior not validated",
+          "Required degree of size reduction and whether inherited micronization is necessary",
+          "Qualify the bulk-silo assembly, variant-specific load paths and containment under mission conditions.",
+          "Determine fault-accessible pellet inventory with shared storage and independent feeders; verify refill and service interfaces and failure containment.",
+          "Independent qualification of separate fuel/oxidizer inventory compatibility, aging, accumulated dust and cross-contamination; verify material-specific hazards.",
+          "Review whole-system safety and feasibility of the independent silo architecture; no assumed benefits of segregation or shared supports credited before evidence."
+        ]
+      },
+      "hydrogen_specific": {
+        "logical_document_id": "FSP_Hydrogen_Vehicle_Architecture",
+        "section_pointer": "/validation"
+      },
+      "methane_specific": {
+        "logical_document_id": "FSP_Methane_Vehicle_Architecture",
+        "section_pointer": "/validation"
+      },
+      "historical_cassette_questions": {
+        "logical_document_id": "FSP_Architecture_Archive",
+        "section_pointer": "/entries/7/retained_context/master_source_sections/active_core/open_engineering_questions",
+        "archive_id": "FSP-ARC-0008",
+        "status": "historical source-era Master context"
+      }
+    }
+  },
+  "domain_modules": {
+    "cassette": {
+      "status": "Active shared industrial container logistics role across all propulsion variants; directional fuel-cassette spacecraft specification is historical.",
+      "industrial_logistics_role": {
+        "status": "Shared architectural intent for all three proposed active variants, regardless of propulsion storage selection.",
+        "principle": "Maintain standardized robotic handling, external envelope, retention, locating and identification interfaces where qualified. Different cargo-specific container geometries, materials and internal design may share a compatible external interface; directional fuel-feed features apply only to suitable qualified fuel containers.",
+        "uses": [
+          "Minerals and processed materials",
+          "Industrial raw materials and polymer granules",
+          "Tools, parts and equipment",
+          "Recyclable and waste materials",
+          "Qualified fuel transport and exchange where useful"
+        ],
+        "boundary": "Containment, inertial restraint, mass and load limits, materials, contamination and cargo compatibility must be determined per container class. Do not treat ordinary cargo containers as propellant-qualified or load-bearing by default. Polymer vessel and flexible container manufacturing research belongs in the ISRU domain.",
+        "industrial_competence_ref": {
+          "logical_document_id": "FSP_Industrial_Knowledge_Base",
+          "industry_ids": [
+            "IND-KNOW-04",
+            "IND-KNOW-09",
+            "IND-KNOW-10",
+            "IND-KNOW-19",
+            "IND-KNOW-28"
+          ],
+          "boundary": "General-purpose container compatibility and manufacture remain independent qualification tasks."
+        }
+      },
+      "fuel_cassette_ref": {
+        "logical_document_id": "FSP_Architecture_Archive",
+        "section_pointer": "/entries/7/retained_context/cassette_vehicle_snapshot/fuel_cassette",
+        "archive_id": "FSP-ARC-0008",
+        "status": "historical only; not a live vehicle requirement"
+      }
+    },
+    "vehicle_reference": {
+      "source": "B",
+      "status": "Shared configurable spacecraft platform and study references, three independent peer branch designs; actual geometry, dry mass, propulsion topology and ledgers must be qualified independently.",
+      "semantic_locks": {
+        "Symmetry-preserving derating": "Shared principle: assess vehicle-specific fault-isolation and thrust balance. Inherited opposed-line and A/B/C ring descriptions belong only to the cassette reference where applicable; no demonstrated derating capability assumed.",
+        "Refuel at next node": "The mature vehicle should not carry round-trip propellant through the whole chain.",
+        "Clean FSP target not validated baseline": "Conservative variant-specific Isp references (silo, methane, hydrogen) are planning inputs to allow engineering flexibility for reliability, redundancy, service life and maintainability; not desired low performance, achieved values, ceilings or guarantees.",
+        "Mass model not closed": "70 t fleet and 50 t first-mission dry-mass targets are unvalidated; earlier ~80 t planning case archived.",
+        "Asteroid metals dual flow": "Asteroid-derived metals are both possible Earth-return products and strategic in-space industrial inputs.",
+        "Mission-specific reuse and infrastructure": "Mature fleet aims for reuse. Initial asteroid or secondary lunar establishment missions may be one-way; safe industrial delivery and evidence, not vehicle return, can define mission success. Useful hardware may be repurposed, transferred or recycled where qualified.",
+        "Mission-specific staging": "Use mission-appropriate external stages where justified, without assuming a fixed stage count or dedicated M-FSP stage; historical first lunar calculation is archived.",
+        "Hexagonal vehicle reference": "Broad hexagonal reference vehicle with six corner-associated propulsion sections; external modular placement is the preferred candidate study direction; integrated and other configurations remain allowed.",
+        "Reference propulsion and cassette topology": "Six-corner group topology is a common study basis; silo solid and methane/hydrogen liquid implementations independently owned. Archived cassette layout is source-era only.",
+        "Independent vehicle-side processing and feed": "An isolable processing/feed path is vehicle-side hardware; no particular processing method is mandatory before qualification.",
+        "Phase-dependent pellet conditioning": "FSP-SILO only: independently review storage/coast and powered-flight pellet availability, startup handling and conditioning. Liquid variants independently validate thermal, feed/settling and outlet management.",
+        "Structural configuration control": "Permanent, reconfigurable and qualified payload-integrated load paths are permitted; no removal of structural members or credit for payload stiffness without mission-specific engineering verification.",
+        "storage_lock_scope": "Shared service access, containment, fault isolation and safe-phase handling across all peers. Historic directional cassette-column requirements remain source-era only; compatible general industrial containers have independent interfaces.",
+        "cassette_specific_locks_ref": {
+          "logical_document_id": "FSP_Architecture_Archive",
+          "section_pointer": "/entries/7/retained_context/cassette_vehicle_snapshot/vehicle_design/semantic_locks",
+          "archive_id": "FSP-ARC-0008",
+          "status": "historical only; not a live vehicle requirement"
+        },
+        "Variant-specific propellant availability": "Do not impose liquid-style ullage management on the solid branch or assume the two cryogenic branches avoid feed/settling/chilldown/conditioning requirements. Each owner assesses applicable methods and failure modes."
+      },
+      "planning_values": {
+        "status": "Inherited conceptual study inputs; all actual branch masses/geometry and performance unverified; pellet load and 220 s are silo-only.",
+        "payload_tonnes": 50,
+        "stage_2_dry_mass_tonnes_target": 70,
+        "nominal_pellet_load_tonnes": 400,
+        "assembly_orbit_altitude_km": 500,
+        "reference_isp_seconds": 220,
+        "first_lunar_demonstrator_dry_mass_tonnes_target": 50,
+        "specific_impulse_baseline": {
+          "status": "deliberately_conservative_variant_specific_study_assumptions",
+          "reference_condition": "vacuum",
+          "reference_ids_by_variant": {
+            "FSP-SILO": "FSP_SILO_ISP_S",
+            "FSP-METHANE": "FSP_METHANE_ISP_S",
+            "FSP-HYDROGEN": "FSP_HYDROGEN_ISP_S"
+          },
+          "rationale": {
+            "objective": "Optimize useful industrial delivery, reliable lifetime transport and safe operation; pursue higher achievable specific impulse when it does not compromise reliability, redundancy, maintainability, safety or lifecycle economics.",
+            "interpretation": "Conservative vacuum Isp design-study assumptions deliberately avoid dependence on peak performance, leaving engineering freedom to prioritize redundant and robust components, fault isolation, generous margins, accessible servicing and less demanding operation where justified. Low Isp is not a design objective, a ceiling, a measured capability, or a guarantee of reliability.",
+            "qualification": "Demonstrate any claimed benefit in the complete system. Redundancy has mass, energy and integration costs, and lower Isp increases propellant required at fixed mission delta-v. Do not claim a lower Isp by itself creates redundancy or a closed mass margin; budget actual redundancy, thermal systems, losses, reserves, spares and common-mode protection separately.",
+            "reference_Isp_vacuum_s": {
+              "FSP-SILO": 220,
+              "FSP-METHANE": 325,
+              "FSP-HYDROGEN": 400
+            },
+            "higher_performance": "Welcome improved qualified performance and compare sensitivity at equivalent mission and lifecycle boundaries; never penalize a ship solely for exceeding its reference Isp."
+          },
+          "reviewer_guidance": "Higher qualified Isp welcomed. A lower sizing assumption allows required mission performance to be tested without relying on peak engine performance and may allow the designer to choose robustness rather than demanding peak performance. It does not buy mass margin by itself: larger propellant demand and redundancy hardware could increase initial/dry mass. Independently qualify actual system reliability and budget its cost."
+        },
+        "variant_reference_scope": {
+          "shared_illustrative_only": [
+            "payload_tonnes",
+            "stage_2_dry_mass_tonnes_target"
+          ],
+          "silo_only": [
+            "nominal_pellet_load_tonnes",
+            "reference_isp_seconds"
+          ],
+          "cryogenic_only": "cryogenic_reference_isp_vacuum_s; no propellant capacity selected by these values.",
+          "mission_specific_inherited_only": [
+            "first_lunar_demonstrator_dry_mass_tonnes_target"
+          ]
+        },
+        "cryogenic_reference_isp_vacuum_s": {
+          "FSP-METHANE": 325,
+          "FSP-HYDROGEN": 400
+        }
+      },
+      "geometry": {
+        "status": "Shared comparison study datum only; detailed and inherited geometry belongs to variant documents.",
+        "nominal_matrix_height_m": 8,
+        "parallel_variant_study_geometry": {
+          "status": "Configurable inherited study reference for comparison: 169 cells, 1.22 m nominal clear side, 8 m height. No verified geometry/fit or mandatory envelope for all peers.",
+          "matrix_cell_count": 169,
+          "clear_internal_hex_side_m": 1.22,
+          "matrix_height_m_ref": "/domain_modules/vehicle_reference/geometry/nominal_matrix_height_m",
+          "summed_ideal_clear_cell_area_m2": 653.519,
+          "summed_ideal_clear_cell_volume_m3": 5228.152,
+          "relative_change_sum_area_vs_inherited_clear_CAD_percent": 11.416,
+          "rationale": "Fewer and larger cells with 8 m structural depth retained for unknown ISRU module envelopes and future wider matrices. This does not demonstrate improved stiffness or reduced total mass.",
+          "boundary": "Clear side, centerline dimensions, structural member space, collars, rails, tolerances and insertion throat are distinct. No new centerline dimension, rated usable cargo volume, member sizing, integrated CAD, engine-module envelope or landing clearance established. 217-cell CAD remains inherited, not overwritten."
+        },
+        "legacy_cassette_geometry_ref": {
+          "logical_document_id": "FSP_Architecture_Archive",
+          "section_pointer": "/entries/7/retained_context/cassette_vehicle_snapshot/vehicle_design/legacy_geometry",
+          "archive_id": "FSP-ARC-0008",
+          "status": "historical only; not a live vehicle requirement"
+        },
+        "silo_geometry_study_ref": {
+          "logical_document_id": "FSP_Silo_Vehicle_Architecture",
+          "section_pointer": "/vehicle_design/silo_geometry"
+        }
+      },
+      "propulsion_layout": {
+        "status": "Six main propulsion groups as study topology; twelve pulse-engine symbols are inherited reference, not a cryogenic or family-wide requirement. Archived cassette-specific feeder counts and motor unit mass are not active constraints.",
+        "main_engines": 6,
+        "small_pulse_engines": 12,
+        "scope": "Branch-specific group equipment independently qualified, including feed, support, thermal, power, service and control. Inherited cassette motor package figures retained only in archived source scope.",
+        "development_priorities": [
+          "For silo only: Investigate whether coarse fragmentation or other qualified processing can replace intensive micronization; do not assume that larger chambers alone ensure complete combustion.",
+          "For silo only: Evaluate enlarged or elongated chamber packaging as a hypothesis; keep nozzle clearance and service access within the vehicle-specific design review.",
+          "For silo only: Evaluate passive thermal management, heat storage, radiation, thermal barriers and maintainable liners or heat transport; continuous landing burns require separate qualification.",
+          "Small independent pulse motors are intended for brief precision maneuvers; their operating principle and sizing are open.",
+          "Qualify restart reliability, fault isolation, wear and maintainability before making fleet-life claims.",
+          "Use the freedom of in-orbit assembly to provide generous installation volume within the vehicle envelope; assess total system mass rather than motor size alone.",
+          "Prefer independently accessible replaceable propulsion modules; actual mounts, exchange loads, thermal/feed interfaces and isolation variant-owned.",
+          "Accept justified heavier, serviceable and robust propulsion systems where reliability and lifecycle value outweigh the mass penalty; no inherited cassette mass cap."
+        ],
+        "historical_lunar_load_case": {
+          "mass_t": 400,
+          "note": "Earlier illustrative total lunar departure mass, distinct from current nominal pellet inventory of 400 t; thrust requirements for each actual vehicle/mission must be verified."
+        },
+        "modularity": "Investigate independent replaceable propulsion groups and compatible external structural, power, data and service interfaces where qualified. Silo feed/refill and cryogenic tank/thermal interfaces independently designed.",
+        "cassette_propulsion_module_ref": {
+          "logical_document_id": "FSP_Architecture_Archive",
+          "section_pointer": "/entries/7/retained_context/cassette_vehicle_snapshot/vehicle_design/propulsion_module",
+          "archive_id": "FSP-ARC-0008",
+          "status": "historical only; not a live vehicle requirement"
+        },
+        "variant_scope": {
+          "silo_study_ref": {
+            "logical_document_id": "FSP_Silo_Vehicle_Architecture",
+            "section_pointer": "/vehicle_design/propulsion_group_study"
+          },
+          "hydrogen_study_ref": {
+            "logical_document_id": "FSP_Hydrogen_Vehicle_Architecture",
+            "section_pointer": "/propulsion_variant"
+          },
+          "methane_study_ref": {
+            "logical_document_id": "FSP_Methane_Vehicle_Architecture",
+            "section_pointer": "/propulsion_variant"
+          },
+          "historical_reference": {
+            "logical_document_id": "FSP_Architecture_Archive",
+            "section_pointer": "/entries/7/retained_context/master_source_sections/domain_modules/vehicle_reference/propulsion_layout",
+            "archive_id": "FSP-ARC-0008",
+            "status": "historical source-era Master context"
+          },
+          "boundary": "No universal feeder count, gas type, pulse motor count, tank system or engine mass."
+        },
+        "historical_cassette_propulsion_values": {
+          "logical_document_id": "FSP_Architecture_Archive",
+          "section_pointer": "/entries/7/retained_context/master_source_sections/domain_modules/vehicle_reference/propulsion_layout",
+          "archive_id": "FSP-ARC-0008",
+          "status": "historical source-era Master context"
+        }
+      },
+      "construction": {
+        "primary_structure": "Steel-based modular lattice as current reference. Permanent qualified primary joints remain preferred in the basic framework; selected engineered reversible load-bearing joints are permitted for module attachment and mission-specific bracing. Secondary structure remains reversible. Joining technology not frozen.",
+        "load_paths": "Transfer propulsion, storage assembly, tower where present and retention loads through qualified structural load paths. A cassette frame or other cargo frame may carry loads only if specifically qualified; no shell or ordinary-cargo load credit. Qualified structural cargo may supplement bracing. Preserve verified continuous load paths during installation, removal and operation.",
+        "vehicle_scope": "In-space operation; no atmospheric reentry requirement. Lunar lander variant requires independent load, stability and landing qualification.",
+        "assembly_workflow": {
+          "status": "preferred study direction; joining technology open",
+          "concept": "Launch densely packed members and nodes from Earth. Investigate center-out assembly in LEO using the initial maintenance nucleus and its robots, supplemented by dedicated equipment where needed. Add rails and interfaces as assembly progresses. Reuse qualified maintenance equipment after construction; retain temporary supports and verify each assembly state.",
+          "candidate_joining": "Investigate protected, prepared joining surfaces and cold welding or other qualified robotic welding/joining processes. No assumption that simple contact in vacuum produces a reliable structural weld.",
+          "validation": "Verify joint strength, repeatability, contamination control, inspection, robotic access and assembly sequence. Account separately for temporary assembly fixtures and their launch mass."
+        },
+        "structural_configuration": {
+          "status": "candidate architectural principle; no qualified sizing",
+          "classes": {
+            "permanent": "Core framework and essential baseline load paths; permanent joints preferred.",
+            "reconfigurable": "Engineered removable members, including candidate cross-braces at cargo openings, optional intermediate supports and local reinforcement.",
+            "payload_integrated": "Qualified cargo frames may provide documented stiffness and load transfer, replacing selected members only in approved configurations."
+          },
+          "requirements": [
+            "Verify stiffness, strength, buckling, torsional and bending modes, dynamic response, fatigue and joint integrity for each loaded and unloaded configuration.",
+            "Control temporary assembly, loading, unloading and recovery states; use temporary braces where needed.",
+            "Avoid indiscriminate removal of permanent members; inspect, record and approve structural changes before flight.",
+            "Maintain cargo access, repair accessibility and continuous load paths; investigate six radial truss corridors and optional intermediate support rather than freezing member geometry."
+          ],
+          "repairability": "Design for inspection, localized replacement and reinforcement by robots where feasible; study alternative load paths and damage tolerance. Carry suitable standardized structural spares and shims as mission-dependent inventory.",
+          "cargo_clear_layout": {
+            "status": "candidate study direction",
+            "principles": [
+              "Open reconfigurable cargo matrix; align radial bracing with hexagonal boundaries where practical and connect to braced central core.",
+              "Avoid unnecessary members across cargo openings; use removable braces where required.",
+              "Investigate lower seating collars for cassette and cargo attachments.",
+              "Qualified payload frames may supplement selected removable bracing only in verified states."
+            ],
+            "boundary": "CAD layout does not establish structural strength or member sizing."
+          }
+        }
+      },
+      "rcs_and_dormancy": {
+        "status": "working architecture; RCS sizing not established",
+        "rcs": "Distinguish cold-gas or other qualified RCS hardware and consumables from independent small pulse engines. Size by mission, inertia, pointing, docking, disturbances and maneuver history; not a universal fraction of dry or wet mass.",
+        "previous_discussion": "1–3% was discussed as a rough mission-dependent mass bracket and up to around 5% for scout probes; denominator and hardware/gas split were not resolved. A separate candidate sizing basis used dry mass + payload + 15% of nominal pellet load. These are not validated requirements or additional allocations.",
+        "depot_operations": "Investigate centralized, slowly operated gas filling equipment at depots; pressure, gas type, compressor duty and thermal management open.",
+        "dormancy": "Design for mission-dependent parking, autonomous housekeeping/health checks and reliable wake-up. Verify electronics, radiation, thermal cycling, seals, navigation, propellant behavior and collision avoidance. Silo studies passive solid storage; cryogenic variants separately require qualified thermal/power support, safe unpowered hold interval and recovery, including feasible empty-tank parking at nodes where appropriate.",
+        "gas_accounting": "Historical cassette combined 6 t mixed provisional allowance is archive-only; it is not a general RCS, gas or dry-mass allocation. Each active owner independently budgets dry hardware and expendable supplies, thermal/power, RCS, feed and reserves.",
+        "distributed_rcs": {
+          "status": "Preferred study direction, sizing open",
+          "principle": "Investigate decentralized independently replaceable cold-gas attitude-control modules with local exchangeable bottles, brackets and separate electronics envelopes. Limit shared gas supply failure propagation and investigate common interfaces.",
+          "placeholder_only": "Four lateral nozzle symbols and one axial symbol in current RCS placeholder do not establish control authority or a selected thruster layout.",
+          "open_questions": [
+            "Module count and location, gas selection and storage, total mass, six-degree-of-freedom control and attitude authority, bottle retention and connection qualification."
+          ]
+        },
+        "variant_gas_accounting_refs": {
+          "cassette_combined_allowance": {
+            "logical_document_id": "FSP_Architecture_Archive",
+            "section_pointer": "/entries/7/retained_context/cassette_vehicle_snapshot/mass_budget/provisional_allocations_t/combined_rcs_and_feed_gas_hardware_and_consumables_unallocated",
+            "archive_id": "FSP-ARC-0008",
+            "status": "historical only; not a live vehicle requirement"
+          },
+          "silo_open_ledger": {
+            "logical_document_id": "FSP_Silo_Vehicle_Architecture",
+            "section_pointer": "/mass_budget/candidate_planning_ledger"
+          },
+          "boundary": "References to existing variant-specific ledger entries only; no new budget, rating or qualification.",
+          "hydrogen_open_ledger": {
+            "logical_document_id": "FSP_Hydrogen_Vehicle_Architecture",
+            "section_pointer": "/mass_budget"
+          },
+          "methane_open_ledger": {
+            "logical_document_id": "FSP_Methane_Vehicle_Architecture",
+            "section_pointer": "/mass_budget"
+          }
+        }
+      },
+      "cargo_architecture": {
+        "status": "candidate architecture principle; no approved payload envelope or interface specification",
+        "configurations": {
+          "internal": "Cargo within lattice sectors; removable local supports and bracing as qualified.",
+          "underslung": "External cargo attached below the main matrix, including oversized preassembled factories or habitats, preferably centered about the longitudinal/spin axis. Transfer loads through engineered central and distributed attachments to the primary/radial structure, not through service hardware by default.",
+          "structurally_integrated": "Cargo with a qualified load-bearing frame may occupy or extend beyond the lattice and replace or supplement specified braces. This is a structural role, not a mutually exclusive geometric class."
+        },
+        "combination_rule": "Internal and external cargo can be combined if the complete configuration is verified.",
+        "acceptance": [
+          "Define mass, mass distribution, center of mass, moments of inertia, principal axes and allowable shifts throughout the mission. Geometric centering alone is insufficient.",
+          "Qualify payload stiffness, strength, retention, internal mass restraint, interfaces and coupled dynamic/vibration behavior. Loose bulk cargo requires suitable containment and restraint; do not assume flexible unrestrained cargo acceptable.",
+          "Establish mission-specific force transfer, attachment and removal procedures; verify loaded, unloaded and intermediate configurations.",
+          "Reserve verified exhaust/plume clearance, including thermal and contamination effects, and robot access, power and thermal clearances.",
+          "For surface delivery with underslung cargo, qualify landing gear geometry, stability, ground clearance, anchoring and unloading; no presumed landing capability."
+        ],
+        "boundary": "No numeric stiffness, clearance, maximum payload dimensions or increased mass capacity established. External propulsion may improve available geometry; verify actual system.",
+        "universal_underslung_interface": {
+          "status": "Conceptual mechanism; unverified insertion, rotation and locking geometry",
+          "principle": "Distributed standardized attachment positions in lower hexagonal matrix, including a possible central attachment.",
+          "concept": "Investigate hexagonal attachment inserted edge-on from below then seated horizontally above lower cell collar; common mechanical locating and locking features with ordinary cargo cassettes are candidates. Transfer loads through qualified collars, associated structural nodes, central core and radial trusses; prefer mechanically retained locking without continuous power.",
+          "integration": [
+            "Adapt positions to individual payload structural needs; distribute loads across qualified positions.",
+            "Permit combined internal and underslung cargo; qualified structural cargo may contribute stiffness.",
+            "Investigate delivery of external modules without landing the main spacecraft."
+          ],
+          "validation": [
+            "Collar and multidirectional load capacity; insertion/removal clearance; locking reliability and tolerance/thermal expansion; multi-point load distribution; central service station compatibility; plume and landing clearance.",
+            "The 24 x 12 x 6 m placeholder and seven attachment symbols do not establish a qualified envelope or retention capacity."
+          ]
+        }
+      },
+      "storage_variant_architecture_ref": "/domain_modules/storage_variant_architecture",
+      "mass_budget": {
+        "status": "Independent unclosed vehicle ledgers; silo 12 t aggregate silo-pair study allocation retained, no closed dry mass for any branch.",
+        "silo_mass_ledger_ref": {
+          "logical_document_id": "FSP_Silo_Vehicle_Architecture",
+          "section_pointer": "/mass_budget"
+        },
+        "hydrogen_mass_ledger_ref": {
+          "logical_document_id": "FSP_Hydrogen_Vehicle_Architecture",
+          "section_pointer": "/mass_budget"
+        },
+        "methane_mass_ledger_ref": {
+          "logical_document_id": "FSP_Methane_Vehicle_Architecture",
+          "section_pointer": "/mass_budget"
+        },
+        "archived_cassette_mass_ledger_ref": {
+          "logical_document_id": "FSP_Architecture_Archive",
+          "section_pointer": "/entries/7/retained_context/cassette_vehicle_snapshot/mass_budget",
+          "archive_id": "FSP-ARC-0008",
+          "status": "historical only; not a live vehicle requirement"
+        }
+      }
+    },
+    "storage_variant_architecture": {
+      "status": "Approved v3.6.0: three peer propulsion and vehicle studies; cassette spacecraft dormant. No qualified final hardware, equal maturity or selected winner.",
+      "source": {
+        "originator_direction": "2026-12-29 originator requests hydrogen and methane variants advanced from Idea Bank as equal-standing competitors, cassette spacecraft archived, conservative Isp as engineering freedom for redundancy, not desire for low Isp. Authorized preparation: “Ok vi starter prossessen”; authorized coordinated Candidate R1: “Ok neste steg”. Exact package promotion requires separate explicit approval.",
+        "preparation_review": {
+          "file": "FSP_Master_Architecture_v3_6_0_Preparation_Review.json",
+          "sha256": "b094e54eed6fa5c45f84e4c39eafc69e781f7ceab62f72031c2fef5fc2c22c58",
+          "size_bytes": 98020
+        },
+        "historical_peer_scope_ref": {
+          "logical_document_id": "FSP_Architecture_Archive",
+          "section_pointer": "/entries/6",
+          "archive_id": "FSP-ARC-0007"
+        },
+        "archived_cassette_ref": {
+          "logical_document_id": "FSP_Architecture_Archive",
+          "section_pointer": "/entries/7",
+          "archive_id": "FSP-ARC-0008"
+        },
+        "source_idea_ids": [
+          "FSP-SUG-0024",
+          "FSP-SUG-0025"
+        ],
+        "critical_R1_review": {
+          "file": "FSP_v3_6_0_CANDIDATE_R1_Critical_Review.json",
+          "sha256": "3b48ffb34a3596679340b6cf22276af09ed650bb8ff8a625438ff42087ba511d",
+          "size_bytes": 15043
+        }
+      },
+      "scope": "Master common spacecraft platform, propulsion/storage alternatives, comparison, shared interfaces and qualification governance. Historical key retained to preserve current logical pointers; detailed vehicle implementations and mass ledgers remain branch-owned.",
+      "common_basis": {
+        "geometry_ref": "/domain_modules/vehicle_reference/geometry/parallel_variant_study_geometry",
+        "fleet_dry_target_t_ref": "/domain_modules/vehicle_reference/planning_values/stage_2_dry_mass_tonnes_target",
+        "reference_payload_t_ref": "/domain_modules/vehicle_reference/planning_values/payload_tonnes",
+        "reference_main_engines_ref": "/domain_modules/vehicle_reference/propulsion_layout/main_engines",
+        "general_industrial_container_role_ref": "/domain_modules/cassette/industrial_logistics_role",
+        "shared_principles": [
+          "Modular matrix and independently serviceable/isolatable groups, traceable qualified inventory, compatible cargo handling, circular top rail/central service study and maintenance philosophy.",
+          "Compare complete mission, lifecycle, industrial resource and safety costs at equivalent usable inventory, delivered useful payload, actual service and operating duration.",
+          "Propellant preparation, containment and thermal/handling qualification are independent by material and variant; no common storage technology or assumed common qualification.",
+          "Reference geometry and counts support comparisons; optimize each variant separately, no fixed identical dry mass or envelope."
+        ],
+        "storage_traceability": "Preserve fuel/material identity, compatibility, quantity, condition, custody and history for all inventory. Qualified solid batch and independent liquid module management differ; no common material or storage assumptions.",
+        "volumetric_comparison_assumptions": {
+          "packing_fraction_assumed": 0.6,
+          "usable_internal_fraction_assumed": 0.9,
+          "pellet_material_density_t_m3_assumed": 1.7,
+          "boundary": "Inherited solid/cassette illustrative sensitivity inputs only; may reproduce source-era calculations but are not selected density, packing or actual capacity for separate pellet categories, or cryogenic liquids."
+        },
+        "silo_feed_study_ref": {
+          "logical_document_id": "FSP_Silo_Vehicle_Architecture",
+          "section_pointer": "/vehicle_design/propulsion_group_study"
+        },
+        "variant_propellant_and_Isp_refs": {
+          "FSP-SILO": {
+            "nominal_pellets_t_ref": "/domain_modules/vehicle_reference/planning_values/nominal_pellet_load_tonnes",
+            "vacuum_isp_s_ref": "/domain_modules/vehicle_reference/planning_values/reference_isp_seconds"
+          },
+          "FSP-METHANE": {
+            "vacuum_isp_s_ref": "/domain_modules/vehicle_reference/planning_values/cryogenic_reference_isp_vacuum_s/FSP-METHANE"
+          },
+          "FSP-HYDROGEN": {
+            "vacuum_isp_s_ref": "/domain_modules/vehicle_reference/planning_values/cryogenic_reference_isp_vacuum_s/FSP-HYDROGEN"
+          }
+        },
+        "mission_specific_or_inherited_reference_only": {
+          "prototype_dry_target_t_ref": "/domain_modules/vehicle_reference/planning_values/first_lunar_demonstrator_dry_mass_tonnes_target",
+          "small_pulse_engines_ref": "/domain_modules/vehicle_reference/propulsion_layout/small_pulse_engines",
+          "scope": "Source-era first-demonstrator dry target and pulse-engine reference count only. Not universal or selected requirements for the cryogenic variants; choose mission-specific actual layout."
+        },
+        "reference_main_engines_ref_status": "Six corner-associated independent propulsion groups as study topology, not a fixed common count, shared motor or qualified thrust requirement.",
+        "interface_policy": "Seek compatible external functional interfaces, load classes, custody/identification, service access and data/power boundaries where the actual operating loads permit. Commonality means compatible qualified functions rather than identical tank, vessel, engine, arm reach, geometry or load-path hardware. Each owner may optimize dimensions and integration independently; verify clearances and retention with the actual filled/empty module and mission environment."
+      },
+      "variants": {
+        "FSP-SILO": {
+          "display_name": "FSP-Silo",
+          "status": "peer_study_variant",
+          "logical_document_id": "FSP_Silo_Vehicle_Architecture",
+          "section_pointer": "/storage_variant",
+          "vehicle_design_ref": {
+            "logical_document_id": "FSP_Silo_Vehicle_Architecture",
+            "section_pointer": "/vehicle_design"
+          },
+          "mass_ledger_ref": {
+            "logical_document_id": "FSP_Silo_Vehicle_Architecture",
+            "section_pointer": "/mass_budget"
+          },
+          "validation_ref": {
+            "logical_document_id": "FSP_Silo_Vehicle_Architecture",
+            "section_pointer": "/validation"
+          },
+          "approved_owner_snapshot": {
+            "file": "FSP_Silo_Vehicle_Architecture_v0_6.json",
+            "sha256": "26000e329e450ee2a019c3f6d5577294f390213c339af5e43a75326a5f5695da",
+            "size_bytes": 69910,
+            "version": "0.6"
+          }
+        },
+        "FSP-METHANE": {
+          "display_name": "FSP-Methane",
+          "status": "peer_study_variant",
+          "logical_document_id": "FSP_Methane_Vehicle_Architecture",
+          "section_pointer": "/propulsion_variant",
+          "vehicle_design_ref": {
+            "logical_document_id": "FSP_Methane_Vehicle_Architecture",
+            "section_pointer": "/vehicle_design"
+          },
+          "mass_ledger_ref": {
+            "logical_document_id": "FSP_Methane_Vehicle_Architecture",
+            "section_pointer": "/mass_budget"
+          },
+          "validation_ref": {
+            "logical_document_id": "FSP_Methane_Vehicle_Architecture",
+            "section_pointer": "/validation"
+          },
+          "approved_owner_snapshot": {
+            "file": "FSP_Methane_Vehicle_Architecture_v0_1.json",
+            "sha256": "ae6852e8faa3caf2926d8e095c09b9c9ec209e2666081967f9382d6ca8406216",
+            "size_bytes": 24462,
+            "version": "0.1"
+          }
+        },
+        "FSP-HYDROGEN": {
+          "display_name": "FSP-Hydrogen",
+          "status": "peer_study_variant",
+          "logical_document_id": "FSP_Hydrogen_Vehicle_Architecture",
+          "section_pointer": "/propulsion_variant",
+          "vehicle_design_ref": {
+            "logical_document_id": "FSP_Hydrogen_Vehicle_Architecture",
+            "section_pointer": "/vehicle_design"
+          },
+          "mass_ledger_ref": {
+            "logical_document_id": "FSP_Hydrogen_Vehicle_Architecture",
+            "section_pointer": "/mass_budget"
+          },
+          "validation_ref": {
+            "logical_document_id": "FSP_Hydrogen_Vehicle_Architecture",
+            "section_pointer": "/validation"
+          },
+          "approved_owner_snapshot": {
+            "file": "FSP_Hydrogen_Vehicle_Architecture_v0_1.json",
+            "sha256": "c1eec3a2f917a320431fa5ee8a804504cc826c2496b8502619e761878370de13",
+            "size_bytes": 31222,
+            "version": "0.1"
+          }
+        }
+      },
+      "comparison": {
+        "status": "Equal-system-boundary assessment of three active peer branches, no preselected winner.",
+        "boundary": "Study status is equal; actual qualification, dry mass, usable capacity, energy, performance, resource availability, failure exposure and roles may differ. No lower Isp/reliability guarantee.",
+        "decision_criteria": [
+          "Equal mission payload, useful delivery, route, launch/assembly boundary, demonstrated usable delta-v, reserves and service assumptions.",
+          "Compare complete flight architecture including actual dry mass, propulsion and feed, tanks/silos, thermal hardware, power, RCS, mechanisms and redundancy, reserve/loss/consumables.",
+          "Compare local feedstock recovery and purification, qualified manufacturing, energy, stationary storage, transfer/refill throughput, imported equipment and consumables, maintenance and environmental recovery.",
+          "Separate Earth supplied first mission from recurring mature industrial logistics, long autonomous transit and unpowered parking.",
+          "Evaluate propulsion restart, derating, failure containment, recovery, common-mode faults, inspectability, time to maintenance and post-arrival industrial value; no single Isp-driven winner."
+        ],
+        "decision": "Maintain independent development of three peers. Mission-specific selection requires complete credible system/industrial evidence and explicit qualification.",
+        "numerical_sensitivity_ref": "/domain_modules/reference_mission_configurations/equal_delta_v_sensitivity",
+        "qualification_boundary": "For mission-specific selection, require credible independently reconciled dry mass, reachable mission and operating limits, actual usable propellant, reserves/losses, power/thermal support and fault recovery; compare industrial resource and equipment demand. A matched ideal sensitivity case is not a closed mass/capacity trade."
+      },
+      "isru_relationship": {
+        "scope": "Stationary inventory, supply production, power/thermal and site logistics ISRU-owned, flight hardware and interfaces branch-owned. Distinguish strategic feedstock storage from finished propellant inventory.",
+        "solid_inventory_ref": {
+          "logical_document_id": "FSP_ISRU_Industrial_Architecture",
+          "section_pointer": "/isru_industrial_architecture/chemical_material_storage/finished_propellant_inventory"
+        },
+        "cryogenic_inventory_ref": {
+          "logical_document_id": "FSP_ISRU_Industrial_Architecture",
+          "section_pointer": "/isru_industrial_architecture/chemical_material_storage/cryogenic_inventory_and_module_supply"
+        }
+      },
+      "retired_vehicles": {
+        "FSP-CASSETTE": {
+          "status": "dormant historical flight vehicle, archived in approved v3.6.0",
+          "archive_ref": {
+            "logical_document_id": "FSP_Architecture_Archive",
+            "section_pointer": "/entries/7/retained_context/cassette_vehicle_snapshot",
+            "archive_id": "FSP-ARC-0008"
+          },
+          "boundary": "Industrial cassettes remain an active shared logistics role independent of the retirement of the cassette-propulsion spacecraft."
+        }
+      }
+    },
+    "reconnaissance": {
+      "source": "D",
+      "addendum_d_scope": {
+        "mission_layer": "lunar_origin_asteroid_reconnaissance",
+        "primary_objective": "map_unknown_or_poorly_characterized_asteroid_targets_accessible_from_lunar_staging",
+        "target_mass_threshold_tonnes": 100000,
+        "reference_one_way_delta_v_km_s": 3.0,
+        "maximum_one_way_travel_time_years": 5,
+        "start_node": "low_lunar_orbit_or_lunar_staging_orbit",
+        "catalogue_goal": "lunar_accessible_asteroid_target_catalogue"
+      },
+      "target_interpretation": {
+        "unknown_object_meaning": [
+          "undiscovered_object",
+          "detected_but_poorly_characterized_object",
+          "known_object_without_logistics_assessment",
+          "temporarily_accessible_transfer_window_object"
+        ],
+        "industrial_filters": [
+          "delta_v",
+          "travel_time",
+          "repeat_access",
+          "mass_confidence",
+          "composition_usefulness",
+          "rotation_state",
+          "surface_operability",
+          "anchoring_difficulty",
+          "return_potential"
+        ]
+      },
+      "planning_population_estimate": {
+        "candidate_range": "hundreds_to_several_thousand",
+        "working_bracket": "1000_to_5000_candidate_objects",
+        "confidence": "low",
+        "requires_dedicated_model": true
+      },
+      "reconnaissance_vehicle_classes": {
+        "D1": "survey_flyby_probe",
+        "D2": "rendezvous_characterization_probe",
+        "D3": "micro_lander_anchor_test_probe",
+        "D4": "sample_return_pathfinder"
+      },
+      "validation_requirements": [
+        "current_neo_catalogue_analysis",
+        "synthetic_population_model",
+        "lunar_origin_transfer_model",
+        "delta_v_filter",
+        "five_year_flight_time_filter",
+        "mass_threshold_proxy",
+        "repeat_window_analysis",
+        "surface_operability_assessment",
+        "cargo_return_assessment"
+      ]
+    },
+    "asteroid_prospecting_and_royalties": {
+      "source": "Concept-originator discussion, 2026-11-30; extension of the Addendum D reconnaissance strategy",
+      "status": "Shared reconnaissance data-quality and operational context; optional commercial proposals owned by SEP.",
+      "objective": "Make independently reviewable prospecting data, navigation information and operational surveys available for industrial decision making.",
+      "scope_boundary": "Adds a proposed business and certification layer. Does not alter FSP propulsion semantic locks, guarantee mineral reserves, or create ownership of asteroids by beacon placement.",
+      "service_offerings": [
+        "commercially useful reconnaissance datasets and orbital/trajectory refinement",
+        "mapped shape, rotation, surface features, and candidate operations sites",
+        "composition estimates with method and uncertainty disclosures; sampling where necessary to validate resources",
+        "deployed and serviced navigation/communications beacons when operationally justified",
+        "ongoing data access, navigation services, and periodic re-survey"
+      ],
+      "proposed_evidence_tiers": {
+        "D1_discovery": {
+          "scope": "Object identification, orbit confirmation and basic images"
+        },
+        "D2_survey": {
+          "scope": "Documented shape/rotation, surface imagery, mapped physical features, composition proxies, orbital access and uncertainty estimates"
+        },
+        "D3_operational_characterization": {
+          "scope": "Validated 3D shape/terrain model, composition and confidence estimates, operational constraints, candidate approach/anchoring areas, accepted navigation service or equivalent, independently reviewed dataset"
+        }
+      },
+      "quality_acceptance_requirements": [
+        "Authenticated target identity and updated orbital ephemeris with uncertainty and refresh policy",
+        "Calibrated, time- and location-referenced imagery and sufficiently detailed shape/terrain representation for intended operations",
+        "Rotation state, size, approximate mass or density range, surface hazard and anchoring/landing considerations",
+        "Composition observations with instrument method, calibration, limits of remote spectroscopy, and uncertainty estimates",
+        "Functional registered navigation beacon or a mutually accepted equivalent positioning service when required by the contract",
+        "Data provenance, chain of custody, machine-readable formats, auditability and agreed access terms",
+        "Independent technical review of acceptance criteria before royalties vest"
+      ],
+      "validation_questions": [
+        "What minimum dataset lets a mining operator credibly reduce mission, anchoring and extraction risk?",
+        "Which beacon hardware survives target rotation, shadowing and dust, and which measurements justify servicing costs?"
+      ],
+      "non_binding": true,
+      "economic_context_ref": {
+        "logical_document_id": "FSP_Space_Economy_Perspectives",
+        "section_pointer": "/transferred_master_context/asteroid_prospecting_and_royalties"
+      },
+      "legal_boundary": "No automatic ownership or royalty claim is created by marker placement or survey publication. Contractual and market hypotheses in SEP are not technical requirements or legal advice."
+    },
+    "temporal_logistics": {
+      "source": "E",
+      "primary_claim": "Source-era hypothesis: qualified solid inventory can trade mass burden for scheduling flexibility and reduced dependence on rapid tanker cadence. All peers may pursue flexibility through their own inventory, transport and service model; do not generalize passive storage advantage to cryogenic branches.",
+      "boundary": "This addendum does not claim that FSP is mass-superior for first-sortie lunar delivery.",
+      "critical_dependency": "Silo: validated stable contained solid storage, handling, aging, availability and traceability. Cryogenic peers: qualified cooling/power/thermal management, safe hold interval, storage and fill/exchange logistics with real losses, schedule and reserves. Compare actual industrial service, mass and time burden.",
+      "payload_class_lock": "The 50-tonne reference payload is a cargo class, not a Moon-only payload.",
+      "comparison_scope": [
+        "long-duration cargo logistics",
+        "depot buildup",
+        "lunar seed-factory delivery",
+        "asteroid mining equipment delivery",
+        "reusable cislunar and asteroid infrastructure",
+        "industrial return cargo"
+      ],
+      "not_comparison_scope": [
+        "direct replacement for Earth launch systems",
+        "proof of superiority over Starship HLS for initial crewed landing",
+        "validated propulsion performance"
+      ],
+      "semantic_locks": {
+        "mass_vs_time": "The central comparison is mass burden versus time burden, not launch count alone.",
+        "destination_flexibility": "The same 50-tonne cargo class may be assigned to lunar, asteroid, depot, or return-cargo use depending on mission design.",
+        "cryogenic_constraint": "For methane and hydrogen branches thermal control, passive survival interval, qualified tank exchange/fill, feed and recovery are independent tradeoffs. Silo seeks stable contained solid inventory; no assumed storage advantage without qualification."
+      }
+    },
+    "business_case": {
+      "source": "business",
+      "status": "hypothetical",
+      "proposition": "Turn propellant into durable inventory, not a time-critical delivery.",
+      "evaluation": "Net system value depends on validated storage and propulsion, mass, handling, maintenance and operating cost; start with independent feasibility review.",
+      "productive_one_way_missions": {
+        "status": "candidate commercial framing; not a forecast",
+        "principle": "Early vehicles can deliver conventional cargo, mission and wear data, and recoverable spacecraft hardware for industrial use. No return or subsequent flight required for the first mission reference; adequate reliability and safety for the entire mission remain mandatory.",
+        "accounting": "Keep conventional payload and spacecraft dry mass separate for all flight calculations. Report actual usable industrial delivery separately, with no duplicate credit.",
+        "illustrative_example": {
+          "fleet_dry_t_reference": 70,
+          "payload_t_reference": 50,
+          "upper_bound_if_all_hardware_useful_t": 120,
+          "note": "Hypothetical recovery upper bound, not first lunar demonstrator mass baseline (50 t dry), not a forecast or actual delivered usable mass."
+        },
+        "component_lifecycle": "Study independent component reuse, refurbishment, transfer to other vehicles and industrial service; assess condition and economic utility before reuse."
+      }
+    },
+    "reference_mission_configurations": {
+      "status": "Illustrative independent mission references; asteroid establishment primary. No validated trajectory, performance, operational reserves or mass closure.",
+      "equations": {
+        "ideal_delta_v_m_s": "g0 * Isp_s * ln(initial_mass/final_mass)",
+        "stage_wet_mass": "payload_pushed * (exp(delta_v/(g0*Isp))-1)/(1-dry_fraction*exp(delta_v/(g0*Isp)))",
+        "g0_m_s2": 9.80665
+      },
+      "lunar_demonstrator": {
+        "reference_id": "FSP-REF-01",
+        "status": "Secondary application objective; original numerical reference archived, no replacement departure stage or trajectory selected.",
+        "objective": "One-way 50 t lunar R&D/industrial delivery; first vessel becomes surface infrastructure and source of engineering data. No return fuel requirement.",
+        "post_landing_plan": {
+          "status": "preferred mission concept",
+          "objective": "Deliver 50 t of R&D and industrial equipment plus a potentially useful 50 t vehicle. No return propulsion reserve required. Use the landed vehicle as a permanent experimental infrastructure platform where hardware can be repurposed.",
+          "priorities": [
+            "Capture flight and component condition data for second-generation design",
+            "Inspect wear, compare ground and flight data, and carry out post-landing examinations where safe",
+            "Retain usable robotics, workshop, communications and power; qualify dust, thermal and surface operating environment separately",
+            "Enable hosted scientific and industrial experiments without promising a specific research program or funding."
+          ]
+        },
+        "historical_reference": {
+          "logical_document_id": "FSP_Architecture_Archive",
+          "section_pointer": "/entries/0",
+          "archive_id": "FSP-ARC-0001"
+        },
+        "boundary": "Original 350 s departure assumption is historical M-FSP context, not a current active stage performance assumption. Retain one-way industrial and learning principles; independently evaluate suitable external staging for any new lunar study."
+      },
+      "asteroid_seed_factory": {
+        "origin": "LLO or lunar logistics node",
+        "destination": "accessible qualified asteroid, preferably volatile-rich; no specific orbit selected",
+        "dry_t": 70,
+        "payload_t": 50,
+        "pellets_t": 400,
+        "initial_mass_t": 520,
+        "isp_s": 220,
+        "ideal_delta_v_m_s": 3163.6,
+        "return_fuel_required": false,
+        "note": "One-way illustrative case; accessibility, rendezvous and safety reserves not demonstrated.",
+        "reference_id": "FSP-REF-02",
+        "status": "Inherited silo-only ideal dimensioning case; not closed mass, trajectory or operating performance.",
+        "reference_value_ids": {
+          "dry_t": "STANDARD_DRY_T",
+          "payload_t": "REFERENCE_PAYLOAD_T",
+          "pellets_t": "SILO_NOMINAL_PELLETS_T",
+          "isp_s": "FSP_SILO_ISP_S"
+        },
+        "variant_id": "FSP-SILO"
+      },
+      "mars_moon_seed_factory": {
+        "reference_id": "FSP-REF-03",
+        "status": "Historical long-term application hypothesis; numerical cassette-based scenario in archive.",
+        "historical_reference": {
+          "logical_document_id": "FSP_Architecture_Archive",
+          "section_pointer": "/entries/3",
+          "archive_id": "FSP-ARC-0004"
+        },
+        "boundary": "No active near-term Mars-moon requirement or asserted reachability."
+      },
+      "mature_fleet": "Refuel at nodes when available; configure fuel, reserve, payload and vehicle variant to mission; do not assume round-trip fuel on every leg.",
+      "mature_fleet_reference": {
+        "reference_id": "FSP-REF-04",
+        "status": "Inherited silo-only ideal dimensioning case; not closed mass, trajectory or operating performance.",
+        "dry_t": 70,
+        "payload_t": 50,
+        "nominal_pellets_t": 400,
+        "ideal_delta_v_m_s": 3163.6,
+        "mission_rule": "Refuel at nodes when available; configure fuel, reserve, payload and vehicle variant to mission; do not assume round-trip fuel on every leg.",
+        "reference_value_ids": {
+          "dry_t": "STANDARD_DRY_T",
+          "payload_t": "REFERENCE_PAYLOAD_T",
+          "nominal_pellets_t": "SILO_NOMINAL_PELLETS_T",
+          "isp_s": "FSP_SILO_ISP_S"
+        },
+        "variant_id": "FSP-SILO",
+        "isp_s": 220
+      },
+      "extended_inventory_reference": {
+        "reference_id": "FSP-REF-05",
+        "status": "Historical illustrative cassette inventory-extension calculation in archive; no current silo prediction.",
+        "historical_reference": {
+          "logical_document_id": "FSP_Architecture_Archive",
+          "section_pointer": "/entries/3",
+          "archive_id": "FSP-ARC-0004"
+        },
+        "boundary": "Retain generic mission-adaptive payload principle and use complete configuration-specific mass ledgers."
+      },
+      "specialized_industry_reference": {
+        "reference_id": "FSP-REF-06",
+        "status": "configuration family; no numerical baseline",
+        "roles": [
+          "Power and thermal services",
+          "Refining and production",
+          "Depot and transport support",
+          "Maintenance and assembly"
+        ],
+        "rule": "Select modules and propulsion for their own mission; no mandatory universal engine count, payload or fuel capacity."
+      },
+      "inventory_and_schedule": {
+        "status": "strategic working preference; depends on validated storage",
+        "concept": "Build qualified inventory and stage shipments at flexible cadence where supported. Silo may exploit compatible bulk containment and industrial cargo logistics; cryogenic peers study protected feedstock, finished inventory, filled tank modules, cooling and departure timing. Account for actual losses, site readiness and schedule constraints.",
+        "comparison": "Evaluate appropriate external departure/staging technologies against storage, transfer, cadence, actual performance and system costs. HBM is an optional candidate; M-FSP is dormant. No selected or qualified winner."
+      },
+      "interpretation": "All ideal delta-v values are illustrative rocket-equation capacities at stated mass and Isp, not demonstrated reachability, trajectory, finite-burn performance or safety reserves. Mission-specific verification is required.",
+      "mission_adaptive_payload_capacity": {
+        "status": "Shared conceptual principle; old cassette arithmetic is source-era historical only.",
+        "principle": "50 t reference payload is a particular establishment-study input rather than maximum cargo capability. Configure qualified inventory and payload by mission, vessel and industrial value.",
+        "objectives": [
+          "Maximize delivered useful value, adapt propellant inventory to actual delta-v, use compatible internal cargo positions for extra fuel when qualified, exploit favorable transfer windows, trade time for payload where economically useful."
+        ],
+        "calculation_method": {
+          "model": "Ideal Tsiolkovsky rocket equation",
+          "delta_v_formula": "delta_v = Isp * g0 * ln((dry_mass + payload_mass + propellant_mass) / (dry_mass + payload_mass))",
+          "payload_formula": "payload_mass = propellant_mass / (exp(delta_v / (Isp * g0)) - 1) - adjusted_dry_mass"
+        },
+        "historical_cassette_table_ref": {
+          "logical_document_id": "FSP_Architecture_Archive",
+          "section_pointer": "/entries/7/retained_context/master_source_sections/domain_modules/reference_mission_configurations/mission_adaptive_payload_capacity",
+          "archive_id": "FSP-ARC-0008",
+          "status": "historical source-era Master context"
+        },
+        "operational_implications": [
+          "Reassign compatible cargo space to additional propellant only with qualified mass, storage, feed, thermal, handling and structural configuration.",
+          "Optimize delivered industrial value, duration, qualified actual payload and resource cost by route, compare all peers independently."
+        ],
+        "limitations": [
+          "No current capacity prediction or payload table based on archived cassette mass and position values.",
+          "Assess actual propulsion performance, independent dry/wet mass, structural, thermal, thrust/control, actual voyage time, reserves, losses and route geometry."
+        ],
+        "documentation_policy": "Retain one authoritative source-era table in archive; new matched mission arithmetic explicitly states inputs, independent boundaries and qualification status."
+      },
+      "hbm_departure_candidate": {
+        "status": "Non-binding research candidate for temporary establishment-mission departure propulsion; not a validated configuration.",
+        "name": "Hypergolic Booster Module (HBM)",
+        "reference_isp_vacuum_s": 320,
+        "naming": "Numeric suffix is nominal propellant capacity in metric tonnes; T denotes a tank-only section.",
+        "concept": "Factory-integrated storable modules attach beneath the lower matrix. Investigate complete independent modules and optional vertically stacked tank-only sections to preserve underslung cargo area. Stacked variants require separately qualified fluid interfaces.",
+        "interface_study": "Seven-cell reference footprint and HBM-25 4 m × 6 m CAD envelope are illustrative only.",
+        "source": "Development Log FSP-DL-0064 and FSP-DL-0065; details remain in Development Log.",
+        "boundary": "No propellant chemistry, module mass, final dimensions, qualified interface, launch-provider acceptance or replacement departure trajectory selected. HBM is not a permanent FSP engine or changed active peer reference.",
+        "industrial_supply_boundary": "Earth-manufactured temporary departure study; permanent asteroid logistics is intended to avoid requiring routine reactive hypergolic liquid production, replenishment or handling. Compare qualified alternatives at full local industrial and mission boundaries. See the ISRU-owned propellant selection rationale.",
+        "industrial_rationale_ref": {
+          "logical_document_id": "FSP_ISRU_Industrial_Architecture",
+          "section_pointer": "/isru_industrial_architecture/propellant_selection_rationale"
+        }
+      },
+      "storage_variant_scope": "Silo-only inherited FSP-REF-02/04 and same-boundary ideal arithmetic retained; original cassette-dependent table and earlier mission cases preserved in archive. Three peer reference masses, capacity, losses/reserves and trajectories remain unclosed.",
+      "equal_delta_v_sensitivity": {
+        "status": "Arithmetic sensitivity, equal nominal 70 t dry and 50 t useful payload; not flight mass closure. 4 km/s ideal delta-v common comparison, not a mission requirement. No operational reserves, boil-off, residuals, gravity or maneuver losses included. Do not reinterpret 400 t silo inventory reference as 4 km/s capability.",
+        "formula": "m_prop = (m_dry + m_payload) * (exp(delta_v / (9.80665 * Isp)) - 1)",
+        "rows": [
+          {
+            "variant": "FSP-SILO",
+            "vacuum_Isp_s": 220,
+            "dry_t_assumed": 70,
+            "payload_t_assumed": 50,
+            "ideal_delta_v_m_s": 4000,
+            "ideal_propellant_t": 646.26,
+            "ideal_initial_mass_t": 766.26
+          },
+          {
+            "variant": "FSP-METHANE",
+            "vacuum_Isp_s": 325,
+            "dry_t_assumed": 70,
+            "payload_t_assumed": 50,
+            "ideal_delta_v_m_s": 4000,
+            "ideal_propellant_t": 300.955,
+            "ideal_initial_mass_t": 420.955
+          },
+          {
+            "variant": "FSP-HYDROGEN",
+            "vacuum_Isp_s": 400,
+            "dry_t_assumed": 70,
+            "payload_t_assumed": 50,
+            "ideal_delta_v_m_s": 4000,
+            "ideal_propellant_t": 212.689,
+            "ideal_initial_mass_t": 332.689
+          }
+        ],
+        "existing_silo_reference": {
+          "nominal_pellets_t": 400,
+          "dry_t": 70,
+          "payload_t": 50,
+          "isp_s": 220,
+          "ideal_delta_v_m_s": 3163.6,
+          "scope": "Inherited silo planning reference retained alongside equal-DV sensitivity; no extra storage adopted."
+        },
+        "method_scope": "Same ideal sizing assumptions only, not real geometry or qualification. Compare real mass, reachable useful delta-v, flight time, losses/reserves, actual tank or silo capacity and mission-specific fault survival. No rescaling of silo capacity or common dry mass imposed."
+      }
+    },
+    "robotics_and_maintenance": {
+      "status": "preferred architecture and research directions; sizing open",
+      "heavy_arms": "Handle compatible full/empty general industrial containers and replaceable modules, including proposed cryogenic tanks only within separately assessed grasp, reaction load, reach and retention envelope; interchangeable tools, qualified loads. No assumed cooperative grip capacity.",
+      "precision_arms": "Central maintenance facility for inspection, cleaning, repair and replacement of wear parts.",
+      "rails": "Shared top-side circular rail and central service station study direction: keep rail on the matrix top, cargo space clear where possible, consider independent/bypass routes and mutual service. Actual rail segments, clearances, load rating and branch-specific geometry require separate study; no lower/perimeter loop requirement inherited.",
+      "self_service": "Design for mutual arm and rail repair, modular replacement and safe recovery from failed units.",
+      "maintenance_workflow": "Monitor component health; isolate suspect hardware; inspect, record, service or replace during safe phases; verify before return to service.",
+      "data_policy": {
+        "component_identity": "Persistent ID across manufacture, installation, duty history, inspection and retirement.",
+        "records": [
+          "Wear and degradation images/measurements",
+          "Faults, replacements, operating hours, cycles and processed mass",
+          "Temperature, vibration and qualified operating history",
+          "Correlation of fuel batch and component condition"
+        ],
+        "telemetry": "Store detailed data locally; send summaries, anomalies and selected measurements to Earth as bandwidth permits. Autonomous safety decisions do not depend on timely Earth response.",
+        "fleet_learning": "Use traceable data to improve components, predictive maintenance and software under controlled validation; classify proprietary, customer and safety data.",
+        "first_flight_learning": "Treat first-mission engineering data as a principal deliverable alongside actual payload. Preserve baseline pre-flight measurements, duty/condition history, anomalous events, post-flight inspection and traceable batch correlations. Use the results to revise second-generation design before committing to fleet production; keep raw records and evidence lineage."
+      },
+      "thermal": "Separate ordinary spacecraft thermal control from propulsion high-temperature needs and payload/industrial thermal systems; passive methods and shared infrastructure are study options, not verified designs.",
+      "service_architecture": {
+        "status": "preferred study architecture, sizing open",
+        "location": "Central top-side maintenance station over data core as common reference; investigate accessible spare storage. Heavy arms retrieve modules and precision station arms service them; actual count, sizing and reach are variant-qualified. No new geometry or CAD adopted.",
+        "rail_topology": "Current shared study direction is circular top-side robot travel over the matrix with central top service station; validate each variant’s reach, bypass, service, load reactions and compatible module handling. Lower loops, radial and vertical links are earlier alternate layout studies, not active requirements; original text is archived.",
+        "recovery": "Investigate mutual repair, disassembly and removal of failed arms; spare modules and interchangeable end effectors. Confirm reach, load handling and recovery paths.",
+        "workflow": "A degraded-condition alert triggers safe-phase retrieval, inspection, cleaning or repair, replacement and requalification before reuse. Inspect industrial payload equipment during cruise where accessible; no live relocation during critical burns.",
+        "interoperability": "Define standard mechanical and control interfaces for rail links between docked ships; validate alignment, load transfer and emergency isolation.",
+        "robotic_access_improvements": {
+          "status": "candidate study options",
+          "matrix": "Prefer rails aligned with hexagonal structural members rather than crossing cargo openings. Preserve redundancy and bypass.",
+          "station": "Investigate precision-arm rails on outer sidewalls to improve underside access; consider elevating or rotating clamp, removable segments and rail links.",
+          "boundary": "Robot reach, trolley travel, switch/bypass, compatible industrial container handling and loaded solid or cryogenic module clearances not verified. Earlier directional cassette and lower-rail studies are historical unless separately reactivated."
+        },
+        "historical_rail_study_ref": {
+          "logical_document_id": "FSP_Architecture_Archive",
+          "section_pointer": "/entries/7/retained_context/master_source_sections/domain_modules/robotics_and_maintenance/service_architecture/rail_topology",
+          "archive_id": "FSP-ARC-0008",
+          "status": "historical reference only"
+        }
+      },
+      "independent_communication": {
+        "status": "Common communication and safety assessment boundary; implementation open.",
+        "principle": "Provide suitable communication and independent fault recovery for the relevant robotic and spacecraft functions. High-bandwidth vision and imaging require suitable RF, optical or wired links.",
+        "boundary": "Assess noise, power, isolation, faults and communication reliability. Do not depend on an unqualified signaling path for safety-critical control."
+      },
+      "thermal_accounting": {
+        "status": "Independent variant thermal ledger boundary. No common numerical dry-mass allowance.",
+        "normal_spacecraft": "Independently account ordinary spacecraft and service cooling/heating, power and heat rejection for each peer.",
+        "motor_local": "Account engine and local feed/conditioning thermal hardware once within actual module or separate ledger as defined by its owner. No assumed inherited motor-package inclusion.",
+        "external_propulsion": "Account external stage thermal scope separately from permanent spacecraft.",
+        "industrial": "Stationary plants and dedicated industrial payload thermal equipment separately accounted by actual flight or site role.",
+        "cryogenic_thermal": "Onboard cryogenic insulation, refrigeration, power/thermal interfaces, heat rejection, storage and fault-recovery systems included in each corresponding owner ledger, independent of solid vehicle assumptions.",
+        "rule": "All amounts unclosed; reconcile overlaps, power/thermal support and both dry and consumable/loss categories. No 0.5 t source-era allowance as a current family reference.",
+        "historical_source_ref": {
+          "logical_document_id": "FSP_Architecture_Archive",
+          "section_pointer": "/entries/7/retained_context/master_source_sections/domain_modules/robotics_and_maintenance/thermal_accounting",
+          "archive_id": "FSP-ARC-0008",
+          "status": "historical reference only"
+        }
+      },
+      "local_gas_service": "If qualified and selected, investigate robot-compatible exchangeable local gas modules; see pneumatic_assistance. No assumed common gas supply or bottle standard.",
+      "assembly_and_structural_service": {
+        "status": "candidate study direction",
+        "concept": "Use onboard robots during initial assembly where feasible. During safe cruise intervals inspect load paths, rails and payload equipment, perform qualified repairs or reinforcement, verify before the next major maneuver. Carry standardized spares/shims as needed."
+      },
+      "thermal_packaging": "External propulsion placement may free top-side area for solar collection and radiators. Qualify solar exposure, radiator view factors, thermal separation, plume effects, robotic access and actual heat/power budgets; no performance or mass credit yet.",
+      "propulsion_thermal_study_direction": {
+        "status": "Open engineering hypotheses",
+        "candidate_functions": [
+          "Electrical preheating before startup",
+          "Controlled thermal conditioning of engine and feed equipment",
+          "Indirect waste-heat utilization study"
+        ],
+        "exhaust_recovery": "Deferred research option, not included in current CAD placeholder; revisit only if measured auxiliary gas demand or demonstrated need justifies complexity.",
+        "boundary": "No temperatures, pressures or functional feed mechanisms established by CAD. No additional mass allocated."
+      }
+    },
+    "industrial_infrastructure": {
+      "status": "strategic hypothesis",
+      "architecture": "Specialized cargo, power, refining, processing and maintenance modules or vessels can join into relocatable honeycomb industrial installations; standard mechanical, electrical, thermal and data interfaces to be developed. Docked hive facilities and physically separated industrial modules are complementary options, not mandatory universal arrangements.",
+      "roles": [
+        "Lunar metallurgy and industrial research",
+        "Volatile-rich asteroids as potential sources of carbon, hydrogen, nitrogen and qualified propellant feedstocks",
+        "Depots and transfer hubs, including possible Phobos/Deimos later",
+        "Local manufacturing and repair of equipment and cassettes"
+      ],
+      "resource_boundary": "Lunar oxygen is chemically bound in minerals; other resources and industrial extraction feasibility vary. Local propellant manufacture is not demonstrated; do not assume complete lunar or asteroid self-sufficiency.",
+      "manufacturing_aspiration": "Approximately 80% of mature spacecraft mass produced in space and 20% from Earth is a long-term ambition, not a model result.",
+      "power": "Independent specialist power systems; solar, civil fission (including possible early industrial deployment) and hybrid options assessed by mission and industrial requirements. Industrial power and cooling are not vehicle dry mass; no power technology or rating is selected.",
+      "economics": "Multiple independent operators, engineering firms, suppliers and infrastructure service providers; interoperability and competition rather than assumed vertical integration.",
+      "operational_concepts": [
+        "Relocatable industrial installations may be assembled by docking specialist modules and anchoring to suitable small-body surfaces; anchoring and stability require qualification.",
+        "Evaluate resource availability and transport windows before selecting the first factory site; high-value metals and volatile feedstock serve different strategic markets.",
+        "Exchange compatible standardized industrial containers at depots; silo bulk replenishment and cryogenic tank exchange/refill independently qualified. Not all vessels need to land."
+      ],
+      "interoperability_and_energy": {
+        "status": "strategic architecture study",
+        "interfaces": "Develop interoperable docking, structural load, rail, power, data and thermal interfaces; enable specialist vendors and replaceable modules. No approved interface specification yet.",
+        "power_ship": "Dedicated power vessels with large solar collection areas and extensive radiator surfaces can serve multiple industrial modules. Investigate positioning to shade heat-sensitive modules while preserving solar access, radiator view, plume clearance and structural safety.",
+        "heat_rejection": "Industrial heat is a separate system sizing problem, not covered by the 0.5 t ordinary ship thermal reference. Investigate local thermal buffering where appropriate; sustained heat rejection must be demonstrated.",
+        "relocation_and_nodes": "Relocatable docked hive factories may anchor to suitable asteroids; transfer hubs can exchange cargo and cassettes or qualified bulk inventories without surface landings. Lagrange and Mars-moon hubs remain longer-term hypotheses. A docked arrangement is optional; separately deployed facilities may be appropriate for vibration, contamination or hazard isolation."
+      },
+      "orbital_factory_preassembly": {
+        "status": "candidate strategic direction",
+        "concept": "Assemble and function-test large industrial modules in LEO, then transport to lunar or asteroid sites with reduced deployment and construction tasks at destination. Allow compatible conventional equipment adapted to vacuum, gravity, thermal and transport conditions.",
+        "boundary": "Site-specific anchoring, connection, commissioning and process qualification still required; orbital testing cannot substitute for destination-specific validation."
+      },
+      "industrial_recovery_and_manufacturing": {
+        "status": "candidate strategic direction; technology and economics unvalidated",
+        "priority": "Direct component reuse first where qualified, mechanical adaptation second, material recovery/remelting when appropriate. Favor a manageable set of compatible standardized material grades subject to actual engineering needs.",
+        "manufacturing": "Study wire-fed additive manufacturing, conventional forming, joining and machining for repair and production of selected metal parts. Investigate local wire production from recovered and eventually locally extracted materials; verify alloy quality, energy, thermal control and inspection.",
+        "boundary": "No assumption of unlimited demand, recovery yield, cost advantage or fully autonomous manufacturing."
+      },
+      "industrial_network_and_transfer_windows": {
+        "status": "Strategic research direction; not demonstrated routes",
+        "principle": "Select industrial nodes by orbital transportation economics as well as resources.",
+        "economic_distance": "Required delta-v, transfer-window frequency and travel duration may matter more than physical distance.",
+        "illustrative_delta_v_budget_m_s": 1500,
+        "budget_status": "Exploratory transport-window screening target, not a demonstrated asteroid-to-asteroid route.",
+        "node_selection": [
+          "Resource abundance and accessibility",
+          "Low delta-v windows, frequency and duration",
+          "Departure/arrival and transfer duration",
+          "Return/repositioning needs",
+          "Local propellant availability",
+          "Industrial demand at connected nodes"
+        ],
+        "strategy": [
+          "Accumulate inventory between favorable windows, allow qualified dormancy, separate production schedules from transportation, optimize delivered industrial value, develop specialized connected nodes."
+        ],
+        "economic_implication": "Large passive inventories and flexible delivery timing may reduce propellant per tonne delivered.",
+        "research_requirement": "Time-dependent trajectory studies for actual pairs and industrial nodes before forecasting transport capacity."
+      },
+      "distributed_industrial_module_boundary": {
+        "principle": "Physical separation of vibration-generating equipment from precision or sensitive equipment is preferred where justified. Distinguish low static gravity loads from unchanged inertia and industrial reaction forces.",
+        "implementation": "Do not impose a shared terrestrial-style foundation or unnecessary permanent rigid links between independent industrial modules. Docking, anchoring, separation and compatible service interfaces remain configuration-specific.",
+        "scope": "Applications, industrial machinery, supply links, power and vibration management are defined in the ISRU domain; Master retains shared spacecraft transport, mounting, handling, deployment and service interfaces.",
+        "authority_ref": "/governance/domain_document_index/domains/isru_architecture"
+      },
+      "storage_domain_boundary": "Peer ship-side compatibility and complete flight accounting Master/vehicle-owned; stationary silo/industrial container, protected feedstock, cryogenic production, stationary energy/thermal and refilling studies ISRU-owned.",
+      "stationary_pellet_inventory_ref": {
+        "logical_document_id": "FSP_ISRU_Industrial_Architecture",
+        "section_pointer": "/isru_industrial_architecture/chemical_material_storage/finished_propellant_inventory",
+        "boundary": "ISRU owns site storage, buffer/replenishment and local container-manufacturing concepts; Master owns ship-side requirements."
+      },
+      "propellant_selection_rationale_ref": {
+        "logical_document_id": "FSP_ISRU_Industrial_Architecture",
+        "section_pointer": "/isru_industrial_architecture/propellant_selection_rationale",
+        "summary": "Assess local manufacture, qualified storage and handling, contamination/recovery, reliability and complete lifecycle cost. Earth-supplied temporary HBM may exploit established terrestrial chemical industry. Avoid making routine reactive hypergolic liquid production or handling a dependency of the permanent asteroid logistics network. Compare any credible alternatives and pellet hazards symmetrically; no chemistry or demonstrated superiority selected.",
+        "provenance": "FSP-DL-0064, FSP-DL-0071 and FSP-DL-0092."
+      },
+      "stationary_cryogenic_inventory_ref": {
+        "logical_document_id": "FSP_ISRU_Industrial_Architecture",
+        "section_pointer": "/isru_industrial_architecture/chemical_material_storage/cryogenic_inventory_and_module_supply"
+      }
+    },
+    "development_and_validation_roadmap": {
+      "status": "proposed staged development; no technical qualification implied",
+      "principles": [
+        "Independent feasibility assessment before full-scale development",
+        "Earth-based pilot production in parallel with propulsion development",
+        "Use representative inert materials for early handling tests and qualified facilities for energetic system testing",
+        "Evaluate asteroid-feedstock simulants and production dependency on imported reagents, energy and refining; progressively demonstrate autonomous operation",
+        "Separate subsystem validation, vacuum and microgravity tests, integrated autonomous demonstration, and mission demonstration",
+        "Initial asteroid establishment and secondary lunar demonstrations prioritize useful industrial delivery and engineering learning; vehicle return is mission-specific, not a universal objective.",
+        "Review mass closure, trajectory and reserve, reliability, lifecycle economics and comparison against competing propulsion architectures before committing to a mission",
+        "Qualify mission-specific loaded, unloaded and intermediate structural configurations and payload interfaces, including plume and landing clearance where applicable.",
+        "Assess recoverable industrial hardware and post-flight data before selecting reuse, conversion or disassembly; do not reduce mission reliability requirements."
+      ],
+      "gates": [
+        "G0 independent feasibility review and requirements",
+        "G1 storage-variant, industrial-container, material, feed and manufacturing evidence",
+        "G2 qualified propulsion repeatability and lifetime evidence",
+        "G3 integrated autonomous orbital handling and service",
+        "G4 mission-specific verification and safe flight demonstration",
+        "G5 lunar/asteroid industrial production pilot and independent economic assessment"
+      ],
+      "parallel_development": {
+        "status": "preferred program strategy",
+        "streams": [
+          "Develop independent qualified ground/pilot supply and propulsion studies for relevant peer variants in parallel, with regular interface and quality feedback.",
+          "Use representative asteroid resource simulants and track inputs, yields, refining and consumables; progressively demonstrate autonomous factory operation.",
+          "Apply established solid and cryogenic propulsion/industrial knowledge within its actual qualified scope; independently test distinct remote logistics, thermal, manufacturing and service chains.",
+          "Treat initial industrial establishment vehicles as potential learning and industrial assets; do not require universal early fleet reuse.",
+          "Develop three equal-standing peer studies, each with independent configuration, mass closure, site supply, fault containment, operational lifecycle and qualification paths; compare matched mission boundaries."
+        ],
+        "decision_gate": "Do not commit to production fleet until flight and post-landing evidence is assessed and design changes qualified."
+      },
+      "gate_relationships": {
+        "rule": "Evidence decision categories, not a rigid schedule: P and variant-specific tracks govern propulsion/containment, G categories govern program-level validation. Source-era C/S cassette/silo gates remain historical or silo-specific. No peer must pass archived cassette gates.",
+        "boundary": "Early inert-material studies do not qualify flight hardware or energetic systems; qualification precedes deployment. First flight learning informs later fleet production.",
+        "pneumatic_candidates": "If pursued, assess candidate functions and compatibility, reliability, failure safety, mass and consumable demand through the relevant storage-variant and propulsion evidence tracks; not a separate mandatory gate."
+      }
+    },
+    "commercial_ecosystem": {
+      "status": "Non-binding context summary; detailed opportunity register owned by SEP.",
+      "principle": "Separate transport, infrastructure, technology and data revenue from cost savings; enable specialist providers.",
+      "ip_boundary": "No presumption of patentability, enforceable rights in all jurisdictions, or automatic royalties. Research openness does not grant IP rights. Seek legal review and manage disclosure before filing.",
+      "data_boundary": "Data rights, customer confidentiality, safety sharing, provenance and willingness to pay must be established.",
+      "space_economy_companion": {
+        "file": "FSP_Space_Economy_Perspectives_v1_6.json",
+        "sha256": "9081795d586356f34ef24d3b2615d3325791c8984708bf6d3d9f1bbd3daaba25",
+        "size_bytes": 96552,
+        "relationship": "Approved independent economic context snapshot only; detailed transferred source retained. No technical authority.",
+        "reviewed_candidate_snapshot": {
+          "file": "FSP_Space_Economy_Perspectives_v1_6_CANDIDATE.json",
+          "sha256": "8c23386d8bacb20d6be96bcc0d67d5b63f156a59dbb0b496d18326b0684ff73a",
+          "size_bytes": 94472,
+          "relationship": "Independent economic context only; detailed transferred source retained."
+        }
+      },
+      "economic_context_ref": {
+        "logical_document_id": "FSP_Space_Economy_Perspectives",
+        "section_pointer": "/transferred_master_context/commercial_ecosystem"
+      }
+    },
+    "future_development": {
+      "status": "Retained long-term context and shared safety/evaluation principles. Optional implementation ideas registered in the independent Idea Bank are no longer listed here. Context is not a current mission requirement.",
+      "options": [
+        "Nuclear power and electric propulsion for farther solar-system expansion; no current requirement",
+        "Phobos/Deimos and main-belt industrial expansion contingent on resources, logistics and validated architecture",
+        "Industrial-scale orbital assembly using parallel robots, standardized interfaces and locally produced components; learning curve not quantified."
+      ],
+      "safety_and_environment_principles": [
+        "Passively safe trajectories, independent tracking, early deviation alerts and transparent major maneuver registration",
+        "Machine-readable applicable traffic constraints, independently verified safety interlocks, bounded emergency exceptions and immediate reporting/auditing",
+        "Minimize long-lived exhaust and hazardous particulate contamination of occupied orbits; track and mark hazardous regions following incidents"
+      ],
+      "freight_size_assessment": "Study optimal freight size; no assumption that very large vessels improve mass-specific propulsion economics. Retain planetary safety assessment for relevant vessel masses and trajectories."
+    },
+    "pneumatic_assistance": {
+      "source": "FSP_Handover_Pneumatic_Assistance_2026-12-06.json",
+      "status": "Technology candidate and development direction; no validated solution or fixed engineering requirements",
+      "scope": "Optional silo-only pneumatic/solid processing research; no common gas/feed requirement for cryogenic peers. Inherited open-cassette discharge only in historical source; independent general RCS/other gas questions retained separately.",
+      "candidate_functions": {
+        "pneumatic_powder_transport": {
+          "intent": "Investigate gas-assisted transfer of processed pellet material within the local engine feed system.",
+          "potential_advantages": [
+            "Reduced reliance on mechanical powder transport",
+            "Reduced wear and maintenance",
+            "Improved flexibility of module placement",
+            "Potentially more consistent feeding"
+          ],
+          "status": "Candidate only; performance, reliability and compatibility remain unverified."
+        },
+        "protective_gas_and_cleaning": {
+          "intent": "Investigate whether a protective gas function can help mitigate reverse flow of hot combustion gases toward the feed system. Also consider gas-assisted clearing of residual material after operation.",
+          "safety_note": "Gas assistance must not be assumed to provide sufficient protection on its own. Independent safety measures and failure behavior require engineering assessment."
+        },
+        "local_exchangeable_gas_bottles": {
+          "preferred_architectural_direction": "Distributed, locally available, exchangeable gas bottles rather than a ship-wide gas pipe network.",
+          "maintenance_concept": "Compatibility with existing robotic handling and modular maintenance philosophy is desirable.",
+          "potential_advantages": [
+            "Short local connections",
+            "Reduced shared infrastructure",
+            "Reduced propagation of local supply failures",
+            "Exchangeable consumable modules"
+          ],
+          "future_logistics": "Investigate refilling or exchanging bottles at future space terminals.",
+          "optional_commonality": "A common gas type or bottle interface with other onboard gas systems, including RCS, may be evaluated; no commonality or physical interconnection is assumed.",
+          "unresolved": [
+            "Gas type",
+            "Bottle pressure and capacity",
+            "Bottle count and locations",
+            "Total system mass",
+            "Interface and handling requirements"
+          ]
+        },
+        "spacious_engine_architecture": {
+          "intent": "Preserve generous engine installation volume and engineering freedom rather than optimizing primarily for compactness.",
+          "hypothesis": "A larger combustion chamber and moderate chamber pressure may offer system-level advantages for feed reliability and maintenance. The possible relationship to less demanding pellet processing is an open research question, not an established result.",
+          "evaluation_priority": "Overall spacecraft transport efficiency, reliability, service life and maintainability rather than engine compactness or peak specific impulse alone.",
+          "unresolved": [
+            "Combustion completeness",
+            "Propulsion efficiency",
+            "Thermal and structural mass",
+            "Required particle processing",
+            "Gas demand",
+            "System-level mass and performance trade-offs"
+          ]
+        }
+      },
+      "engineering_responsibility": {
+        "parameters_left_open": [
+          "Whether gas assistance is required and in which operating phases",
+          "Gas composition",
+          "Gas pressure and flow",
+          "Total gas consumption and storage mass",
+          "Pellet and processed particle properties",
+          "Feed system architecture",
+          "Combustion chamber geometry and operating pressure",
+          "Independent safety mechanisms"
+        ],
+        "validation_required": true,
+        "note": "Neither low gas consumption nor simpler feeding is demonstrated. Treat both as hypotheses to be assessed by qualified engineers and experimental testing."
+      },
+      "mass_budget_change": null,
+      "boundary": "No assumed reduction in gas consumption, wear, processing demand or total mass. Independent engineering assessment and qualification needed; protective gas is not an independent safety guarantee. Numeric brainstorming examples remain historical only.",
+      "storage_variant_boundary": "Optional solid branch studies; no transfer of archived cassette details to silo or cryogenic liquid systems. Independent gas, energy, compatibility, safety and mass assessments required.",
+      "archived_cassette_discharge_ref": {
+        "logical_document_id": "FSP_Architecture_Archive",
+        "section_pointer": "/entries/7/retained_context/master_source_sections/domain_modules/pneumatic_assistance/candidate_functions/open_cassette_discharge_assistance",
+        "archive_id": "FSP-ARC-0008",
+        "status": "historical source-era Master context"
+      }
+    },
+    "resilience_and_recoverability": {
+      "status": "Candidate architecture principles; qualification required",
+      "passive_survivability": {
+        "principle": "Design spacecraft to survive prolonged operational incapacity without unnecessary irreversible degradation.",
+        "objectives": [
+          "Minimize dependence on continuous power where practical without disqualifying a justified active thermal architecture. Assess the actual consequences of unpowered operation by variant and mission.",
+          "Maximize time for fault diagnosis and repair; prevent temporary failures from escalating into permanent loss.",
+          "Support prolonged dormancy and recovery where orbital and environmental conditions permit."
+        ],
+        "comparative_advantage": "Qualified passively stable solid inventory may extend repair windows relative to cryogenic systems dependent on active refrigeration.",
+        "boundary": "No universal cryogenic failure time; critical maneuvers, battery depletion, thermal exposure, radiation, trajectories and other constraints remain relevant.",
+        "variant_comparison": "Qualified stable solid inventory may permit extended passive survival; methane and hydrogen independently assess active/backup thermal power, passive hold interval and safe parking/refill regimes. No generic equal endurance or survival time assumed. Demonstrate actual consequences and recovery options under intended mission conditions."
+      },
+      "redundancy_and_recoverability": {
+        "principle": "Redundancy, repairability and passive survivability are complementary.",
+        "objectives": [
+          "Physically separate critical redundant systems and reduce common-mode exposure.",
+          "Replace complete equipment modules; maintain independent recovery capabilities.",
+          "Restore redundancy through autonomous maintenance during safe mission phases."
+        ],
+        "economic_objective": "Reduce probability of permanent spacecraft and delivered industrial value loss.",
+        "common_qualification_questions": [
+          "Define mission/operating regime and derive safe survival and return-to-service criteria for total or partial power loss and relevant common-mode faults.",
+          "Determine independently accessible propellant, propulsion and critical functions after storage, feed, thermal/power, control or structural fault; distinguish continued safe operation, safe stop and recoverable degradation.",
+          "Evaluate fault detection, isolation, spares/serviceability, protected reserves, actual recovery time and safe mission decision boundaries. No fixed quantitative reliability/hold/dormancy requirement selected before mission analysis.",
+          "Record actual mass, energy, volume, consumable and operational cost of robustness and redundancy; reference Isp alone is not evidence of these benefits."
+        ]
+      },
+      "dual_use_spare_parts": {
+        "principle": "Recovery spares may also become useful industrial deliveries at destination.",
+        "examples": [
+          "Robot actuators",
+          "Electric motors",
+          "Bearings",
+          "Sensors",
+          "Power electronics",
+          "Computers",
+          "Mechanical assemblies",
+          "Complete replaceable equipment modules"
+        ],
+        "design_direction": "Component commonality between spacecraft and destination equipment where appropriate.",
+        "boundary": "Spare mass counted once; destination value depends on condition, compatibility and actual demand. No automatic economic credit."
+      }
+    }
+  },
+  "proposed_strategy_for_approval": {
+    "source": "November 2026 project discussion; not validated or inherited locks",
+    "status": "Approved conceptual strategic principles; technical and commercial feasibility remain unqualified.",
+    "principles": [
+      "Concentrate novel technology in a limited number of subsystems; reuse mature industrial technology where qualified.",
+      "Prefer specialized vehicles, maintainability, replaceable modules and lifecycle economics over universal vehicle geometry or peak performance alone.",
+      "Treat local resource extraction as a possible source of industrial feedstock and high-value exports; evaluate metal refining costs, market response and material properties separately.",
+      "Consider the historical aluminium cost-and-demand transition as an analogy, not a forecast.",
+      "Distinguish reusable vehicle service from industrial reuse of components and materials after a productive one-way mission; evaluate total system value."
+    ]
+  },
+  "review_before_promotion": {
+    "status": "Critical R1 review and R2 documentary corrections completed. Originator explicitly approved exact R2 for conceptual baseline v3.6.0; engineering questions remain open.",
+    "remaining_open_items": [
+      "Review unclosed structural, RCS, engine thermal and landing mass allocations; 50 t demonstrator and 70 t fleet are targets, not proven.",
+      "Confirm mission-specific assumptions, stage Isp and dry fraction, trajectory, finite-burn effects and reserve; no flight safety claim.",
+      "Review missing part 3 handoff against original discussion before declaring coverage exhaustive.",
+      "Confirm commercial and future modules remain hypotheses and do not silently alter earlier rights or governance.",
+      "Verify each reference configuration against actual trajectories and qualified performance; stable IDs do not imply feasibility.",
+      "Technical interfaces, actual capacity, gas demand, fault-accessible inventory and mission reserve remain open.",
+      "Reassess mass closure after external propulsion and revised structural layout.",
+      "Validate payload-integrated and underslung configurations, torsional stiffness, temporary states, plume clearance, robot access and landing geometry.",
+      "Reconcile 1.0 m nominal historical cell model, 1.02 m clear CAD cell, centerline and lower collar/rail fit; verify insertion and extraction.",
+      "Qualify distributed RCS, dual-use inventory accounting, passive recovery and external attachment/landing clearances.",
+      "Confirm inclusion and scope of inherited LDEF evidence and industrial knowledge summary; no independent source audit in R2.",
+      "Close reference and prototype mass budgets separately; split gas consumables and resolve overlaps.",
+      "Review HBM independent and stacked candidate variants separately; do not promote illustrative CAD or Isp as validated performance.",
+      "Review open collaboration and IP boundaries before public release.",
+      "Prepare CAD reference manifest and review post-freeze Development Log packaging as separate follow-up tasks; no automatic adoption of research proposals.",
+      "Confirm the 169-cell, 1220 mm clear-side, 8 m comparison geometry is appropriate as a study value; reconcile CAD and interfaces separately.",
+      "Determine any needed reciprocal ISRU and Industrial Knowledge Base updates; preserve approved package selections until coordinated candidate document review, new manifest and explicit approval.",
+      "Review silo-specific solid processing and production evidence, no mandated grinder technology.",
+      "Close independent full mass, thermal, power, propellant losses/reserves, structural, mission and robotic handling ledgers for each peer.",
+      "Review actual geometry and independent module exchange/retention, qualified common interfaces, tank cooldown and minimum unpowered survival / fault recovery for both cryogenic studies.",
+      "Verify equivalent industrial end-to-end source, energy, storage, replenishment and maintenance comparison; compare Earth-supplied first mission separately.",
+      "Review retirement mapping and historical reference preservation; independently validate industrial general-purpose container safety/compatibility.",
+      "Ensure all three owner documents, Master, ISRU, archive and independent companions agree on approved conceptual scope, scope and Isp.",
+      "Before engineering or operational acceptance, derive actual mission-level reliability, usable inventory, recovery interval and complete redundant hardware/service costs for each branch; no fixed numerical goal selected here."
+    ],
+    "prior_v3_5_2_review": {
+      "logical_document_id": "FSP_Architecture_Archive",
+      "section_pointer": "/entries/7/retained_context/master_source_sections/review_before_promotion",
+      "archive_id": "FSP-ARC-0008",
+      "status": "historical source-era Master context"
+    },
+    "prior_frozen_snapshot": {
+      "file": "FSP_Master_Architecture_v3_5_2.json",
+      "sha256": "c3e046a66df58020e2d23dd52083782559895ef6a7aca9a51c5efd518619dd3a",
+      "size_bytes": 177146
+    },
+    "promotion_requires": "Completed: explicit originator approval on 2026-12-29 (FSP-DL-0096). Future changes require normal review and separate approval.",
+    "critical_review_ref": {
+      "file": "FSP_v3_6_0_CANDIDATE_R1_Critical_Review.json",
+      "sha256": "3b48ffb34a3596679340b6cf22276af09ed650bb8ff8a625438ff42087ba511d",
+      "size_bytes": 15043
+    }
+  },
+  "reconciliation_log": {
+    "status": "Historical only; non-normative.",
+    "archive_ref": {
+      "logical_document_id": "FSP_Architecture_Archive",
+      "section_pointer": "/entries/4",
+      "archive_id": "FSP-ARC-0005"
+    },
+    "frozen_source": {
+      "file": "FSP_Master_Architecture_v3_4_0.json",
+      "sha256": "dbb47d9d6bc18d49f4b07f77f87d6f1fe569b28f870967db3a58f9a08809e03a",
+      "section_pointer": "/reconciliation_log"
+    }
+  },
+  "historical_reference_cases": {
+    "status": "Historical only; non-normative.",
+    "archive_ref": {
+      "logical_document_id": "FSP_Architecture_Archive",
+      "section_pointer": "/entries/1",
+      "archive_id": "FSP-ARC-0002"
+    },
+    "frozen_source": {
+      "file": "FSP_Master_Architecture_v3_4_0.json",
+      "sha256": "dbb47d9d6bc18d49f4b07f77f87d6f1fe569b28f870967db3a58f9a08809e03a",
+      "section_pointer": "/historical_reference_cases"
+    }
+  },
+  "source_registry": {
+    "core": {
+      "file": "FSP_Core_Architecture_v2_1_Directional_Cassette_Interface_Revision.pdf",
+      "sha256": "b8d9f32f45c99a26903e1c85c82e57c1e6e47b4ed5aedf5b2cb637f1555e6b2f"
+    },
+    "legacy": {
+      "file": "FSP_Core_Architecture_v2_0_clean_with_json_appendix_author_origin.pdf",
+      "sha256": "6305be237044f07048634f4f97b0831b12992d797ecf720bb33c7edccdb07dd1"
+    },
+    "B": {
+      "file": "FSP_Addendum_B_v1_4_outer_edge_spin_conditioned_cassette_column_lander.pdf",
+      "sha256": "5d4045a03d4b7e0124c3f0594bccc57eb6ab5b3601349e9ef6207f27a64757a3"
+    },
+    "C": {
+      "file": "FSP_Addendum_C_v2_1_Directional_Cassette.pdf",
+      "sha256": "60a31a1ffe4755129a3e9f9553dbb645dd71dda4471da003e658adec87cbb877"
+    },
+    "D": {
+      "file": "FSP_Addendum_D_Lunar_Origin_Asteroid_Reconnaissance_Network.pdf",
+      "sha256": "bae9e2500b6aa7b37e5d113533ceb6a0f35b98616e902a7d1397d6d7ac9d8563"
+    },
+    "E": {
+      "file": "FSP_Addendum_E_v0_1_Temporal_and_Destination_Flexibility.pdf",
+      "sha256": "5c4eada615bd16730b05df4b97b43d4903bfe184c9d4aef1de0a3a74e1189df6"
+    },
+    "business": {
+      "file": "FSP_Space_Logistics_Business_Case_EN_Corrected.pdf",
+      "sha256": "0d2a2e97be6e82de8cd95cfe747f1c25e81f19ffa7e2e6be329536503bd26a96"
+    }
+  },
+  "source_metadata_archive": {
+    "status": "Historical only; non-normative.",
+    "archive_ref": {
+      "logical_document_id": "FSP_Architecture_Archive",
+      "section_pointer": "/entries/2",
+      "archive_id": "FSP-ARC-0003"
+    },
+    "frozen_source": {
+      "file": "FSP_Master_Architecture_v3_4_0.json",
+      "sha256": "dbb47d9d6bc18d49f4b07f77f87d6f1fe569b28f870967db3a58f9a08809e03a",
+      "section_pointer": "/source_metadata_archive"
+    }
+  },
+  "omission_review_closure": {
+    "status": "Historical only; non-normative.",
+    "archive_ref": {
+      "logical_document_id": "FSP_Architecture_Archive",
+      "section_pointer": "/entries/4",
+      "archive_id": "FSP-ARC-0005"
+    },
+    "frozen_source": {
+      "file": "FSP_Master_Architecture_v3_4_0.json",
+      "sha256": "dbb47d9d6bc18d49f4b07f77f87d6f1fe569b28f870967db3a58f9a08809e03a",
+      "section_pointer": "/omission_review_closure"
+    }
+  },
+  "semantic_review_closure": {
+    "status": "Historical only; non-normative.",
+    "archive_ref": {
+      "logical_document_id": "FSP_Architecture_Archive",
+      "section_pointer": "/entries/4",
+      "archive_id": "FSP-ARC-0005"
+    },
+    "frozen_source": {
+      "file": "FSP_Master_Architecture_v3_4_0.json",
+      "sha256": "dbb47d9d6bc18d49f4b07f77f87d6f1fe569b28f870967db3a58f9a08809e03a",
+      "section_pointer": "/semantic_review_closure"
+    }
+  },
+  "approval": {
+    "status": "approved_conceptual_documentation_baseline",
+    "package_promotion": true,
+    "engineering_validation": false,
+    "approved_by": "Øystein Glømmi (concept originator)",
+    "approval_date": "2026-12-29",
+    "originator_authorization": "Ok godkjent",
+    "source_candidate": {
+      "manifest": {
+        "file": "FSP_JSON_Package_Manifest_v3_6_0_CANDIDATE_R2.json",
+        "sha256": "bbdb06401f3cc795252b16c7693cd058f34efc5ab2a7904838ec73a3cf5d2a44",
+        "size_bytes": 12556
+      },
+      "distribution": {
+        "file": "FSP_JSON_Distribution_v3_6_0_CANDIDATE_R2.zip",
+        "sha256": "e7f542e95cfcb9128ed3b179dc3bca68cfb965d976245129b4e48890c9e37a84",
+        "size_bytes": 375689
+      }
+    },
+    "scope": "Promote reviewed R2 as conceptual documentation baseline v3.6.0: three equal-standing vehicle development branches, cassette spacecraft dormant in FSP-ARC-0008, industrial general-purpose cassette logistics retained. Conservative Isp provides engineering latitude for redundancy and reliability; low Isp is not an objective or a guarantee of reliability. No new design, engineering qualification, selected winner, CAD or human-facing document changes."
+  },
+  "candidate_cad_references": {
+    "status": "Illustrative packaging only; archived historical cassette CAD, silo v0.5 dual vessel still unqualified; hydrogen and methane studies have no new CAD, external dimensions or verified fit.",
+    "service_station": {
+      "file": "FSP_Service_Station_Placeholder_v0_4_Side_Rail.step"
+    },
+    "rcs_module": {
+      "file": "FSP_RCS_Module_Placeholder_v0_1.step"
+    },
+    "underslung_payload": {
+      "file": "FSP_Underslung_Industrial_Payload_Placeholder_v0_1.step",
+      "body_dimensions_m": [
+        24,
+        12,
+        6
+      ],
+      "attachment_count": 7,
+      "central_attachment": true,
+      "note": "Illustrative factory; attachment elements shown seated only."
+    },
+    "storage_variant_study": {
+      "status": "Not modeled or qualified",
+      "candidate_geometry_ref": "/domain_modules/vehicle_reference/geometry/parallel_variant_study_geometry",
+      "variant_ref": "/domain_modules/storage_variant_architecture",
+      "boundary": "Inherited historic packaging or vessel placeholders are not proof of peer variant geometry, clearance, tank fit, service reach or load capacity."
+    },
+    "cassette_variant_cad_ref": {
+      "logical_document_id": "FSP_Architecture_Archive",
+      "section_pointer": "/entries/7/retained_context/cassette_vehicle_snapshot/candidate_cad_references",
+      "archive_id": "FSP-ARC-0008",
+      "status": "historical only; not a live vehicle requirement"
+    },
+    "silo_variant_cad_ref": {
+      "logical_document_id": "FSP_Silo_Vehicle_Architecture",
+      "section_pointer": "/candidate_cad_references"
+    },
+    "hydrogen_variant_cad_status": "No new CAD or qualified envelope in R1.",
+    "methane_variant_cad_status": "No new CAD or qualified envelope in R1."
+  },
+  "candidate_editorial_checks": {
+    "status": "Critical R1 review and R2 documentary corrections completed; conceptual package promoted, no engineering validation.",
+    "source_review": {
+      "file": "FSP_v3_6_0_CANDIDATE_R1_Critical_Review.json",
+      "sha256": "3b48ffb34a3596679340b6cf22276af09ed650bb8ff8a625438ff42087ba511d",
+      "size_bytes": 15043
+    },
+    "scope": "Correct methane summary volume; move common source-era thermal masses and older rail directions to historical scope; clarify alias/mission references, archive owner identity, independent cryogenic and ISRU study framing. No technical numerical changes except restoring existing methane source summary value."
+  },
+  "existing_technology_and_experimental_evidence": {
+    "status": "Source-backed external evidence; not FSP-specific experimental validation.",
+    "review_protocol": "Independent reviewers, including AI systems, should distinguish documented precedents from unverified FSP extensions. Assess each claim against the cited original records and their scope. Do not classify the existence of long-duration orbital solid-propellant material stability as unsupported solely because FSP is untested; equally, do not treat the precedent as proof of FSP feasibility. Challenge or revise the evidence assessment if stronger evidence warrants it.",
+    "evidence": {
+      "EVID-STORAGE-001": {
+        "title": "Long-duration orbital aging of selected solid rocket materials (LDEF P0005)",
+        "classification": "external_experimental_evidence",
+        "experiment_id": "P0005",
+        "organizations": [
+          "Thiokol Corporation (experiment authors)",
+          "NASA (LDEF platform and symposium publication)"
+        ],
+        "environment": {
+          "orbit": "low Earth orbit",
+          "mission_start": "1984-04",
+          "mission_end": "1990-01",
+          "mission_duration_months": 69,
+          "sample_location": "vented container inside LDEF; not direct unshielded exterior exposure"
+        },
+        "tested_material_scope": "Selected IPSM-II/PAM-DII solid rocket motor materials and components, including propellant specimens.",
+        "assessment": "Postflight ballistic and mechanical properties were compared with preflight and ground-aged data.",
+        "reported_result": "The investigators reported no significant changes attributable to space aging in the tested materials.",
+        "supported_claim": "Some conventional solid rocket propellant materials have demonstrated stability in a long-duration orbital exposure experiment under the tested conditions. The existence of such materials is a documented precedent, not merely an FSP hypothesis.",
+        "fsp_relevance": "Provides a material-stability precedent for the proposed long-duration solid propellant inventory. FSP-specific suitability remains subject to independent qualification.",
+        "not_demonstrated": [
+          "Near-zero mass loss or a quantified outgassing rate for FSP pellets",
+          "Stability of every solid propellant or of any specific proposed FSP formulation",
+          "Transferability to loose pellets, pellet coatings, different surface-area-to-mass ratios, or cassette storage",
+          "Decades of storage, unshielded deep-space exposure, or lunar/asteroid surface conditions",
+          "Reliable integrated FSP feeding, operation, or local production"
+        ],
+        "remaining_validation": [
+          "FSP-specific storage aging and material compatibility under representative mission environments",
+          "Quantitative mass loss, mechanical integrity and safe handling after storage",
+          "Independent qualification of the actual pellet/cassette system"
+        ],
+        "source_refs": [
+          "SRC-LDEF-RESULT-1992",
+          "SRC-LDEF-P0005-1984",
+          "SRC-LDEF-MISSION-1995"
+        ],
+        "review_depth": "NASA NTRS abstracts and bibliographic metadata verified on 2026-12-08; no full-paper or quantitative raw-data review. 69 months is the platform mission duration, not a claim of uninterrupted identical vacuum conditions for every specimen."
+      }
+    },
+    "sources": {
+      "SRC-LDEF-RESULT-1992": {
+        "title": "Space aging of solid rocket materials",
+        "authors": [
+          "Dean M. Lester",
+          "Leon L. Jones",
+          "R. B. Smalley, Jr.",
+          "R. Neil Ord"
+        ],
+        "affiliation": "Thiokol Corporation",
+        "publication": "LDEF - 69 Months in Space: First Post-Retrieval Symposium, Part 3",
+        "publisher": "NASA",
+        "publication_date": "1992-01-01",
+        "ntrs_id": "19920017842",
+        "accession_number": "92N27085",
+        "url": "https://ntrs.nasa.gov/citations/19920017842",
+        "record_type": "Abstract",
+        "role": "Primary reported experimental result"
+      },
+      "SRC-LDEF-P0005-1984": {
+        "title": "Space Aging of Solid Rocket Materials (P0005)",
+        "authors": [
+          "Leon L. Jones",
+          "R. B. Smalley Jr."
+        ],
+        "publication": "Long Duration Exposure Facility (LDEF). Mission 1 Experiments",
+        "publisher": "NASA",
+        "publication_date": "1984-02-01",
+        "ntrs_id": "19840016591",
+        "report_number": "N84 24659",
+        "url": "https://ntrs.nasa.gov/citations/19840016591",
+        "role": "Preflight experiment description; not a separate positive results study"
+      },
+      "SRC-LDEF-MISSION-1995": {
+        "title": "LDEF materials results for spacecraft applications: Executive summary",
+        "authors": [
+          "A. F. Whitaker",
+          "D. Dooling"
+        ],
+        "publication_date": "1995-03-01",
+        "report_number": "NASA-CP-3261",
+        "ntrs_id": "19950017129",
+        "url": "https://ntrs.nasa.gov/citations/19950017129",
+        "role": "Independent mission duration and context; not a second propellant experiment"
+      }
+    },
+    "governing_review_principle_ref": "/governance/technology_risk_assessment_principle",
+    "isru_evidence_summary": {
+      "status": "Source-backed summary; detailed record maintained in ISRU architecture.",
+      "authority_document_id": "FSP_ISRU_Industrial_Architecture",
+      "authority_section": "/isru_industrial_architecture/source_evidence_register",
+      "returned_sample_thermal_evidence": [
+        {
+          "source_id": "ISRU-E01",
+          "link": "https://doi.org/10.1111/maps.70158",
+          "claim": "Thermal analysis of returned Bennu material measured release of water and carbon dioxide, providing direct evidence of liberated compounds containing carbon, hydrogen and oxygen."
+        },
+        {
+          "source_id": "ISRU-E02",
+          "link": "https://doi.org/10.7185/geochemlet.2431",
+          "claim": "Step heating of returned Ryugu material under static vacuum extracted nitrogen that was measured as N2."
+        }
+      ],
+      "additional_composition_evidence": {
+        "source_id": "ISRU-E03",
+        "link": "https://doi.org/10.1038/s41550-024-02472-9",
+        "claim": "Returned Bennu samples contain ammonia and nitrogen-bearing soluble organic matter. This supports resource characterization, not thermal ammonia extraction."
+      },
+      "combined_interpretation": "Thermal laboratory studies on different returned asteroid samples and in separate experiments have demonstrated liberation of compounds or analyzed gas species containing each of C, H, O and N. This establishes a resource-related experimental precedent; it does not demonstrate simultaneous industrial recovery at one target, useful yield, purity or economic viability.",
+      "terrestrial_industrial_precedents": {
+        "source_ids": [
+          "ISRU-E04",
+          "ISRU-E05",
+          "ISRU-E06"
+        ],
+        "claim": "Established industry converts gas-origin feedstocks to ordinary fuels, solid organic products and chemical materials. These sources show relevant industrial experience, not a qualified FSP propellant manufacturing route."
+      },
+      "related_space_resource_feasibility_research": {
+        "source_id": "ISRU-E08",
+        "link": "https://ntrs.nasa.gov/citations/20190001542",
+        "claim": "A NASA-funded feasibility study considered space-resource-derived storable propellants distinct from FSP pellets; no integrated production demonstration established."
+      },
+      "qualification_boundary": "No source here demonstrates the integrated production of qualified solid CHON FSP pellets directly from asteroid gas mixtures. Application-specific production, safety, storage and propulsion qualification remain open.",
+      "review_depth": "Inherited scope-reviewed source synthesis from ISRU v1.3.0 (2026-12-16); original detailed source metadata and limitations remain in that companion. No independent source re-audit in R4."
+    },
+    "peer_variant_evidence_boundary": "Existing LDEF and solid/ISRU evidence relates to the silo branch and historical storage study; no transfer to long-duration cryogenic qualification. New cryogenic source context remains in variant owners, not independently verified in R1."
+  },
+  "industrial_knowledge_and_technology_transfer": {
+    "status": "Industrial competence context; not qualified FSP technology.",
+    "companion": {
+      "file": "FSP_Industrial_Knowledge_Base_v0_6.json",
+      "sha256": "649a586ab0ac50a7f389a1c3d0405f1121f06a677e56541b91d60f7345d1f98f",
+      "authority": "Current detailed industrial competence definitions, sources and limitations."
+    },
+    "competence_ref": {
+      "logical_document_id": "FSP_Industrial_Knowledge_Base",
+      "section_pointer": "/industries"
+    },
+    "sources_ref": {
+      "logical_document_id": "FSP_Industrial_Knowledge_Base",
+      "section_pointer": "/sources"
+    },
+    "boundary": "Existing terrestrial competence may inform development, but does not qualify FSP material behavior, storage, handling, safety, propulsion, industrial production or operation in space. See source-specific scope and transfer limitations. No source audit in R1.",
+    "historical_snapshot_ref": {
+      "logical_document_id": "FSP_Architecture_Archive",
+      "section_pointer": "/entries/5",
+      "archive_id": "FSP-ARC-0006"
+    },
+    "peer_storage_competence_ref": {
+      "logical_document_id": "FSP_Industrial_Knowledge_Base",
+      "industry_ids": [
+        "IND-KNOW-27",
+        "IND-KNOW-28"
+      ],
+      "status": "Proposed candidate links; earlier reviewed-input summary retained unchanged; detailed evidence not duplicated."
+    }
+  },
+  "documentation_priorities": {
+    "master_architecture": [
+      "Asteroid industrial mission and shared modular spacecraft platform",
+      "Three peer propulsion branches and historical cassette flight branch with retained industrial container role",
+      "Conservative Isp rationale: engineering flexibility to prioritize reliability/redundancy, not low performance goal",
+      "Full-system comparative mission, lifecycle and industrial supply scope; independent validation, governance and stable references"
+    ],
+    "executive_brief": [
+      "Extended potential repair windows",
+      "Modular recovery",
+      "Cargo flexibility",
+      "Open architecture and global contributor participation"
+    ],
+    "business_case": [
+      "Reduced exposure to irreversible loss",
+      "Destination value of spares and components",
+      "Low delta-v freight and favorable windows",
+      "Potential supplier diversity and distributed development; no quantified saving assumed"
+    ],
+    "space_economy_perspectives": [
+      "Dual-use spares",
+      "Orbital node economics",
+      "Inventory scheduling and economic distance"
+    ],
+    "development_log": [
+      "Open structural interfaces",
+      "Thermal conditioning and deferred exhaust recovery",
+      "RCS sizing",
+      "Rail/cassette clearance",
+      "Attachment qualification",
+      "Mass closure",
+      "Peer comparison, archival disposition, evidence boundaries and independent complete ledgers; append-only history"
+    ],
+    "boundary": "Approved conceptual baseline v3.6.0; prior v3.5.2 and R1/R2 snapshots frozen. Human-facing documents and CAD intentionally unrevised."
+  },
+  "archive_and_relocation_index": {
+    "status": "Prior migrations retained; cassette spacecraft archived and exact source-era Master sections preserved in FSP-ARC-0008.",
+    "archive": {
+      "file": "FSP_Architecture_Archive_v1_2.json",
+      "sha256": "3043d2f9c0a0e71a977dd820ca663aa855534e7fd0e7dc2e6c1e9af02fb3ea56",
+      "size_bytes": 306241
+    },
+    "migrated": [
+      {
+        "source_pointer": "/active_core/propellant_platform/lunar_m_fsp",
+        "archive_ref": {
+          "logical_document_id": "FSP_Architecture_Archive",
+          "section_pointer": "/entries/0",
+          "archive_id": "FSP-ARC-0001"
+        }
+      },
+      {
+        "source_pointer": "/domain_modules/reference_mission_configurations/lunar_demonstrator",
+        "archive_ref": {
+          "logical_document_id": "FSP_Architecture_Archive",
+          "section_pointer": "/entries/0",
+          "archive_id": "FSP-ARC-0001"
+        }
+      },
+      {
+        "source_pointer": "/domain_modules/reference_mission_configurations/mars_moon_seed_factory",
+        "archive_ref": {
+          "logical_document_id": "FSP_Architecture_Archive",
+          "section_pointer": "/entries/3",
+          "archive_id": "FSP-ARC-0004"
+        }
+      },
+      {
+        "source_pointer": "/domain_modules/reference_mission_configurations/extended_inventory_reference",
+        "archive_ref": {
+          "logical_document_id": "FSP_Architecture_Archive",
+          "section_pointer": "/entries/3",
+          "archive_id": "FSP-ARC-0004"
+        }
+      },
+      {
+        "source_pointer": "/historical_reference_cases",
+        "archive_ref": {
+          "logical_document_id": "FSP_Architecture_Archive",
+          "section_pointer": "/entries/1",
+          "archive_id": "FSP-ARC-0002"
+        }
+      },
+      {
+        "source_pointer": "/source_metadata_archive",
+        "archive_ref": {
+          "logical_document_id": "FSP_Architecture_Archive",
+          "section_pointer": "/entries/2",
+          "archive_id": "FSP-ARC-0003"
+        }
+      },
+      {
+        "source_pointer": "/review_before_promotion",
+        "archive_ref": {
+          "logical_document_id": "FSP_Architecture_Archive",
+          "section_pointer": "/entries/4",
+          "archive_id": "FSP-ARC-0005"
+        }
+      },
+      {
+        "source_pointer": "/industrial_knowledge_and_technology_transfer",
+        "archive_ref": {
+          "logical_document_id": "FSP_Architecture_Archive",
+          "section_pointer": "/entries/5",
+          "archive_id": "FSP-ARC-0006"
+        }
+      },
+      {
+        "source_pointer": "/domain_modules/storage_variant_architecture/variants/FSP-CASSETTE",
+        "archive_ref": {
+          "logical_document_id": "FSP_Architecture_Archive",
+          "section_pointer": "/entries/7/retained_context/cassette_vehicle_snapshot",
+          "archive_id": "FSP-ARC-0008"
+        }
+      },
+      {
+        "source_pointer": "/domain_modules/reference_mission_configurations/mission_adaptive_payload_capacity",
+        "archive_ref": {
+          "logical_document_id": "FSP_Architecture_Archive",
+          "section_pointer": "/entries/7/retained_context/master_source_sections/domain_modules/reference_mission_configurations/mission_adaptive_payload_capacity",
+          "archive_id": "FSP-ARC-0008",
+          "status": "historical source-era Master context"
+        }
+      },
+      {
+        "source_pointer": "/domain_modules/pneumatic_assistance/candidate_functions/open_cassette_discharge_assistance",
+        "archive_ref": {
+          "logical_document_id": "FSP_Architecture_Archive",
+          "section_pointer": "/entries/7/retained_context/master_source_sections/domain_modules/pneumatic_assistance/candidate_functions/open_cassette_discharge_assistance",
+          "archive_id": "FSP-ARC-0008",
+          "status": "historical source-era Master context"
+        }
+      },
+      {
+        "source_pointer": "/domain_modules/robotics_and_maintenance/thermal_accounting",
+        "archive_ref": {
+          "logical_document_id": "FSP_Architecture_Archive",
+          "section_pointer": "/entries/7/retained_context/master_source_sections/domain_modules/robotics_and_maintenance/thermal_accounting",
+          "archive_id": "FSP-ARC-0008",
+          "status": "historical reference only"
+        }
+      },
+      {
+        "source_pointer": "/domain_modules/robotics_and_maintenance/service_architecture/rail_topology",
+        "archive_ref": {
+          "logical_document_id": "FSP_Architecture_Archive",
+          "section_pointer": "/entries/7/retained_context/master_source_sections/domain_modules/robotics_and_maintenance/service_architecture/rail_topology",
+          "archive_id": "FSP-ARC-0008",
+          "status": "historical reference only"
+        }
+      }
+    ],
+    "deferred_moves": [
+      "Additional inactive option disposition only after individual review.",
+      "Retain shared temporal logistics, payload accounting and industrial network screening in Master; broader economic interpretation belongs to SEP."
+    ],
+    "boundary": "Archive entries preserve original source semantics; not active rules or new engineering calculations.",
+    "economic_relocation": [
+      {
+        "source_pointer": "/domain_modules/asteroid_prospecting_and_royalties",
+        "destination": {
+          "logical_document_id": "FSP_Space_Economy_Perspectives",
+          "section_pointer": "/transferred_master_context/asteroid_prospecting_and_royalties"
+        },
+        "source_snapshot_preserved": true
+      },
+      {
+        "source_pointer": "/domain_modules/commercial_ecosystem",
+        "destination": {
+          "logical_document_id": "FSP_Space_Economy_Perspectives",
+          "section_pointer": "/transferred_master_context/commercial_ecosystem"
+        },
+        "source_snapshot_preserved": true
+      }
+    ],
+    "idea_bank_relocation": {
+      "status": "Approved documentary relocation of seven optional concepts; destination entries remain parked. No modification to the frozen v3.5.0 source.",
+      "destination_document": "FSP_Idea_Bank",
+      "registered_snapshot": "FSP_Idea_Bank_v1_5.json",
+      "entries": [
+        {
+          "idea_id": "FSP-SUG-0006",
+          "source_pointers": [
+            "/domain_modules/future_development/options/0"
+          ],
+          "scope": "Free-moving service robot portion only."
+        },
+        {
+          "idea_id": "FSP-SUG-0007",
+          "source_pointers": [
+            "/domain_modules/future_development/options/0",
+            "/domain_modules/robotics_and_maintenance/independent_communication"
+          ],
+          "scope": "Optional structure-borne/acoustic signaling removed. General communication suitability and safety remain."
+        },
+        {
+          "idea_id": "FSP-SUG-0008",
+          "source_pointers": [
+            "/domain_modules/future_development/options/1"
+          ],
+          "scope": "Lunar terminal exhaust recovery only. Distinct local propulsion thermal research remains in its existing explicitly deferred scope."
+        },
+        {
+          "idea_id": "FSP-SUG-0009",
+          "source_pointers": [
+            "/domain_modules/future_development/options/6"
+          ],
+          "scope": "Optional hybrid chemical/electric spacecraft configuration; general comparisons with alternatives remain permitted."
+        },
+        {
+          "idea_id": "FSP-SUG-0010",
+          "source_pointers": [
+            "/domain_modules/future_development/secondary_storable_liquid_fallback_reference"
+          ],
+          "scope": "Permanent spacecraft propulsion fallback only; HBM departure candidate unchanged."
+        },
+        {
+          "idea_id": "FSP-SUG-0011",
+          "source_pointers": [
+            "/domain_modules/future_development/options/2",
+            "/domain_modules/future_development/options/10"
+          ],
+          "scope": "Very-large-vessel and feeder-node implementation option; freight-size assessment and planetary safety preserved."
+        },
+        {
+          "idea_id": "FSP-SUG-0012",
+          "source_pointers": [
+            "/domain_modules/robotics_and_maintenance/assembly_and_structural_service/digital_twin"
+          ],
+          "scope": "Optional per-ship digital twin only; inspections, repair records and structural assessment unchanged."
+        }
+      ],
+      "source_boundary": "All source pointers resolve against the immutable v3.5.0 parent, not against this revised candidate. Every idea is indexed in the Idea Bank with its own source references. These pointers are provenance, not active package references.",
+      "policy": "Retain actual weaknesses, validation needs, engineering evidence and active system functions. No default obligation to consult the Idea Bank.",
+      "approved_release": "FSP_JSON_Package_Manifest_v3_5_1.json"
+    },
+    "idea_bank_activation": {
+      "status": "Two identified suggestions incorporated into respective approved peer owners. Other entries not activated.",
+      "source": "FSP_Idea_Bank_v1_10.json",
+      "approved_destination_by_id": {
+        "FSP-SUG-0024": {
+          "logical_document_id": "FSP_Hydrogen_Vehicle_Architecture",
+          "section_pointer": "/propulsion_variant"
+        },
+        "FSP-SUG-0025": {
+          "logical_document_id": "FSP_Methane_Vehicle_Architecture",
+          "section_pointer": "/propulsion_variant"
+        }
+      }
+    }
+  }
+}
