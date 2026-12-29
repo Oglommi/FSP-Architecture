@@ -51,7 +51,15 @@ Constructive criticism, independent calculations, alternative designs and specia
 
 ## Licensing
 
-Licensing information will be provided separately for documentation, hardware designs and software.
+Unless otherwise noted, the FSP documentation, text, data files and illustrations
+are © 2026 Øystein Glømmi and licensed under
+[Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+
+Please credit: "FSP – Flexible Space Platform, Øystein Glømmi", link to this
+repository and the license, and indicate if changes were made.
+
+This license does not grant patent or trademark rights. Third-party material
+remains subject to its own terms.
 
 ## Author
 
