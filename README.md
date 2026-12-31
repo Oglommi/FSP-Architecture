@@ -2,7 +2,7 @@
 
 **An open architecture for building industry on asteroids.**
 
-**[Start with Core v4.0.0](Core/README.md)** · [Download the complete study](FSP_Complete_v4_0_0.zip)
+**[Start here · FSP in one page](START_HERE.md)** · [Core v4.0.0](Core/README.md) · [Download the complete study](FSP_Complete_v4_0_0.zip)
 
 ## Introduction
 
