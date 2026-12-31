@@ -80,25 +80,161 @@
   "hardware_screen": [
     {
       "case": "Silo",
-      "allocated_before_reserve_t": 48.5,
-      "remaining_before_reserve_t": 16.5
+      "common_platform_t": 36.5,
+      "storage_t": 12,
+      "motor_packages_t": 9,
+      "followers_and_external_mechanisms_t": 3,
+      "loading_equipment_t": 1.5,
+      "power_and_batteries_t": 2,
+      "thermal_systems_t": 1,
+      "shield_t": 0,
+      "rcs_dry_hardware_t": 3,
+      "separate_pulse_propulsion_if_required_t": null,
+      "allocated_before_reserve_t": 68,
+      "allocated_including_reserve_t": 81.6,
+      "remaining_before_reserve_t": -3,
+      "remaining_to_80t_before_reserve_t": -1.333,
+      "qualified_dry_mass_t": null
     },
     {
       "case": "Methane",
-      "allocated_before_reserve_t": 53.16,
-      "remaining_before_reserve_t": 11.84
+      "common_platform_t": 36.5,
+      "storage_t": 13.801,
+      "motor_packages_t": 4.5,
+      "followers_and_external_mechanisms_t": 0,
+      "loading_equipment_t": null,
+      "power_and_batteries_t": 0.88,
+      "thermal_systems_t": 2.5,
+      "shield_t": 0,
+      "rcs_dry_hardware_t": 3,
+      "separate_pulse_propulsion_if_required_t": null,
+      "allocated_before_reserve_t": 61.182,
+      "allocated_including_reserve_t": 73.418,
+      "remaining_before_reserve_t": 3.818,
+      "remaining_to_80t_before_reserve_t": 5.485,
+      "qualified_dry_mass_t": null
     },
     {
       "case": "Hydrogen direct",
-      "allocated_before_reserve_t": 68.926,
-      "remaining_before_reserve_t": -3.926
+      "common_platform_t": 36.5,
+      "storage_t": 15.54,
+      "motor_packages_t": 4.5,
+      "followers_and_external_mechanisms_t": 0,
+      "loading_equipment_t": null,
+      "power_and_batteries_t": 5.386,
+      "thermal_systems_t": 11.5,
+      "shield_t": 0,
+      "rcs_dry_hardware_t": 3,
+      "separate_pulse_propulsion_if_required_t": null,
+      "allocated_before_reserve_t": 76.426,
+      "allocated_including_reserve_t": 91.712,
+      "remaining_before_reserve_t": -11.426,
+      "remaining_to_80t_before_reserve_t": -9.76,
+      "qualified_dry_mass_t": null
     },
     {
       "case": "Hydrogen 90 K + 20 K",
-      "allocated_before_reserve_t": 59.26,
-      "remaining_before_reserve_t": 5.74
+      "common_platform_t": 36.5,
+      "storage_t": 15.54,
+      "motor_packages_t": 4.5,
+      "followers_and_external_mechanisms_t": 0,
+      "loading_equipment_t": null,
+      "power_and_batteries_t": 2.134,
+      "thermal_systems_t": 5.086,
+      "shield_t": null,
+      "rcs_dry_hardware_t": 3,
+      "separate_pulse_propulsion_if_required_t": null,
+      "allocated_before_reserve_t": 66.76,
+      "allocated_including_reserve_t": 80.112,
+      "remaining_before_reserve_t": -1.76,
+      "remaining_to_80t_before_reserve_t": -0.093,
+      "qualified_dry_mass_t": null
     }
   ],
+  "hardware_screen_basis": {
+    "revision_date": "2026-12-31",
+    "status": "Originator-selected working planning allocations; no qualified mass closure.",
+    "comparison_dry_t": 78,
+    "additional_ceiling_screen_t": 80,
+    "dry_reserve_fraction": 0.2,
+    "boundary": "Null items and unresolved feed, service and integration hardware are not included in allocated subtotals. Zero denotes not applicable to the study, not a measured zero mass. Totals calculated from unrounded underlying study inputs; shown to 0.001 t. Route and launch comparisons retain the historical fixed 78 t assumption; they have not been recalculated from the revised ledger.",
+    "common_platform_t": {
+      "primary_matrix": 17,
+      "corner_supports_all_six": 4,
+      "robot_arms": 4,
+      "rails_and_carriages": 2.5,
+      "data_sensors_communications": 2.5,
+      "maintenance_station": 2,
+      "docking_and_cargo_interfaces": 2,
+      "landing_and_anchoring": 1.5,
+      "spares": 1,
+      "total": 36.5
+    },
+    "silo_previous_t": {
+      "motor_packages": 9,
+      "followers_and_external_mechanisms": 4,
+      "loading_equipment": 1.5,
+      "power_and_batteries": 0.3,
+      "thermal_systems": 1.5,
+      "dry_including_reserve": 77.76
+    },
+    "methane_original_thermal_study_t": 1.9784485573524044,
+    "thermal_boundary": "Methane 2.5 t planning allowance includes room for redundancy and fault isolation; no demonstrated reliability credit. Silo 1 t is an equipment thermal allowance, not a demonstrated solution to transient feed heat or material storage conditions.",
+    "cryogenic_main_motor_packages": {
+      "applies_to": [
+        "Methane",
+        "Hydrogen"
+      ],
+      "main_engine_count": 6,
+      "reference_thrust_per_engine_kN": 100,
+      "planning_mass_per_main_engine_kg": 500,
+      "main_engines_t": 3,
+      "local_feed_valves_controls_and_service_interfaces_t": 1.5,
+      "package_t": 4.5,
+      "excluded": "Tanks and primary corner structure, RCS, separate pulse propulsion if required, and any unallocated support. Reconcile overlaps before mass closure.",
+      "evidence_scope": "Reference engines inform order-of-magnitude mass only; no FSP performance, long dormancy, reliability, pressure-fed configuration or robotic service qualification.",
+      "engine_references": [
+        {
+          "name": "M10 vacuum",
+          "propellants": "LOX/CH4",
+          "vacuum_thrust_kN": 98.1,
+          "published_engine_mass_kg": 230,
+          "vacuum_Isp_s": 361.5,
+          "source": "https://aerospace.aicqpiemonte.it/wp-content/uploads/2023/05/AICQ_FBetti_.pdf#page=17"
+        },
+        {
+          "name": "RL10C-1",
+          "propellants": "LOX/LH2",
+          "vacuum_thrust_kN": 106.3,
+          "published_engine_mass_kg": 190.1,
+          "vacuum_Isp_s": 448.5,
+          "source": "https://ntrs.nasa.gov/api/citations/20110015783/downloads/20110015783.pdf#page=10"
+        },
+        {
+          "name": "LE-5B-3",
+          "propellants": "LOX/LH2",
+          "vacuum_thrust_kN": 137,
+          "published_engine_mass_kg": 300,
+          "vacuum_Isp_s": 448,
+          "source": "https://www.rocket.jaxa.jp/rocket/h3/le5b.html"
+        }
+      ]
+    },
+    "distributed_RCS": {
+      "dry_allocation_t_per_ship": 3,
+      "applies_to": [
+        "Silo",
+        "Methane",
+        "Hydrogen"
+      ],
+      "architecture": "Independent robotically replaceable tank/nozzle modules with integral valves, local control, mounting brackets and conditioning equipment as needed; no ship-wide gas distribution piping.",
+      "consumable_propellant_excluded": true,
+      "rcs_consumable_propellant_t": null,
+      "module_count": null,
+      "scope": "Planning allowance for uncertain maneuvering and control requirements near irregular rotating asteroids; not a derived specification. Determine required force, torque, impulse, geometry, redundancy and gas consumption. Do not double count pulse propulsion or other motor-package hardware.",
+      "retained_gas_boundary": "Existing reference mission retained gas totals remain unchanged as comparison inputs, without established RCS share or adequacy."
+    }
+  },
   "full_reference_tanks": [
     {
       "fluid": "CH₄",
@@ -127,7 +263,7 @@
       "stage": "HBM-25",
       "modules": 24,
       "ship_propellant_t": 205.118,
-      "stage_propellant_at_ignition_t": 600.0,
+      "stage_propellant_at_ignition_t": 600,
       "departure_t": 1030.118,
       "by_lift_t": {
         "45": {
@@ -413,7 +549,7 @@
   },
   "provenance": {
     "mission": "FSP_Ryugu_Departure_v0_1.json, input_trajectory",
-    "hardware": "FSP_Integrated_Mass_Budget_v0_1.json, variants and silo_legacy_hardware_t",
+    "hardware": "FSP_Integrated_Mass_Budget_v0_1.json, variants and historical silo_legacy_hardware_t; FSP_Common_Platform_Study_v0_2.json; FSP_Cryogenic_Power_Study_v0_1.json; updated originator planning allocations 2026-12-31 in hardware_screen_basis.",
     "tanks": "FSP_Tank_Module_Study_v0_1.json, reference.tanks",
     "launches": "FSP_LEO_v0_1.json, mode samlast, Metan = Methane",
     "ideal": "Draft 5 Master, equal_delta_v_sensitivity"
@@ -448,7 +584,7 @@
         "delivered_t": 518.607,
         "flights": 5,
         "equal_spend_price_per_kg_ratio": 0.88479,
-        "equal_spend_price_per_flight_ratio": 1.0
+        "equal_spend_price_per_flight_ratio": 1
       },
       {
         "ship": "Hydrogen",
@@ -456,8 +592,8 @@
         "lift_t": 150,
         "delivered_t": 458.86,
         "flights": 5,
-        "equal_spend_price_per_kg_ratio": 1.0,
-        "equal_spend_price_per_flight_ratio": 1.0
+        "equal_spend_price_per_kg_ratio": 1,
+        "equal_spend_price_per_flight_ratio": 1
       }
     ],
     "provider_quotes": null,
@@ -494,7 +630,7 @@
       "units_dv": "km/s",
       "ship_prop_t": 221.06669,
       "stage_prop_at_ignition_t": 270.221967,
-      "stage_dry_t": 48.0,
+      "stage_dry_t": 48,
       "departure_mass_t": 667.788657,
       "stage_dv": 1.58509,
       "ship_departure_dv": 2.741916
@@ -503,13 +639,25 @@
   },
   "silo_feed_screen": {
     "case": "Ryugu, Silo + 24 HBM-25, 50 t payload, 220 s Isp",
-    "scope": "Ship departure burn only. Fixed 78 t dry. No extra battery mass in trajectory.",
+    "scope": "Original ship departure burn only. Fixed historical 78 t dry; not rerun at the revised 81.6 t allocated subtotal. No extra battery mass in trajectory.",
     "assumed_kWh_per_t": [
       5,
       10
     ],
     "measured_kWh_per_t": null,
     "assumed_usable_Wh_kg": 150,
-    "source": "Research/Studies/Silo_feed.json"
+    "source": "Research/Studies/Silo_feed.json",
+    "current_combined_power_and_battery_allocation_t": 2,
+    "illustrative_battery_portion_t": 1.5,
+    "illustrative_battery_usable_kWh": 225,
+    "battery_only_upper_bound_kWh_if_all_allocation_used": 300,
+    "arrival_and_margin_inventory_for_full_cold_departure_stage_t": 26.2,
+    "illustrative_energy_for_entire_arrival_inventory_kWh": [
+      131,
+      262
+    ],
+    "actual_battery_portion_t": null,
+    "verified_peak_feed_power_kW": null,
+    "current_budget_boundary": "Combined power allocation, not validated battery capacity or peak discharge. Illustrative energy excludes other loads; full departure burns may exceed this allocation."
   }
 }

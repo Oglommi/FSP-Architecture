@@ -34,7 +34,7 @@ Core is self-contained for a first review. Research contains the working models 
 
 ## Where the comparison is most sensitive
 
-The common 78 t dry mass lets us compare routes before the hardware is designed. No vehicle has demonstrated that mass. The Silo feed system could need more power than the ship can supply. Methane and Hydrogen depend on uninterrupted cooling or enough storage margin to survive outages. The launch counts assume the loads fit. These are distinct questions to test before choosing a ship.
+The common 78 t dry mass lets us compare routes before the hardware is designed. The revised vehicle planning ledger (31 December 2026) allocates 81.6 t to Silo including reserve, with other variants still incomplete; the variant-specific budgets and unallocated hardware are listed in [Vehicle studies](Vehicles.md). The earlier 78 t route and launch comparisons have not been rerun with these new allocations. No vehicle has demonstrated the reference mass. The Silo feed system could need more power than the ship can supply. Methane and Hydrogen depend on uninterrupted cooling or enough storage margin to survive outages. The launch counts assume the loads fit. These are distinct questions to test before choosing a ship.
 
 ## What would change the decision?
 

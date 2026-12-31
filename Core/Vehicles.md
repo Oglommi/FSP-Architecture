@@ -4,28 +4,55 @@
 
 ## How much hardware can we afford?
 
-The provisional Silo ledger gives 77.76 t. We use **78 t** as a common test point to expose differences between vehicles. With a 20% allowance on dry hardware, the working budget before that allowance is 65 t. The frame takes 17 t, other common systems 15.5 t and all six corner supports together 4 t. The common subtotal is 36.5 t.
+The revised Silo planning ledger gives **81.60 t** including a 20% dry-hardware allowance. We retain **78 t** as the historical common trajectory comparison point, not as a demonstrated dry mass for any variant. Its corresponding hardware ceiling before allowance is 65 t; the revised variant allocations are not yet propagated through the route and launch calculations. The frame takes 17 t, other common systems 15.5 t and all six corner supports together 4 t. The common subtotal is 36.5 t.
 
-| Case | Common systems plus storage and assigned cooling/power, t | Left before 20% allowance, t |
-| --- | ---: | ---: |
-| Silo | 48.50 | 16.50 |
-| Methane | 53.16 | 11.84 |
-| Hydrogen direct | 68.93 | -3.93 |
-| Hydrogen 90 K + 20 K | 59.26 | 5.74 |
+Working mass allocations updated 31 December 2026:
 
-The remaining allowance must cover engines, feed systems, attitude control, service hardware and any missing support equipment. Silo also needs power and thermal hardware within this remainder. The liquid cases use a preliminary thermal calculation at 1.5 AU. Test the full trajectory and power interruptions before relying on these estimates.
+| Component (t, before reserve) | Silo | Methane | Hydrogen direct | Hydrogen 90 K + 20 K |
+| --- | ---: | ---: | ---: | ---: |
+| Common platform | 36.50 | 36.50 | 36.50 | 36.50 |
+| Empty silo/tank sets | 12.00 | 13.80 | 15.54 | 15.54 |
+| Motor packages | 9.00 | 4.50 | 4.50 | 4.50 |
+| Followers and exterior mechanisms | 3.00 | — | — | — |
+| Loading equipment | 1.50 | Open | Open | Open |
+| Power and batteries | 2.00 | 0.88 | 5.39 | 2.13 |
+| Thermal systems | 1.00 | 2.50 | 11.50 | 5.09 |
+| 90 K shield | — | — | — | Open |
+| RCS dry modules | 3.00 | 3.00 | 3.00 | 3.00 |
+| **Allocated subtotal** | **68.00** | **61.18** | **76.43** | **66.76** |
+| **Allocated subtotal incl. 20%** | **81.60** | **73.42** | **91.71** | **80.11** |
+| Remaining within 78 t, before reserve | −3.00 | 3.82 | −11.43 | −1.76 |
+| Remaining within 80 t, before reserve | −1.33 | 5.49 | −9.76 | −0.09 |
+
+Totals use unrounded tank and cooling/power study values where available. RCS dry hardware now has its own planning allocation; separate pulse propulsion if required, unresolved integration and any remaining feed hardware are not separately allocated. A negative remaining allowance means the comparison ceiling has already been exceeded. Positive remaining allowance is not free payload or evidence of mass closure. Apply the 20% allowance once; do not double-count tank-side fittings, motor-package equipment or structural supports. The liquid storage cases use a preliminary thermal calculation at 1.5 AU; the methane thermal allocation is increased from the calculated 1.98 t to provide planning room for redundancy and fault isolation, not a demonstrated reliability improvement.
+
+### Distributed reaction control (RCS)
+
+Allocate **3.0 t of dry RCS hardware per ship**. The intended architecture uses independent, robotically replaceable modules, each with a local tank, nozzle, valves/control, mounting bracket and conditioning hardware as required. No ship-wide gas distribution lines are assumed. Consumable propellant is accounted for separately; the retained gas inputs in the reference missions do not establish the RCS share or adequacy. Determine the module count, geometry, required impulses and torques, propellant use, redundancy and safe operations near irregular rotating asteroids before crediting any capability. Avoid double counting any separate pulse propulsion or hardware included in the main motor packages.
+
+### Cryogenic main motor package screen
+
+The shared route study assumes six nominal 100 kN main engines. Public upper-stage engine data establish an order of magnitude for engine mass, not a selection of flight hardware for FSP.
+
+| Reference engine | Propellant | Vacuum thrust | Published engine mass | Vacuum Isp |
+| --- | --- | ---: | ---: | ---: |
+| [Avio M10, vacuum configuration](https://aerospace.aicqpiemonte.it/wp-content/uploads/2023/05/AICQ_FBetti_.pdf#page=17) | Methane/oxygen | 98.1 kN | 230 kg | 361.5 s |
+| [RL10C-1, NASA comparison](https://ntrs.nasa.gov/api/citations/20110015783/downloads/20110015783.pdf#page=10) | Hydrogen/oxygen | ~106 kN | ~190 kg | 448.5 s |
+| [JAXA LE-5B-3](https://www.rocket.jaxa.jp/rocket/h3/le5b.html) | Hydrogen/oxygen | 137 kN | ~300 kg | 448 s |
+
+For both liquid variants, allocate 3.0 t for six main engines (500 kg planning allowance per engine) and 1.5 t for local feed hardware, valves, controls and service interfaces: **4.5 t per ship**. This excludes tanks, primary corner structure, RCS, separate pulse propulsion if required, and additional support not yet identified. Reconcile the actual boundaries of motor and feed hardware before design closure. The references do not demonstrate years-long storage, robotic replacement or restart reliability, and they do not change the FSP Isp or thrust assumptions. The pressure-fed option remains open and requires its own tank and pressurisation mass assessment.
 
 ## Silo · bulk solids
 
 The attraction is long storage without a cryogenic supply chain. Each of six groups has separate fuel and oxidizer vessels and two candidate paths for each material. The concept would meter pellets, reduce their size if needed and convey material to the propulsion unit. Gas assistance is an option. If a path jams, the proposed recovery is to isolate the affected unit and make it accessible to the service arms. Flow through the remaining paths has to be demonstrated.
 
-The 12 t empty-vessel allowance covers all six pairs. Earlier estimates allocate 9 t to motor packages, 4 t to followers and external mechanisms, 1.5 t to loading equipment, 0.3 t to power and 1.5 t to thermal systems. These add 16.3 t to the 48.5 t subtotal. Applying the allowance once gives 77.76 t. Only 0.2 t remains before reserve for unresolved items, including attitude control.
+The 12 t empty-vessel allowance covers all six pairs. Retain the provisional 9 t motor-package and 1.5 t loading-equipment allocations. Revise followers and exterior mechanisms from 4 to 3 t, combined power and batteries from 0.3 to 2 t, and thermal systems from 1.5 to 1 t. With the 3 t RCS allocation this gives 68 t before reserve and 81.6 t after reserve. The earlier 78 t route comparison therefore needs a new mass sensitivity run before treating it as a mission based on this ledger. The thermal allocation is for equipment temperature control and transient heat rejection rather than continuous cryogenic inventory cooling; material storage stability and feed-system heat rejection still need verification.
 
 At 220 s and the assumed 0.6 MN, the ideal total flow would be about 278 kg/s. Test throughput, blockage recovery, wear and electrical demand with inert materials. The oxidizer, feed power, reliable isolation and engine performance remain open. No local propellant supply is assumed.
 
 ### How much power would feeding require?
 
-Use Silo with 24 HBM-25 modules. Hold ship dry mass at 78 t. Assume the feed equipment draws 5 or 10 kWh per tonne of combined material. These two values are illustrative. No measured feed energy is available.
+This earlier sensitivity uses Silo with 24 HBM-25 modules and holds ship dry mass at 78 t. It has not been rerun at the revised 81.6 t allocated subtotal. Assume the feed equipment draws 5 or 10 kWh per tonne of combined material. These two values are illustrative. No measured feed energy is available.
 
 | Ship thrust | Ship burn | Pellets used at departure | Feed power | Energy for this burn |
 | --- | ---: | ---: | ---: | ---: |
@@ -35,7 +62,7 @@ Use Silo with 24 HBM-25 modules. Hold ship dry mass at 78 t. Assume the feed equ
 
 At 600 kN the ship carries 205.1 t and retains 26.2 t for arrival and margin. Lower thrust reduces average power but the longer departure burn uses more pellets. At 300 kN the search found no solution for this configuration.
 
-Supplying the 600 kN case from batteries alone at an assumed usable 150 Wh/kg would require 6.0–11.9 t before accounting for added ship mass. That exceeds the provisional 0.3 t power allocation. The two cold departure stages in the Silo comparison each cover the entire departure. Their ships still need feed power at arrival.
+Supplying the 600 kN case from batteries alone at an assumed usable 150 Wh/kg would require 6.0–11.9 t before accounting for added ship mass. That exceeds the revised 2 t combined power and battery allocation, which also covers non-battery equipment. Even allocating all 2 t to batteries at the assumed 150 Wh/kg would provide only 300 kWh; a 1.5 t battery portion would provide 225 kWh before other loads. The two cold departure stages in the Silo comparison each cover the entire departure. Processing their 26.2 t arrival and margin inventory would require 131–262 kWh at the illustrative feed-energy values. Peak discharge power, remaining energy, other loads and thermal management still need separate verification.
 
 Measure electrical input per tonne and peak load with representative inert material. Then repeat the mass and trajectory calculation with the power source, heat rejection and other ship loads included. The present mass budget cannot establish feasibility.
 
@@ -49,7 +76,7 @@ The main test is to keep both fluids usable during assembly, cruise and a power 
 
 Hydrogen reduces propellant mass and could use water as the source of both propellants. The working oxygen-to-fuel mass ratio is 6. The challenges are insulation, cold storage, power demand and robot access.
 
-Direct cooling already exceeds the common hardware allowance before motors are included. The two-temperature study assumes a 90 K shield intercepts 75% of the incoming heat. The remaining 5.74 t must also cover the shield itself. Measure shield mass, heat leakage and power-off hold time before accepting the 78 t case as feasible.
+Direct cooling already exceeds the common hardware allowance before motors are included. The two-temperature study assumes a 90 K shield intercepts 75% of the incoming heat. After allocating the 4.5 t main motor package and 3 t RCS hardware, the two-temperature case reaches 80.11 t including reserve before counting the shield and other unresolved equipment. This exceeds both comparison ceilings (78 t and 80 t). Measure shield mass, heat leakage and power-off hold time before selecting a feasible mass target.
 
 ## Where the hypergolic option ends
 
