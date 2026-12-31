@@ -44,7 +44,7 @@ The reference mission asks whether a spacecraft can deliver 50 tonnes of industr
 | [Vehicles](Core/Vehicles.md) | Propulsion options, mass budgets and engineering risks |
 | [Reference data](Core/Reference.json) | Inputs, results and open questions for independent review |
 
-The [complete v4.0.0 package](FSP_Complete_v4_0_0.zip) includes Core, Research and History. The [Deep Dives v0.3.0](FSP_Deep_Dives_v0_3_0.zip) cover matrix assembly, workshop repairs, site power and gas handling. The package includes drawings and parts lists for the matrix and radial trusses.
+The [complete v4.0.0 package](FSP_Complete_v4_0_0.zip) is the original release snapshot with Core, Research and History. The live Core vehicle budget and reference data include the 31 December 2026 planning updates and supersede the corresponding mass allocations in that snapshot. The [Deep Dives v0.3.0](FSP_Deep_Dives_v0_3_0.zip) cover matrix assembly, workshop repairs, site power and gas handling. The package includes drawings and parts lists for the matrix and radial trusses.
 
 [Browse the archived v3.6.0 documents](archive/v3.6.0/).
 
