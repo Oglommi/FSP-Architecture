@@ -1,0 +1,515 @@
+{
+  "project": "Flexible Space Platform",
+  "version": "4.0.0",
+  "date": "2026-12-30",
+  "originator": "Øystein Glømmi",
+  "status": "Comparison inputs and model outputs. No selected vehicle or approved flight.",
+  "mission": {
+    "object": "162173",
+    "departure": "2033-12-04 19:12",
+    "arrival": "2035-01-21 14:24",
+    "days": 412.8,
+    "departure_dv": 4.077264399676237,
+    "arrival_dv": 0.09861386947077343
+  },
+  "units": {
+    "departure_dv": "km/s, impulsive",
+    "arrival_dv": "km/s before margin",
+    "dates": "study epochs, calendar dates used for planning"
+  },
+  "assumptions": {
+    "LEO_km": 500,
+    "ship_dry_t": 78,
+    "sensitivities_t": [
+      70,
+      85
+    ],
+    "payload_t": 50,
+    "matrix_t": 17,
+    "other_common_t": 15.5,
+    "corner_supports_total_t": 4,
+    "dry_margin_fraction": 0.2,
+    "arrival_margin_km_s": 0.3,
+    "ship_thrust_MN": 0.6,
+    "stage_thrust_MN": 2,
+    "stage_Isp_s": {
+      "HBM": 320,
+      "MBM": 370,
+      "HyBM": 450
+    },
+    "stage_residual_fraction": 0.02,
+    "cryo_stage_loss_fraction_per_day": 0.0005,
+    "ship_cryo_loss_fraction_assumed": 0,
+    "ship_retained_gas_t": {
+      "Silo": 1,
+      "Methane": 0.5,
+      "Hydrogen": 0.5
+    },
+    "cadence_days": 7,
+    "checkout_days": 3
+  },
+  "ideal_only_70t": [
+    {
+      "variant": "FSP-SILO",
+      "vacuum_Isp_s": 220,
+      "dry_t_assumed": 70,
+      "payload_t_assumed": 50,
+      "ideal_delta_v_m_s": 4000,
+      "ideal_propellant_t": 646.26,
+      "ideal_initial_mass_t": 766.26
+    },
+    {
+      "variant": "FSP-METHANE",
+      "vacuum_Isp_s": 325,
+      "dry_t_assumed": 70,
+      "payload_t_assumed": 50,
+      "ideal_delta_v_m_s": 4000,
+      "ideal_propellant_t": 300.955,
+      "ideal_initial_mass_t": 420.955
+    },
+    {
+      "variant": "FSP-HYDROGEN",
+      "vacuum_Isp_s": 400,
+      "dry_t_assumed": 70,
+      "payload_t_assumed": 50,
+      "ideal_delta_v_m_s": 4000,
+      "ideal_propellant_t": 212.689,
+      "ideal_initial_mass_t": 332.689
+    }
+  ],
+  "hardware_screen": [
+    {
+      "case": "Silo",
+      "allocated_before_reserve_t": 48.5,
+      "remaining_before_reserve_t": 16.5
+    },
+    {
+      "case": "Methane",
+      "allocated_before_reserve_t": 53.16,
+      "remaining_before_reserve_t": 11.84
+    },
+    {
+      "case": "Hydrogen direct",
+      "allocated_before_reserve_t": 68.926,
+      "remaining_before_reserve_t": -3.926
+    },
+    {
+      "case": "Hydrogen 90 K + 20 K",
+      "allocated_before_reserve_t": 59.26,
+      "remaining_before_reserve_t": 5.74
+    }
+  ],
+  "full_reference_tanks": [
+    {
+      "fluid": "CH₄",
+      "empty_t": 1.078,
+      "loaded_t": 12.224
+    },
+    {
+      "fluid": "LOX / CH₄",
+      "empty_t": 1.222,
+      "loaded_t": 40.235
+    },
+    {
+      "fluid": "LH₂",
+      "empty_t": 1.508,
+      "loaded_t": 6.572
+    },
+    {
+      "fluid": "LOX / LH₂",
+      "empty_t": 1.082,
+      "loaded_t": 31.466
+    }
+  ],
+  "ryugu_grouped_with_HBM_pellet_coload": [
+    {
+      "ship": "Silo",
+      "stage": "HBM-25",
+      "modules": 24,
+      "ship_propellant_t": 205.118,
+      "stage_propellant_at_ignition_t": 600.0,
+      "departure_t": 1030.118,
+      "by_lift_t": {
+        "45": {
+          "launches": 28,
+          "delivered_t": 1090.22,
+          "first_cold_delivery_days": 0,
+          "handling_moves": 62,
+          "utilization": 0.8653
+        },
+        "100": {
+          "launches": 13,
+          "delivered_t": 1092.22,
+          "first_cold_delivery_days": 0,
+          "handling_moves": 62,
+          "utilization": 0.8402
+        },
+        "150": {
+          "launches": 8,
+          "delivered_t": 1086.22,
+          "first_cold_delivery_days": 0,
+          "handling_moves": 62,
+          "utilization": 0.9052
+        }
+      }
+    },
+    {
+      "ship": "Silo",
+      "stage": "MBM-32",
+      "modules": 18,
+      "ship_propellant_t": 26.178,
+      "stage_propellant_at_ignition_t": 505.296,
+      "departure_t": 724.474,
+      "by_lift_t": {
+        "45": {
+          "launches": 23,
+          "delivered_t": 787.127,
+          "first_cold_delivery_days": 122,
+          "handling_moves": 38,
+          "utilization": 0.7605
+        },
+        "100": {
+          "launches": 12,
+          "delivered_t": 774.914,
+          "first_cold_delivery_days": 59,
+          "handling_moves": 38,
+          "utilization": 0.6458
+        },
+        "150": {
+          "launches": 7,
+          "delivered_t": 768.921,
+          "first_cold_delivery_days": 31,
+          "handling_moves": 38,
+          "utilization": 0.7323
+        }
+      }
+    },
+    {
+      "ship": "Silo",
+      "stage": "HyBM-32",
+      "modules": 12,
+      "ship_propellant_t": 26.178,
+      "stage_propellant_at_ignition_t": 340.761,
+      "departure_t": 548.303,
+      "by_lift_t": {
+        "45": {
+          "launches": 17,
+          "delivered_t": 589.998,
+          "first_cold_delivery_days": 80,
+          "handling_moves": 32,
+          "utilization": 0.7712
+        },
+        "100": {
+          "launches": 9,
+          "delivered_t": 582.344,
+          "first_cold_delivery_days": 38,
+          "handling_moves": 32,
+          "utilization": 0.647
+        },
+        "150": {
+          "launches": 5,
+          "delivered_t": 578.536,
+          "first_cold_delivery_days": 17,
+          "handling_moves": 32,
+          "utilization": 0.7714
+        }
+      }
+    },
+    {
+      "ship": "Methane",
+      "stage": "HBM-25",
+      "modules": 12,
+      "ship_propellant_t": 235.856,
+      "stage_propellant_at_ignition_t": 245.066,
+      "departure_t": 657.422,
+      "by_lift_t": {
+        "45": {
+          "launches": 21,
+          "delivered_t": 699.423,
+          "first_cold_delivery_days": 38,
+          "handling_moves": 41,
+          "utilization": 0.7401
+        },
+        "100": {
+          "launches": 9,
+          "delivered_t": 697.422,
+          "first_cold_delivery_days": 17,
+          "handling_moves": 41,
+          "utilization": 0.7749
+        },
+        "150": {
+          "launches": 6,
+          "delivered_t": 695.422,
+          "first_cold_delivery_days": 10,
+          "handling_moves": 41,
+          "utilization": 0.7727
+        }
+      }
+    },
+    {
+      "ship": "Methane",
+      "stage": "MBM-36",
+      "modules": 6,
+      "ship_propellant_t": 207.643,
+      "stage_propellant_at_ignition_t": 211.934,
+      "departure_t": 572.077,
+      "by_lift_t": {
+        "45": {
+          "launches": 15,
+          "delivered_t": 604.265,
+          "first_cold_delivery_days": 80,
+          "handling_moves": 35,
+          "utilization": 0.8952
+        },
+        "100": {
+          "launches": 8,
+          "delivered_t": 601.14,
+          "first_cold_delivery_days": 38,
+          "handling_moves": 35,
+          "utilization": 0.7514
+        },
+        "150": {
+          "launches": 5,
+          "delivered_t": 598.767,
+          "first_cold_delivery_days": 24,
+          "handling_moves": 35,
+          "utilization": 0.7984
+        }
+      }
+    },
+    {
+      "ship": "Methane",
+      "stage": "HyBM-25",
+      "modules": 12,
+      "ship_propellant_t": 35.808,
+      "stage_propellant_at_ignition_t": 288.234,
+      "departure_t": 493.451,
+      "by_lift_t": {
+        "45": {
+          "launches": 17,
+          "delivered_t": 541.518,
+          "first_cold_delivery_days": 94,
+          "handling_moves": 41,
+          "utilization": 0.7079
+        },
+        "100": {
+          "launches": 7,
+          "delivered_t": 535.406,
+          "first_cold_delivery_days": 31,
+          "handling_moves": 41,
+          "utilization": 0.7649
+        },
+        "150": {
+          "launches": 5,
+          "delivered_t": 532.644,
+          "first_cold_delivery_days": 24,
+          "handling_moves": 41,
+          "utilization": 0.7102
+        }
+      }
+    },
+    {
+      "ship": "Hydrogen",
+      "stage": "HBM-25",
+      "modules": 6,
+      "ship_propellant_t": 212.689,
+      "stage_propellant_at_ignition_t": 127.418,
+      "departure_t": 492.607,
+      "by_lift_t": {
+        "45": {
+          "launches": 15,
+          "delivered_t": 522.607,
+          "first_cold_delivery_days": 38,
+          "handling_moves": 35,
+          "utilization": 0.7742
+        },
+        "100": {
+          "launches": 7,
+          "delivered_t": 520.607,
+          "first_cold_delivery_days": 17,
+          "handling_moves": 35,
+          "utilization": 0.7437
+        },
+        "150": {
+          "launches": 5,
+          "delivered_t": 518.607,
+          "first_cold_delivery_days": 10,
+          "handling_moves": 35,
+          "utilization": 0.6915
+        }
+      }
+    },
+    {
+      "ship": "Hydrogen",
+      "stage": "MBM-25",
+      "modules": 6,
+      "ship_propellant_t": 212.689,
+      "stage_propellant_at_ignition_t": 105.515,
+      "departure_t": 463.371,
+      "by_lift_t": {
+        "45": {
+          "launches": 13,
+          "delivered_t": 493.963,
+          "first_cold_delivery_days": 66,
+          "handling_moves": 35,
+          "utilization": 0.8444
+        },
+        "100": {
+          "launches": 7,
+          "delivered_t": 491.653,
+          "first_cold_delivery_days": 31,
+          "handling_moves": 35,
+          "utilization": 0.7024
+        },
+        "150": {
+          "launches": 4,
+          "delivered_t": 489.529,
+          "first_cold_delivery_days": 17,
+          "handling_moves": 35,
+          "utilization": 0.8159
+        }
+      }
+    },
+    {
+      "ship": "Hydrogen",
+      "stage": "HyBM-25",
+      "modules": 6,
+      "ship_propellant_t": 136.422,
+      "stage_propellant_at_ignition_t": 147.176,
+      "departure_t": 432.553,
+      "by_lift_t": {
+        "45": {
+          "launches": 15,
+          "delivered_t": 464.072,
+          "first_cold_delivery_days": 80,
+          "handling_moves": 35,
+          "utilization": 0.6875
+        },
+        "100": {
+          "launches": 6,
+          "delivered_t": 461.032,
+          "first_cold_delivery_days": 24,
+          "handling_moves": 35,
+          "utilization": 0.7684
+        },
+        "150": {
+          "launches": 5,
+          "delivered_t": 458.86,
+          "first_cold_delivery_days": 24,
+          "handling_moves": 35,
+          "utilization": 0.6118
+        }
+      }
+    }
+  ],
+  "open": {
+    "selected_vehicle": null,
+    "qualified_ship_dry_t": null,
+    "solid_oxidizer": null,
+    "feed_power_kW": null,
+    "verified_launch_count": null,
+    "site_yield": null,
+    "customer": null
+  },
+  "provenance": {
+    "mission": "FSP_Ryugu_Departure_v0_1.json, input_trajectory",
+    "hardware": "FSP_Integrated_Mass_Budget_v0_1.json, variants and silo_legacy_hardware_t",
+    "tanks": "FSP_Tank_Module_Study_v0_1.json, reference.tanks",
+    "launches": "FSP_LEO_v0_1.json, mode samlast, Metan = Methane",
+    "ideal": "Draft 5 Master, equal_delta_v_sensitivity"
+  },
+  "commercial_screen": {
+    "reference": "Hydrogen + HyBM-25 at matching lift capacity, grouped loads",
+    "definition": "Relative price at equal launch spend. Divide reference delivered mass or flight count by that of the candidate. Excludes all other costs.",
+    "research": "Price_and_restart.json",
+    "example_150t": [
+      {
+        "ship": "Silo",
+        "stage": "HBM-25",
+        "lift_t": 150,
+        "delivered_t": 1086.22,
+        "flights": 8,
+        "equal_spend_price_per_kg_ratio": 0.42244,
+        "equal_spend_price_per_flight_ratio": 0.625
+      },
+      {
+        "ship": "Methane",
+        "stage": "HBM-25",
+        "lift_t": 150,
+        "delivered_t": 695.422,
+        "flights": 6,
+        "equal_spend_price_per_kg_ratio": 0.65983,
+        "equal_spend_price_per_flight_ratio": 0.83333
+      },
+      {
+        "ship": "Hydrogen",
+        "stage": "HBM-25",
+        "lift_t": 150,
+        "delivered_t": 518.607,
+        "flights": 5,
+        "equal_spend_price_per_kg_ratio": 0.88479,
+        "equal_spend_price_per_flight_ratio": 1.0
+      },
+      {
+        "ship": "Hydrogen",
+        "stage": "HyBM-25",
+        "lift_t": 150,
+        "delivered_t": 458.86,
+        "flights": 5,
+        "equal_spend_price_per_kg_ratio": 1.0,
+        "equal_spend_price_per_flight_ratio": 1.0
+      }
+    ],
+    "provider_quotes": null,
+    "insurance_premium": null,
+    "proven_wait_days": null
+  },
+  "restart_screen": {
+    "proposed_dormancy_months": [
+      6,
+      18,
+      60
+    ],
+    "cruise_days": 412.8,
+    "methane_feed_options": [
+      "turbopump",
+      "pressure-fed"
+    ],
+    "selected_feed": null,
+    "demonstrated_restart_probability": null,
+    "demonstrated_post_service_relocation": null
+  },
+  "hypergolic_scope": {
+    "HBM": "Earth-filled departure candidate. Separate before cruise.",
+    "main_ship": "Transport comparator only. No manifest or qualified dry mass.",
+    "local_production_and_refilling": "Excluded from initial industrial plan",
+    "selected_propellant_pair": null,
+    "verified_residue_clearance_limits": null,
+    "comparator": {
+      "ship_Isp_s": 320,
+      "retained_gas_t": 0.5,
+      "ship_propellant_search_ceiling_t": 301,
+      "stage": "HBM-25",
+      "modules": 12,
+      "units_dv": "km/s",
+      "ship_prop_t": 221.06669,
+      "stage_prop_at_ignition_t": 270.221967,
+      "stage_dry_t": 48.0,
+      "departure_mass_t": 667.788657,
+      "stage_dv": 1.58509,
+      "ship_departure_dv": 2.741916
+    },
+    "method": "Research/Methods/storable.py"
+  },
+  "silo_feed_screen": {
+    "case": "Ryugu, Silo + 24 HBM-25, 50 t payload, 220 s Isp",
+    "scope": "Ship departure burn only. Fixed 78 t dry. No extra battery mass in trajectory.",
+    "assumed_kWh_per_t": [
+      5,
+      10
+    ],
+    "measured_kWh_per_t": null,
+    "assumed_usable_Wh_kg": 150,
+    "source": "Research/Studies/Silo_feed.json"
+  }
+}

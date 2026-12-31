@@ -2,6 +2,8 @@
 
 **An open architecture for building industry on asteroids.**
 
+**[Start with Core v4.0.0](Core/README.md)** · [Download the complete study](FSP_Complete_v4_0_0.zip)
+
 ## Introduction
 
 FSP is an open engineering concept for modular, robotically serviceable spacecraft designed to deliver industrial equipment to asteroids and become part of the infrastructure they help establish.
@@ -31,13 +33,20 @@ All three are equal-standing development candidates. No final propulsion technol
 
 Conservative specific impulse targets are intended to provide engineering margin for redundancy, reliability and maintainability. Low specific impulse is not a design objective in itself.
 
-## Explore the Project
+## Explore FSP v4.0.0
 
-- [Human-readable documentation – v3.6.0](FSP_Human_Documents_v3_6_0.zip)
-- [Complete JSON distribution – v3.6.0](FSP_JSON_Distribution_v3_6_0.zip)
-- [Master Architecture – v3.6.0](FSP_Master_Architecture_v3_6_0.json)
+The reference mission asks whether a spacecraft can deliver 50 tonnes of industrial equipment to Ryugu and then serve as the first workshop on the asteroid.
 
-The structured JSON documentation is designed to support independent analysis, including AI-assisted exploration. Readers are encouraged to challenge assumptions, investigate weaknesses and propose alternatives.
+| Read online | What it covers |
+|---|---|
+| [Platform](Core/Platform.md) | Assembly, cargo handling and the first repair |
+| [Mission](Core/Mission.md) | Nine combinations of spacecraft and departure stages |
+| [Vehicles](Core/Vehicles.md) | Propulsion options, mass budgets and engineering risks |
+| [Reference data](Core/Reference.json) | Inputs, results and open questions for independent review |
+
+The [complete v4.0.0 package](FSP_Complete_v4_0_0.zip) includes Core, Research and History. The [Deep Dives](FSP_Deep_Dives_v0_1_0.zip) are supplementary studies.
+
+[Browse the archived v3.6.0 documents](archive/v3.6.0/).
 
 ## Project Status
 
