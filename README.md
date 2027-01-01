@@ -2,40 +2,62 @@
 
 **An open architecture for building industry on asteroids.**
 
-**[Start here · FSP in one page](START_HERE.md)** · [Core v4.0.0](Core/README.md) · [Download the complete study](FSP_Complete_v4_0_0.zip)
+[Start here](START_HERE.md) · [CAD gallery & STEP downloads](Engineering_Models/) · [Mission](Core/Mission.md) · [Engineering challenges](CHALLENGES.md) · [Industrial roadmap](ROADMAP.md)
 
-## Introduction
+![Loaded FSP Silo spacecraft with folded machinery and a detachable departure stage above Earth](Engineering_Models/images/departure.webp)
 
-FSP is an open engineering concept for modular, robotically serviceable spacecraft designed to deliver industrial equipment to asteroids and become part of the infrastructure they help establish.
+*Concept illustration of FSP-Silo in Earth orbit. [See the departure layout](FSP_Silo_Ship_Departure_Study_v0_1.png).*
 
-The long-term objective is to develop an industrial ecosystem beyond Earth, progressively reducing dependence on Earth-based supplies.
+**What if the ship that delivers the first excavator also becomes the first workshop on an asteroid?**
 
-## Core Architecture
+FSP studies a one-way delivery of 50 tonnes of industrial equipment to Ryugu. The ship stays. Its frame supports machinery, its heavy arms unload the cargo and its central workshop repairs equipment. The first test is a failure during unloading. Can the remaining robots secure the excavator, replace a failed drive and finish the job?
 
-- Modular spacecraft and standardized interfaces.
-- Autonomous robotic maintenance, assembly and component replacement.
-- Spacecraft that can remain at their destination as useful industrial infrastructure.
-- Practical propellant storage and logistics.
-- In-situ resource utilization (ISRU).
-- Compatibility with external transportation and propulsion systems.
+## The reference mission
 
-## Three Propulsion Variants
+| Payload target | Departure from 500 km Earth orbit | Ryugu rendezvous | Flight time |
+| --- | --- | --- | --- |
+| 50 tonnes | 4 December 2033 | 21 January 2035 | About 413 days |
 
-FSP is not tied to a single propellant technology.
+These are study dates. Earth supplies all propellant for this flight. The [trajectory analysis](Core/Mission.md) ends at rendezvous. Anchoring, unloading and starting the workshop still require separate demonstrations.
 
-| Variant | Propulsion |
-|---|---|
-| FSP-Silo | Solid pellet propellant |
-| FSP-Methane | Methane and oxygen |
-| FSP-Hydrogen | Hydrogen and oxygen |
+## A common frame for three spacecraft
 
-All three are equal-standing development candidates. No final propulsion technology has been selected.
+![Partially assembled hexagonal matrix with the service station at its centre above Earth](Engineering_Models/images/assembly.webp)
 
-Conservative specific impulse targets are intended to provide engineering margin for redundancy, reliability and maintainability. Low specific impulse is not a design objective in itself.
+*Assembly study in low Earth orbit. The central workshop shown here predates v0.2.*
 
-## Explore FSP v4.0.0
+Construction starts at the centre and works outwards. Each new joint must stay within reach before the full rail system exists. The same frame must later carry propulsion loads and leave room to remove equipment. [Explore the matrix and radial trusses](Engineering_Models/#matrix-and-radial-trusses).
 
-The reference mission asks whether a spacecraft can deliver 50 tonnes of industrial equipment to Ryugu and then serve as the first workshop on the asteroid.
+## The first repair
+
+[<img src="Engineering_Models/images/workshop.webp" width="55%" alt="Seven-cell workshop with concentric tracks and central workbench">](Engineering_Models/#service-module-v02) [<img src="Engineering_Models/images/arm.webp" width="41%" alt="Service arm with a small gripper and lamp on separate auxiliary arms">](Engineering_Models/#service-module-v02)
+
+Two heavy arms on the ship move large components. Two smaller arms in the workshop travel on their own circular tracks. In the v0.2 layout each has a pair of slender assistants, so one can hold a fastener while the other lights the work. [Inspect the CAD model](Engineering_Models/#service-module-v02) or [review the recovery test](Core/Platform.md#prove-that-the-workshop-can-recover-from-a-failure).
+
+## Establishing industry
+
+![Concept of an anchored excavator collecting material through a long articulated intake](Engineering_Models/images/excavation.webp)
+
+*Surface concept based on the [v3 excavator](Engineering_Models/#excavator-studies).*
+
+Start with one kilogram of asteroid simulant. Measure the recovered products, residue, losses and energy use. Which product would the workshop use first, and how much supply from Earth could it replace? [Follow the proposed industrial sequence](ROADMAP.md).
+
+## Transportation
+
+[<img src="FSP_Silo_Ship_Departure_Underside_v0_1.png" width="560" alt="Underside of the departure configuration with stage modules">](Core/Mission.md)
+
+The study compares **nine combinations** of three ships and three detachable departure stages. Silo uses solid pellets. Methane and Hydrogen each use oxygen. All three remain candidates. Storage life, cooling, maintenance and launch mass all affect the choice. The conservative specific impulse targets allow room for redundancy and reliability.
+
+[Compare the nine cases](START_HERE.md#mass-leaving-earth-orbit-tonnes) · [Inspect the vehicle budgets](Core/Vehicles.md) · [Review the inputs](Core/Reference.json)
+
+## Latest developments
+
+- [Engineering gallery](Engineering_Models/) with four STEP models, including the dual-track service module and two excavator studies.
+- [Working vehicle budgets](Core/Vehicles.md) updated on 31 December 2026.
+- [Deep Dives v0.3.0](FSP_Deep_Dives_v0_3_0.zip) covering matrix assembly, workshop repairs, site power and gas handling.
+- [Ryugu comparison](Core/Mission.md) covering all nine ship and departure-stage combinations.
+
+## Study files and independent review
 
 | Read online | What it covers |
 |---|---|
@@ -44,9 +66,9 @@ The reference mission asks whether a spacecraft can deliver 50 tonnes of industr
 | [Vehicles](Core/Vehicles.md) | Propulsion options, mass budgets and engineering risks |
 | [Reference data](Core/Reference.json) | Inputs, results and open questions for independent review |
 
-The [complete v4.0.0 package](FSP_Complete_v4_0_0.zip) is the original release snapshot with Core, Research and History. The live Core vehicle budget and reference data include the 31 December 2026 planning updates and supersede the corresponding mass allocations in that snapshot. The [Deep Dives v0.3.0](FSP_Deep_Dives_v0_3_0.zip) cover matrix assembly, workshop repairs, site power and gas handling. The package includes drawings and parts lists for the matrix and radial trusses.
+The [live Core](Core/README.md) contains the latest planning figures. The [complete v4.0.0 ZIP](FSP_Complete_v4_0_0.zip) preserves Core, Research and History at release. Its vehicle mass allocations predate the December update. Download the [CAD files](Engineering_Models/) separately.
 
-[Browse the archived v3.6.0 documents](archive/v3.6.0/).
+[Archived v3.6.0 documents](archive/v3.6.0/)
 
 ## Project Status
 
@@ -56,7 +78,7 @@ The initials originally stood for Fluidized Solid Propellant. The name evolved a
 
 ## Open Collaboration
 
-Constructive criticism, independent calculations, alternative designs and specialist contributions are welcome.
+Choose an [open engineering challenge](CHALLENGES.md) and share a calculation, a test result or a failure case. Include the model version and enough detail to reproduce the result. Independent criticism and alternative designs are welcome.
 
 ## Licensing
 

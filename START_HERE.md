@@ -48,6 +48,8 @@ See [Vehicles](Core/Vehicles.md) for assumptions and tests. Solar electric and h
 3. For a known risk, assess whether the proposed test or mitigation addresses it. Identify the evidence that would change your conclusion.
 4. Report decisive objections plainly, including grounds to reject the concept. Give enough detail for another reviewer to reproduce the result.
 
+[CAD gallery](Engineering_Models/) · [Engineering challenges](CHALLENGES.md) · [Industrial roadmap](ROADMAP.md)
+
 [Core overview](Core/README.md) · [Platform](Core/Platform.md) · [Mission](Core/Mission.md) · [Vehicles](Core/Vehicles.md) · [Reference data](Core/Reference.json)
 
 Øystein Glømmi, Norway · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
