@@ -44,7 +44,12 @@ Start with one kilogram of asteroid simulant. Measure the recovered products, re
 
 ## Transportation
 
-[<img src="FSP_Silo_Ship_Departure_Underside_v0_1.png" width="560" alt="Underside of the departure configuration with stage modules">](Core/Mission.md)
+| [Silo](Engineering_Models/#ship-layouts) | [Methane v0.2](Engineering_Models/#methane-v02) | [Hydrogen v0.1](Engineering_Models/#hydrogen-v01) |
+| --- | --- | --- |
+| ![Paired pellet silos](FSP_Silo_Ship_RCS_Study_v0_4.png) | ![Side-by-side methane and oxygen tanks](Engineering_Models/images/Methane_v0_2.webp) | ![Radial hydrogen and oxygen tanks](Engineering_Models/images/Hydrogen_v0_1.webp) |
+| Separate pellet silos | Both tanks fit within the frame height | The lighter hydrogen tank sits outboard |
+
+The six corners show how the same frame can carry different propulsion systems. In the two liquid designs, blue marks oxygen and white marks fuel. [Compare tank layouts and download the models](Engineering_Models/#cryogenic-tank-layouts) · [View the departure stage from below](FSP_Silo_Ship_Departure_Underside_v0_1.png)
 
 The study compares **nine combinations** of three ships and three detachable departure stages. Silo uses solid pellets. Methane and Hydrogen each use oxygen. All three remain candidates. Storage life, cooling, maintenance and launch mass all affect the choice. The conservative specific impulse targets allow room for redundancy and reliability.
 
@@ -52,7 +57,7 @@ The study compares **nine combinations** of three ships and three detachable dep
 
 ## Latest developments
 
-- [Engineering gallery](Engineering_Models/) with four STEP models, including the dual-track service module and two excavator studies.
+- [Engineering gallery](Engineering_Models/) now includes both cryogenic ships as editable Blender scenes and three new tank-pair STEP models.
 - [Working vehicle budgets](Core/Vehicles.md) updated on 31 December 2026.
 - [Deep Dives v0.3.0](FSP_Deep_Dives_v0_3_0.zip) covering matrix assembly, workshop repairs, site power and gas handling.
 - [Ryugu comparison](Core/Mission.md) covering all nine ship and departure-stage combinations.
